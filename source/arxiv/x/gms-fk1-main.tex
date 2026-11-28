@@ -1,0 +1,230 @@
+\documentclass{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{comment}
+\usepackage{oands}
+\usepackage{tikz}
+\usepackage{changepage}
+\usepackage{bbm}
+\usepackage{mathtools}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{hyperref}
+\usepackage{appendix}
+\usepackage[pagewise,mathlines]{lineno}
+\usepackage{multicol}
+
+
+%%%  Definitions for theorem-like environments. 
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{notation}[thm]{Notation}
+
+
+
+\numberwithin{equation}{section}
+ 
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{ack}[thm]{Acknowledgements}
+
+\def\@rst #1 #2other{#1}
+%\newcommand\MR[1]{\relax\ifhmode\unskip\spacefactor3000 \space\fi
+%\MRhref{\expandafter\@rst #1 other}{#1}}
+%\newcommand{\MRhref}[2]{\href{http://www.ams.org/mathscinet-getitem?mr=#1}{MR#2}}
+
+\newcommand{\arXiv}[1]{\href{http://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\arxiv}[1]{\href{http://arxiv.org/abs/#1}{#1}}
+
+\hypersetup{
+    backref,
+    colorlinks=false,
+    linktocpage,
+    pdfborder = {0 0 1 [1 0] }
+    }
+
+ 
+
+\newcommand{\dsb}{\begin{adjustwidth}{2.5em}{0pt}
+\begin{footnotesize}}
+\newcommand{\dse}{\end{footnotesize}
+\end{adjustwidth}}
+
+\newcommand{\ssb}{\begin{adjustwidth}{2.5em}{0pt}}
+\newcommand{\sse}{\end{adjustwidth}}
+
+\newcommand{\aryb}{\begin{eqnarray*}}
+\newcommand{\arye}{\end{eqnarray*}}
+\def\alb#1\ale{\begin{align*}#1\end{align*}}
+\newcommand{\eqb}{\begin{equation}}
+\newcommand{\eqe}{\end{equation}}
+\newcommand{\eqbn}{\begin{equation*}}
+\newcommand{\eqen}{\end{equation*}}
+
+\newcommand{\BB}{\mathbbm}
+\newcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\op}{\operatorname}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\bd}{\mathbf}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\frk}{\mathfrak}
+\newcommand{\eqD}{\overset{d}{=}}
+\newcommand{\ep}{\epsilon}
+\newcommand{\rta}{\rightarrow}
+\newcommand{\xrta}{\xrightarrow}
+\newcommand{\Rta}{\Rightarrow}
+\newcommand{\hookrta}{\hookrightarrow}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat} 
+\newcommand{\mcl}{\mathcal}
+\newcommand{\pre}{{\operatorname{pre}}}
+\newcommand{\lrta}{\leftrightarrow}
+\newcommand{\bdy}{\partial}
+  
+  
+\newcommand*\tc[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+\newcommand*\tb[1]{\tikz[baseline=(char.base)]{\node[shape=rectangle,draw,inner sep=2.5pt] (char) {#1};}}
+
+
+
+%Remove spacing before \left and \right
+\let\originalleft\left
+\let\originalright\right
+\renewcommand{\left}{\mathopen{}\mathclose\bgroup\originalleft}
+\renewcommand{\right}{\aftergroup\egroup\originalright}
+
+
+
+
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}     {\linenomath\csname old#1\endcsname}     {\csname oldend#1\endcsname\endlinenomath}}\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{  \patchAmsMathEnvironmentForLineno{#1}  \patchAmsMathEnvironmentForLineno{#1*}}\AtBeginDocument{\patchBothAmsMathEnvironmentsForLineno{equation}\patchBothAmsMathEnvironmentsForLineno{align}\patchBothAmsMathEnvironmentsForLineno{flalign}\patchBothAmsMathEnvironmentsForLineno{alignat}\patchBothAmsMathEnvironmentsForLineno{gather}\patchBothAmsMathEnvironmentsForLineno{multline}}  
+  
+\newcommand{\ewain}[1]{{\color{red}{#1}}}
+\newcommand{\cheng}[1]{{\color{blue}{#1}}}
+\newcommand{\xin}[1]{{\color{green}{#1}}}
+
+
+
+
+
+\title[Scaling limits for the FK model I]{Scaling limits for the critical Fortuin-Kasteleyn model on a random planar map I: cone times} 
+ 
+\author{Ewain Gwynne}
+%\email{ewain@mit.edu}
+%\thanks{Research supported by the U.S. Department of Defense via an NDSEG fellowship.}
+
+\author{Cheng Mao}
+%\email{maocheng@mit.edu}
+
+\author{Xin Sun}
+%\email{xinsun89@math.mit.edu}
+%\thanks{Research partially supported by NSF grant DMS-1209044.}
+
+
+
+\subjclass[2010]{Primary 60F17, 60G50; Secondary 82B27}
+\keywords{Fortuin-Kasteleyn model, random planar maps, hamburger-cheeseburger bijection, random walks in cones, scaling limits, Liouville quantum gravity, conformal loop ensembles}
+
+
+\address{Department of Mathematics\\
+  Massachusetts Institute of Technology\\
+  Cambridge, MA 02139}
+\email{ewain@mit.edu \\ maocheng@mit.edu \\ xinsun89@math.mit.edu}
+
+
+
+\begin{document}
+
+\begin{abstract}
+Sheffield (2011) introduced an inventory accumulation model which encodes a random planar map decorated by a collection of loops sampled from the critical Fortuin-Kasteleyn (FK) model. He showed that a certain two-dimensional random walk associated with an infinite-volume version of the model converges in the scaling limit to a correlated planar Brownian motion. We improve on this scaling limit result by showing that the times corresponding to FK loops (or ``flexible orders") in the inventory accumulation model converge in the scaling limit to the $\pi/2$-cone times of the correlated Brownian motion. This statement implies a scaling limit result for the joint law of the areas and boundary lengths of the bounded complementary connected components of the FK loops on the infinite-volume planar map. In light of the encoding of Duplantier, Miller, and Sheffield (2014), the limiting object coincides with the joint law of the areas and boundary lengths of the bounded complementary connected components of a collection of CLE$_\kappa$ loops on an independent Liouville quantum gravity cone.
+\end{abstract}
+ 
+\maketitle
+ 
+ 
+\tableofcontents
+
+
+\section{Introduction} 
+\label{sec-intro}
+
+\input{burger-intro.tex}
+
+
+\section{Scaling limits for FK loops}
+\label{sec-fk-planar-map}
+
+\input{fk-planar-map.tex}
+ 
+\section{Probabilistic estimates}
+\label{sec-prob-estimates}
+
+\input{prob-estimates.tex}
+
+
+\section{Regularity conditioned on no burgers}
+\label{sec-F-reg}
+
+\input{F-regularity.tex}
+
+
+
+\section{Convergence conditioned on no burgers}
+\label{sec-no-burger}
+
+\input{no-burger-conv.tex}
+
+\section{Convergence of the cone times}
+\label{sec-cone-conv}
+
+
+\input{cone-convergence.tex}
+
+ 
+\appendix
+
+\section{Results for times with no orders}
+\label{sec-no-order}
+
+
+\input{no-order-conv.tex}
+
+\section{Index of symbols}
+\label{sec-index}
+
+
+\input{index.tex}
+
+
+
+
+
+\bibliography{cibiblong,cibib} 
+\bibliographystyle{hmralphaabbrv}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+\end{document}

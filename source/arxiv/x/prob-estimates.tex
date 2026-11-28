@@ -1,0 +1,428 @@
+Now that we have seen why Theorem~\ref{thm-cone-limit} implies our scaling limit result for FK loops (Theorem~\ref{thm-loop-limit}), we turn our attention to the proof of Theorem~\ref{thm-cone-limit}.  
+In this section we will prove a variety of probabilistic estimates for the inventory accumulation model of~\cite{shef-burger}. In Section~\ref{sec-bm-prelim}, we will prove some estimates for Brownian motion, mostly using results from \cite{shimura-cone}, and make sense of the notion of a Brownian motion conditioned to stay in the first quadrant. In Section~\ref{sec-prob-lower}, we will use our estimates for Brownian motion to prove lower bounds for various rare events associated with the word $X$. In Section~\ref{sec-F-prob}, we will prove an upper bound for the number of $\tb F$-symbols in the reduced word $X(1,n)$, which is a sharper version of \cite[Lemma 3.7]{shef-burger}. 
+
+
+Throughout this section, we let $p \in (0,1/2)$ and $\kappa \in (4,8)$ be related as in~\eqref{eqn-p-kappa}. Many of the estimates in this section will involve the exponents
+\eqb \label{eqn-cone-exponent}
+\mu := \frac{\pi}{2\left( \pi - \arctan \frac{\sqrt{1-2p} }{p} \right) }  = \frac{\kappa}{8} ,\quad \mu' := \frac{\pi}{2\left( \pi + \arctan \frac{\sqrt{1-2p} }{p} \right) }   = \frac{\kappa }{4(\kappa -2)} .
+\eqe 
+
+ 
+
+\subsection{Brownian motion lemmas}
+\label{sec-bm-prelim}
+ 
+In \cite[Theorem 2]{shimura-cone}, the author constructs for each $\theta\in (0,2\pi)$ a probability measure on the space of continuous functions $[0,1] \rta \BB R^2$ which can be viewed as the law of a standard two-dimensional Brownian motion started from 0 conditioned to stay in the cone $\{z\in\BB C \,:\, 0 \leq \op{arg} z  \leq \theta\}$ until time 1. We want to define a Brownian motion started from 0 with variances and covariances as in~\eqref{eqn-bm-cov}, conditioned to stay in the first quadrant. To this end, we define
+\eqb \label{eqn-bm-matrix}
+A := \sqrt{\frac{2(1-p)}{1-2p }} \left(  \begin{array}{cc}
+1 &  - \frac{p}{1-p}   \\ 
+0  &  \frac{\sqrt{1-2p}}{1-p}
+\end{array}        \right) ,
+\eqe
+so that if $Z$ is as in~\eqref{eqn-bm-cov}, then $A Z$ is a standard planar Brownian motion. A Brownian motion with variances and covariances as in~\eqref{eqn-bm-cov} conditioned to stay in the first quadrant until time 1 is the process $\wh Z := A^{-1} \wh Z'$, where $\wh Z'$ is a standard linear Brownian motion conditioned to stay in the cone
+\eqb \label{eqn-F-cone}
+F_p  := \left\{w\in \BB C  \,:\, 0 < \op{arg} w < \pi - \arctan\frac{\sqrt{1-2p} }{p} \right\}  
+\eqe
+for one unit of time. By \cite[Equation 3.2]{shimura-cone} and Brownian scaling, the law of $\wh Z(t)$ for $t\in (0,1]$ is absolutely continuous with respect to Lebesgue measure on $(0,\infty)^2$ and its density is given by
+\eqb \label{eqn-f-density-def}
+  \frac{\op{det} A }{ 2^\mu \Gamma(\mu)  t^{1/2 + 2\mu}  } |Az|^{2\mu} e^{-|Az|^2/2t} \sin\left(2\mu \op{arg} (Az)\right) \BB P_z\left( T > 1-t \right)  \, dz ,
+\eqe  
+where here $\BB P_z$ denotes the law of $Z$ started from $z$ and $T$ is the first exit time of $Z$ from the first quadrant.
+Note that our $\mu$ is equal to $1/2$ times the exponent $\mu$ of \cite{shimura-cone}. 
+ 
+The law of the process $\wh Z$ is uniquely characterized as follows lemma, which is an analogue of~\cite[Theorem 3.1]{sphere-constructions}.  
+
+ 
+\begin{lem} \label{prop-bm-meander}
+Let $\wh Z = (\wh U , \wh V)  : [0,1]\rta\BB R^2$ be sampled from the conditional law of $Z|_{[0,1]}$ given that it stays in the first quadrant. Then $\wh Z$ is a.s.\ continuous and satisfies the following conditions.
+\begin{enumerate}
+\item For each $t \in (0,1]$, a.s.\ $\wh U(t)>0$ and $\wh V(t)>0$. \label{item-bm-meander-pos}
+\item For each $\zeta \in (0,1)$, the regular conditional law of $\wh Z|_{[ \zeta, 1]}$ given $\wh Z|_{[0,\zeta]}$ is that of a Brownian motion with covariances as in~\eqref{eqn-bm-cov}, starting from $\wh Z(\zeta)$, parametrized by $[\zeta,1]$, and conditioned on the (a.s.\ positive probability) event that it stays in the first quadrant.  \label{item-bm-meander-markov}
+\end{enumerate}
+If $\wt Z  = (\wt U , \wt V)  : [0,1]\rta\BB R^2$ is another random a.s.\ continuous path satisfying the above two conditions, then $\wt Z\eqD \wh Z$.
+\end{lem}
+\begin{proof}%[Proof of Lemma~\ref{prop-bm-meander}]
+First we verify that $\wh Z$ satisfies the above two conditions. It is clear from the form of the density~\eqref{eqn-f-density-def} that condition~\ref{item-bm-meander-pos} holds. 
+To verify condition~\ref{item-bm-meander-markov}, fix $\zeta >0$. By~\cite[Theorem 2]{shimura-cone}, $\wh Z$ is the limit in law in the uniform topology as $\delta \rta 0$ of the law of $Z|_{[0,1]}$ conditioned on the event $E_\delta$ that $U(t) \geq -\delta$ and $V(t) \geq -\delta$ for each $t\in [0,1]$. By the Markov property, for each $\zeta > 0$, the conditional law of $ Z|_{[\zeta,1]}$ given $Z|_{[0,\zeta]}$ and $E_\delta$ is that of a Brownian motion with covariances as in~\eqref{eqn-bm-cov}, starting from $ Z(\zeta)$, parametrized by $[\zeta,1]$, and conditioned to stay in the $\delta$-neighborhood of the first quadrant. As $\delta \rta 0$, this law converges to the law described in condition~\ref{item-bm-meander-markov}. 
+
+Now suppose that $\wt Z = (\wt U , \wt V)  : [0,1]\rta\BB R^2$ is another random continuous path satisfying the above two conditions. For $\zeta>0$, let $\wt Z^\zeta : [0,1]\rta \BB R^2$ be the random continuous path such that $\wt Z^\zeta(t) = \wt Z(t+\zeta)$ for $t\in [0, 1-\zeta ]$; and conditioned on $\wt Z  |_{[0,1 ]}$, $\wt Z^\zeta$ evolves as a Brownian motion with variances and covariances as in~\eqref{eqn-bm-cov} started from $\wt Z(1)$ and conditioned to stay in the first quadrant for $t \in [1-\zeta,1]$. By condition~\ref{item-bm-meander-markov} for $\wh Z$ and \cite[Theorem 2]{shimura-cone}, we can find $\ep \in (0,\alpha/2)$ such that the Prokhorov distance (in the uniform topology) between the conditional law of $\wt Z^\zeta$ given any realization of $\wt Z|_{[0,\zeta]}$ for which $|\wt Z(\zeta)| \leq \ep$ is at most $\alpha/2$. By continuity, we can find $\zeta_0  > 0$ such that for $\zeta \in (0,\zeta_0]$, we have $\BB P\left(\sup_{t\in [0,\zeta]} |\wt Z(t)| \geq \alpha/2\right) \leq \alpha/2$.
+Hence for $\zeta \in  (0,\zeta_0]$ the Prokhorov distance between the law of $\wt Z^\zeta$ and the law of $\wh Z$ is at most $\alpha$. Since $\alpha$ is arbitrary we obtain $\wt Z^\zeta \rta \wh Z$ in law. By continuity, $\wt Z^\zeta$ converges to $\wt Z$ in law as $\zeta\rta 0$. Hence $\wt Z \eqD \wh Z$. 
+\end{proof}
+
+
+We record an estimate for the probability that $Z$ has an approximate $\pi/2$-cone time or an approximate $3\pi/2$-cone time, which is essentially a consequence of the results of~\cite{shimura-cone}. 
+
+
+\begin{lem} \label{prop-bm-cone-asymp}
+Let $Z = (U,V)$ be as in~\eqref{eqn-bm-cov} and let $\mu$ and $\mu'$ be as in~\eqref{eqn-cone-exponent}. For $  \delta > 0$ and $C > 1$, let 
+\alb
+E_\delta &:=  \left\{\text{$\inf_{t \in [0,1]} U(t) \geq -\delta^{1/2}$ and $\inf_{t \in [0,1]} V(t) \geq -\delta^{1/2}$ }\right\} \\
+E_\delta' &:= \left\{\text{$ U(t) \geq -\delta^{1/2}$ or $  V(t) \geq -\delta^{1/2}$ for each $t\in [0,1]$ }\right\} \\
+G(C) &:= \left\{\sup_{t \in [0,1]} |Z(t)| \leq C \right\} \cap \left\{\text{$U(1) \geq  C^{-1} $ and $V(1) \geq  C^{-1} $}\right\} .
+\ale
+For each $C>1$ we have
+\eqb \label{eqn-bm-cone-asymp}
+ \BB P\left(E_\delta\cap G(C) \right)  \asymp \BB P\left( E_\delta\right)  \asymp \delta^{  \mu} 
+\eqe 
+and
+\eqb \label{eqn-bm-cone-asymp'}
+\BB P\left(E_\delta' \cap G(C) \right)  \asymp \BB P\left(E_\delta'\right)  \asymp \delta^{   \mu'}
+\eqe 
+with the implicit constants independent of $\delta$. 
+\end{lem}
+\begin{proof}
+Let $A$ be as in~\eqref{eqn-bm-matrix}, so that $\wt Z  = (\wt U , \wt V):= A Z$ is a standard two-dimensional Brownian motion. Note that $A$ maps the first quadrant to the cone $F_p$ defined in~\eqref{eqn-F-cone} and the complement of the third quadrant to the cone
+\eqb \label{eqn-F'-cone}
+F_p'  := \left\{w\in \BB C  \,:\,   \op{arg} w \notin \left[\pi, 2\pi - \arctan\frac{\sqrt{1-2p} }{p} \right] \right\}   .
+\eqe
+Let $F_p^\delta$ be the $\delta^{1/2}$-neighborhood of $F_p$ and let $z := \exp\left(\frac{i}{2} \left(\pi - \arctan \frac{\sqrt{1-2p} }{p}  \right)   \right)$ be the unit vector pointing into $F_p$. We have
+\eqbn
+\{\wt Z([0,1]) \subset F_p^{c_1\delta} \} \subset E_\delta \subset   \{\wt Z([0,1]) \subset F_p^{c_2\delta} \}
+\eqen 
+for positive constants $c_1$ and $c_2$ depending only on $A$.
+By scale invariance of Brownian motion, we have
+\eqbn
+\delta^{ \mu}     \BB P\left( \wt Z([0,1]) \subset F_p^\delta \right)
+%= \delta^{\mu}     \BB P\left(\wt Z([0,1])  + \delta^{1/2} z \subset F_p   \right) \\
+%= \delta^{\mu}     \BB P\left( \delta^{-1/2} \wt Z([0,1])  +  z \subset F_p   \right) \\
+= \delta^{ \mu}     \BB P\left(   \wt Z([0,\delta^{-1} ])  +  z \subset F_p   \right)  .
+\eqen
+By \cite[Equation 4.3]{shimura-cone} %applied with $t = \delta^{-1}$ 
+this quantity converges to a finite positive constant as $\delta \rta 0$.  
+We therefore obtain
+$\BB P\left( E_\delta \right) \asymp \delta^{ \mu}$.
+Similarly, $\BB P\left( E_\delta' \right) \asymp \delta^{ \mu'}$.
+This proves the second proportions in~\eqref{eqn-bm-cone-asymp} and~\eqref{eqn-bm-cone-asymp'}. By \cite[Theorem 2]{shimura-cone}, the conditional law of $ \wt Z|_{[0,1]}$ given $\{ \wt Z([0,1]) \subset F_p^\delta\}$ converges in the uniform topology as $\delta\rta 0$ to the law $\wh{\BB P}$ of a continuous path $\wh Z : [0,1]\rta \BB C$ satisfying (with $G(C)$ as in the statement of the lemma)
+\eqbn
+\wh{\BB P}\left( G(C)  \right) > 0 \quad \forall C >1 , \quad \op{and} \quad  \lim_{C\rta\infty} \wh{\BB P}\left( G(C)  \right) = 1 . 
+\eqen
+By combining this observation with our argument above, we obtain the first proportionality in~\eqref{eqn-bm-cone-asymp}. We similarly obtain the first proportionality in~\eqref{eqn-bm-cone-asymp'}.
+\end{proof}
+ \begin{comment}
+Solve[{1 + 2 a r + a^2 == b^2, b r + a b == 0}, {a, b}]
+FullSimplify[% /. {r -> p/(1 - p)}, {0 < p < 1/2}]
+
+mu[p_] := Pi/(2 (Pi - ArcTan[Sqrt[1 - 2 p]/p]))
+Plot[mu[p], {p, 0, 1/2}]
+
+mu0[p_] := Pi/(2 (Pi + ArcTan[Sqrt[1 - 2 p]/p]))
+Plot[mu0[p], {p, 0, 1/2}]
+
+pp[kappa_] := -Cos[4 Pi/kappa]/(1 - Cos[4 Pi/kappa]) 
+FullSimplify[mu[pp[kappa]], {4 < kappa < 8}]
+Plot[mu[pp[kappa]] - kappa/8, {kappa, 4, 8}]
+
+Solve[Pi/(2 (Pi - theta)) == kappa/8, theta]
+FullSimplify[Pi/(2 (Pi + theta)) /. %]
+
+%\pi/\alpha = (shimura \mu)  =2\mu  = \kappa/4, so \alpha = 4\pi/\kappa. Therefore \mu' = \pi/(2 (2\pi - \alpha)) = \kappa/(4(\kappa-2)). 
+\end{comment}
+
+\subsection{Lower bounds for various probabilities}
+\label{sec-prob-lower}
+
+In this section we will prove lower bounds for the probabilities of various rare events associated with the word $X$. This will be accomplished by breaking up a segment of the word $X$ of length $n$ into sub-words of length approximately $\delta^k n$ for $\delta$ small but independent from $n$; then estimating the probabilities of events for each sub-word using \cite[Theorem 2.5]{shef-burger} and Lemma~\ref{prop-bm-cone-asymp}. 
+We start with a lower bound for the probability that a word of length $n$ contains either no burgers or no orders (plus some regularity conditions).
+
+ 
+\begin{lem} \label{prop-X-asymp} 
+Let $\mu$ be as in~\eqref{eqn-cone-exponent}. For $n\in\BB N$ and $C >1$, let $R_n(C)$ be the event that the following is true.
+\begin{enumerate}
+\item $X(-n,-1) $ contains no burgers.
+\item $X(-n,-1)$ contains at least $C^{-1} n^{1/2}$ hamburger orders, at least $C^{-1} n^{1/2}$ cheeseburger orders, and at most $C n^{1/2}$ total orders. 
+\end{enumerate}
+Also let $R_n^*(C)$ be the event that the following is true. 
+\begin{enumerate}
+\item $X(1,n) $ contains no orders.
+\item $X(1,n)$ contains at least $C^{-1} n^{1/2}$ burgers of each type and at most $C n^{1/2}$ total burgers.
+\end{enumerate}
+If $C > 4$, then  
+\eqb \label{eqn-X-burger-asymp}
+\BB P\left(  R_n(C) \right) \geq n^{-\mu + o_n(1)} 
+\eqe 
+and
+\eqb \label{eqn-X-order-asymp}
+\BB P\left( R_n^*(C)  \right) \geq n^{-\mu + o_n(1)} .
+\eqe 
+\end{lem}
+
+In terms of the walk $D = (d ,d^*)$ defined in Section~\ref{sec-burger-prelim}, the event $R_n(C)$ of Proposition~\ref{prop-X-asymp} is the same as the event that the time reversal of $(D - D(-1))|_{[-n,-1]_{\BB Z}}$ stays in the first quadrant for $n$ units of time and ends up at distance of order $n^{1/2}$ away from the boundary of the first quadrant. The event $R_n^*(C)$ is equivalent to a similar condition for the walk $D|_{[1,n]_{\BB Z}}$. Hence the estimates of Lemma~\ref{prop-X-asymp} are natural in light of Lemma~\ref{prop-bm-cone-asymp} and the scaling limit result for $D$ (Theorem~\ref{prop-burger-limit}). 
+
+\begin{remark}
+We will prove a sharper version of the estimate~\eqref{eqn-X-burger-asymp} later, which also includes an upper bound (see Proposition~\ref{prop-J-reg-var} below). 
+\end{remark}
+
+%\begin{remark}As explained in~\cite{blr-exponents}, Lemma~\ref{prop-X-asymp} and the stronger Proposition~\ref{prop-J-reg-var} can be viewed as estimates for the area of the  "envelope of a generic loop" in an FK-weighted random planar map $M$. The paper~\cite{blr-exponents} obtains asymptotics (including upper bounds, but not regular variation) for the area and length of a full generic loop. \end{remark}
+
+\begin{proof}[Proof of Lemma~\ref{prop-X-asymp}]
+We will prove~\eqref{eqn-X-burger-asymp}. The estimate~\eqref{eqn-X-order-asymp} is proven similarly, but with the word $X$ read in the forward rather than the reverse direction. 
+
+Fix $C > 4$. Also fix $\delta < 1/4C^2$ to be chosen later independently of $n$. Let
+\eqb \label{eqn-delta-floor-def}
+\BB k_n := \left\lceil\frac{\log n}{\log \delta^{-1}} \right\rceil 
+\eqe 
+be the smallest integer $k$ such that $\delta^k n \leq 1$. 
+Also fix a deterministic sequence $\xi = (\xi_j)_{j\in\BB N}$ with $\xi_j = o_j(\sqrt j)$ and $\xi_j \leq j^{1/2}$ (to be chosen later, independently of $n$) and for $k\in [1,  \BB k_n]_{\BB Z}$ let $E_{n,k}$ be the event that the following is true. 
+\begin{enumerate}
+\item $X(  - \lfloor \delta^{k-1} n \rfloor , -\lfloor \delta^k n \rfloor -1 )$ has at most $ 0\vee ( C^{-1} (\delta^k n)^{1/2} -1 )$ burgers of each type.
+\item $  C^{-1}(\delta^{k-1} n)^{1/2} \leq \mcl N_\theta \left( X(- \lfloor \delta^{k-1} n \rfloor , -\lfloor \delta^k n \rfloor -1) \right)   \leq C (\delta^{k-1} n)^{1/2} $ for $\theta \in \{\tb H , \tb C\}$.  
+\item $\mcl N_{\tb F}\left( X( - \lfloor \delta^{k-1} n \rfloor , -\lfloor \delta^k n \rfloor -1 ) \right) \leq \xi_{\lfloor \delta^{k-1} n \rfloor}$. 
+\end{enumerate}
+On $\bigcap_{k=1}^{\BB k_n  } E_{n,k}$, the word $X(-n,-1)$ contains no burgers (since each burger in $X(  - \lfloor \delta^{k-1} n \rfloor , -\lfloor \delta^k n \rfloor -1 )$ is cancelled by an order in $X(  - \lfloor \delta^{k} n \rfloor , -\lfloor \delta^{k+1} n \rfloor -1 )$) and at most
+\[
+2(C+1)n^{1/2} \sum_{k=1}^\infty \delta^{\frac{k-1}{2}} \leq (4C+4) n^{1/2}
+\]
+total orders. Furthermore, since $X(-n,- \lfloor \delta n \rfloor)$ contains at least $C^{-1} n^{1/2}$ hamburger orders and at least the same number of cheeseburger orders, so does $X(-n,-1)$. 
+Consequently,  
+\eqb \label{eqn-no-burgers-contain}
+\bigcap_{k=1}^{\BB k_n } E_{n,k} \subset R_{n} (4 C+4)   .
+\eqe   
+The events $E_{n,k}$ for $k\in [1,  \BB k_n]_{\BB Z}$ are independent, so to obtain~\eqref{eqn-X-burger-asymp} (with $4C$ in place of $C$) we just need to prove a suitable lower bound for $\BB P(E_{n,k})$. 
+We will do this using Lemma~\ref{prop-bm-cone-asymp} and the scaling limit result for the walk $D = (d,d^*)$ from Definition~\ref{def-theta-count}. 
+
+We first define an event in terms of this walk. In particular, we let $\wt E_{n,k}$ be the event that the following is true.
+\begin{enumerate}
+\item $\inf_{j \in [ \lfloor \delta^k n\rfloor +1  , \lfloor \delta^{k-1} n \rfloor ]_{\BB Z} } ( d( -j) - d(-\lfloor \delta^k n \rfloor - 1) ) \geq  - \left( 0\vee ( C^{-1} (\delta^k n)^{1/2} -1  -  \xi_{\lfloor \delta^{k-1} n \rfloor}  )   \right) $ and similarly with $d^*$ in place of $d$.
+\item $   C^{-1}(\delta^{k-1} n)^{1/2} +  \xi_{\lfloor \delta^{k-1} n \rfloor} \leq  d(-\lfloor \delta^{k-1} n \rfloor )- d(-\lfloor \delta^k n \rfloor - 1)  \leq  C (\delta^{k-1} n)^{1/2} -  \xi_{\lfloor \delta^{k-1} n \rfloor}$ and similarly with $d^*$ in place of $d$.
+\item $\mcl N_{\tb F}\left( X( - \lfloor \delta^{k-1} n \rfloor , -\lfloor \delta^k n \rfloor -1 ) \right) \leq \xi_{\lfloor \delta^{k-1} n \rfloor }$. 
+\end{enumerate}
+The running infimum of $j\mapsto  d(X(-j,-1))$ up to time $m\in\BB N$ is equal to $-\mcl N_{\tc H}(X(-m,-1))$. A similar statement holds for $d^*$. 
+From this, we infer that $\wt E_{n,k} \subset E_{n,k}$. 
+By \cite[Lemma 3.7]{shef-burger}, we can choose the sequence $\xi$ in such a way that it holds with probability tending to 1 as $m\rta\infty$ that $X(1,m)$ has at most $\xi_{m}$ flexible orders. By \cite[Theorem 2.5]{shef-burger}, as $n\rta \infty$ ($k$ and $\delta$ fixed), the probability of the event $\wt E_{n,k}$ converges to the probability of the event that $ Z$ stays within the $C^{-1} \delta^{1/2}$-neighborhood of the first quadrant in the time interval $[0,1-\delta]$ and satisfies $C^{-1}  \leq -U(1) \leq C$ and $C^{-1} \leq -V(1) \leq C$. By~\eqref{eqn-bm-cone-asymp} of Lemma~\ref{prop-bm-cone-asymp} this latter event has probability $\succeq \delta^\mu$ with the implicit constant independent of $\delta$. Hence we can find $b\in (0,1)$, independent of $\delta$, and $ m_* = m_*(\delta , C ,\xi)$ such that whenever $\lfloor \delta^k n \rfloor \geq m_*$, we have $\BB P(\wt E_{n,k}  ) \geq b \delta^{ \mu }$.
+
+Let $k_*$ be the largest $k\in [1, \BB k_n]_{\BB Z}$ for which $\lfloor \delta^k n \rfloor \geq m_*$. Then 
+\eqbn
+\BB P\left(\bigcap_{k=1}^{k_*} E_{n,k} \right) \geq b^{k_*} \delta^{k_* \mu} \geq b^{\BB k_n} \delta^{\BB k_n \mu} \geq n^{-\mu    + o_\delta(1) } ,
+\eqen 
+with the $o_\delta(1)$ independent of $n$. Since $\lfloor \delta^{k_*+1} n \rfloor  \leq m_*$, the event $\bigcap_{k=k_*+1}^{\BB k_n} E_{n,k} $ is determined by the word $X_{-m_* }\dots X_{-1}$, $\BB P\left(\bigcap_{k=k_*+1}^{\BB k_n} E_{n,k} \right) $ is at least a positive constant which does not depend on $n$. We infer from~\eqref{eqn-no-burgers-contain} that
+\eqbn
+\BB P\left( R_{n} (4C)  \right) \succeq n^{-\mu   + o_\delta(1) } ,
+\eqen
+with the implicit constant depending on $\delta$, but not $n$. Since $\delta$ is arbitrary, this implies~\eqref{eqn-X-burger-asymp}. 
+\end{proof} 
+
+
+
+From Lemma~\ref{prop-X-asymp}, we obtain the following. 
+
+
+\begin{prop}\label{prop-infinite-F}
+Almost surely, there are infinitely many $i \in \BB N$ for which $X(1,i)$ contains no burgers; infinitely many $j\in\BB N$ for which $X(-j,-1)$ contains no orders; and infinitely many $\tb F$-symbols in $X(1,\infty)$. 
+\end{prop}
+\begin{proof}
+For $m\in\BB N$, let $K_m$ be the $m$th smallest $i\in\BB N$ for which $X(1,i)$ contains no burgers (or $K_m = \infty$ if there are fewer than $m$ such $i$). Observe that $K_m$ can equivalently be described as the smallest $i \geq K_{m-1}+1$ for which $X(K_{m-1}+1 ,i)$ contains no burgers. Hence the words $X_{K_{m-1}+1} \dots X_{K_m}$ are iid. It follows that $\{K_m\}_{m\in\BB N}$ is a renewal process. Note that $i\in\BB N$ is equal to one of the times $K_m$ if and only if the word $X(1,i)$ contains no burgers. By Lemma~\ref{prop-X-asymp}, we thus have
+\eqbn
+\sum_{i=1}^\infty \BB P\left(\text{$i = K_m$ for some $m\in\BB N$}\right) \geq \sum_{i=1}^\infty i^{-\mu + o_i(1)} = \infty
+\eqen
+since $\mu < 1$. By elementary renewal theory, %(see, e.g.\ \cite[Theorem 2.1]{barbu-markov-book}) 
+$K_1$ is a.s.\ finite, whence there are a.s.\ infinitely many $i\in\BB N$ for which $X(1,i)$ contains no burgers.  
+We similarly deduce from~\eqref{eqn-X-order-asymp} that there are a.s.\ infinitely many $j\in\BB N$ for which $X(-j,-1)$ contains no orders. To obtain the last statement, we note that for each $m\in\BB N$, we have $\BB P\left(X_{K_m+1} = \tb F\right) = p/2$, so there are a.s.\ infinitely many $m\in\BB N$ for which $X_{K_m+1} = \tb F$. For each such $m$, an $\tb F$ symbol is added to the order stack at time $K_{m}+1$. 
+\end{proof}
+
+
+Next we consider an analogue of Lemma~\ref{prop-X-asymp} which involves $3\pi/2$-cone times instead of $\pi/2$-cone times.
+
+\begin{lem}\label{prop-X-asymp'}
+For $n\in\BB N$ and $C>4$, let $R_n'(C) $ be the event that the following is true.
+\begin{enumerate}
+\item $X(1,i)$ contains a burger for each $i\in [1,  n]_{\BB Z}$.\label{item-R'-burgers}
+\item $X(1,n)$ contains at least $C^{-1} n^{1/2}$ hamburger orders and at least $C^{-1} n^{1/2}$ cheeseburger orders.\label{item-R'-orders}
+\item $|X(1,n)| \leq C n^{1/2}$. \label{item-R'-length}
+\end{enumerate}
+ Also let $(R_n')^*(C)$ be the event that the following is true.
+\begin{enumerate}
+\item $X(-j,-1)$ contains either a hamburger order or a cheeseburger order for each $j\in [1, n]_{\BB Z}$.
+\item $X(-n,-1)$ contains at least $C^{-1} n^{1/2}$ burgers of each type and at most $C n^{1/2}$ total burgers.
+\item $|X(-n,-1)| \leq C n^{1/2}$. 
+\end{enumerate}
+For $C>4$ we have
+\eqb \label{eqn-X-burger-asymp'}
+\BB P\left(R_n'(C) \right) \geq n^{-\mu' + o_n(1)}
+\eqe 
+and
+\eqb \label{eqn-X-order-asymp'}
+\BB P\left((R_n')^*(C) \right) \geq n^{-\mu' + o_n(1)}
+\eqe 
+with $\mu'$ as in~\eqref{eqn-cone-exponent}.
+\end{lem}
+
+In terms of the walk $D = (d, d^*)$, the event $R_n'(C)$ of Lemma~\ref{prop-X-asymp'} says that the coordinates $d$ and $d^*$ do not attain a simultaneous running infimum on the time interval $[1,n]_{\BB Z}$ and that $D$ does not come close to staying in the first quadrant during this time interval or get too far away from 0 during this time interval. The event $(R_n')^*(C)$ has a similar interpretation in terms of the time reversal of $D|_{[-n,-1]_{\BB Z}}$. 
+
+ \begin{proof}[Proof of Lemma~\ref{prop-X-asymp'}]
+We will prove~\eqref{eqn-X-burger-asymp'}. The estimate~\eqref{eqn-X-order-asymp'} is proven similarly, but with the word $X$ read in the reverse, rather than the forward, direction. The proof is similar to that of Lemma~\ref{prop-X-asymp}: we break the word $X$ into increments of length approximately $\delta^k n$ and estimate the probability of an event corresponding to each segment using~\cite[Theorem 2.5]{shef-burger} and Lemma~\ref{prop-bm-cone-asymp}. 
+
+Fix $C>4$, $\delta \in (0, (8C)^{-2}]$, and a deterministic sequence $\xi = (\xi_j)_{j\in\BB N}$ with $\xi_j = o_j(\sqrt j)$ to be chosen later independently of $n$. We assume $\xi_j \leq \delta j^{1/2}$ for each $j\in\BB N$. Let $\BB k_n$ be as in~\eqref{eqn-delta-floor-def}. For $k\in [1, \BB k_n]_{\BB Z}$, let $ E_{n,k}'$ be the event that the following is true.  
+\begin{enumerate}
+\item For each $i\in [\lfloor \delta^k n \rfloor + 1 , \lfloor \delta^{k-1} n \rfloor  ]_{\BB Z}$, at least one of the following three conditions holds: $\mcl N_{\tb H} \left( X(\lfloor \delta^k n \rfloor + 1 , i) \right) \leq 0\vee \left( C^{-1} (\delta^k n)^{1/2} - \xi_{\lfloor \delta^{k-1} n \rfloor  } \right)$; $\mcl N_{\tb C} \left( X(\lfloor \delta^k n \rfloor + 1 , i) \right) \leq 0\vee \left( C^{-1} (\delta^k n)^{1/2} - \xi_{\lfloor \delta^{k-1} n \rfloor }\right)$; or $  X(\lfloor \delta^k n \rfloor+ 1 , i)  $ contains a burger.  \label{item-nonempty-conds} 
+\item $  \mcl N_\theta \left( X( \lfloor \delta^k n \rfloor + 1 , \lfloor \delta^{k-1} n \rfloor ) \right)   \geq C^{-1} (\delta^{k-1} n)^{1/2} $ for $\theta \in \{\tc H , \tc C\}$.  \label{item-nonempty-burgers} 
+\item $\mcl N_{\theta} \left(X(\lfloor \delta^k n \rfloor +1 , \lfloor \delta^{k-1} n \rfloor  )\right) \geq C^{-1} (\delta^{k-1} n)^{1/2} - \xi_{\lfloor \delta^{k-1} n \rfloor }$ for $\theta \in \{\tb H, \tb C\}$. \label{item-nonempty-orders}
+\item $|X( \lfloor \delta^k n \rfloor +1 , \lfloor \delta^{k-1} n \rfloor )| \leq C (\delta^{k-1} n)^{1/2}$. \label{item-nonempty-length}
+\item $\mcl N_{\tb F}\left( X(\lfloor \delta^k n \rfloor +1 , \lfloor \delta^{k-1} n \rfloor ) \right) \leq \xi_{ \lfloor \delta^k n \rfloor }$.  \label{item-nonempty-F}
+\end{enumerate}
+We claim that
+\eqb  \label{eqn-nonempty-contain}
+\bigcap_{k=1}^{\BB k_n } E_{n,k}' \subset R_{n} '(8C)  .
+\eqe  
+First we observe that conditions~\ref{item-nonempty-conds}, \ref{item-nonempty-burgers}, and~\ref{item-nonempty-F} in the definition of $E_{n,k}'$ imply that condition~\ref{item-R'-burgers} in the definition of $R_n'(8C)$ holds on $\bigcap_{k=1}^{\BB k_n } E_{n,k}' $. From condition~\ref{item-nonempty-orders} and~\ref{item-nonempty-length} in the definition of $E_{n,k}'$, we infer that on $\bigcap_{k=1}^{\BB k_n } E_{n,k}'$, we have for $\theta\in \{\tb H, \tb C\}$ that
+\alb
+\mcl N_\theta \left( X(1,n ) \right) &\geq   C^{-1} n^{1/2} - \xi_{n} - C n^{1/2} \sum_{k=2}^{\BB k_n}  \delta^{(k-1 )/2}\\
+& \geq  \frac12 C^{-1} n^{1/2} -  2\delta^{1/2} C n^{1/2} \geq \frac18 C^{-1} n^{1/2}
+\ale
+where the last inequality is by our choice of $\delta$. Thus condition~\ref{item-R'-orders} in the definition of $R_n'(8C)$ holds. Finally, it is clear from condition~\ref{item-nonempty-length} in the definition of $E_{n,k}'$ that condition~\ref{item-R'-length} in the definition of $R_n'(8C)$ holds on $\bigcap_{k=1}^{\BB k_n } E_{n,k}' $. This completes the proof of~\eqref{eqn-nonempty-contain}. 
+
+The events $E_{n,k}'$ for $k\in [1,  \BB k_n]_{\BB Z}$ are independent, so in light of~\eqref{eqn-nonempty-contain}, to obtain~\eqref{eqn-X-burger-asymp'} (with $8C$ in place of $C$) we just need to prove a suitable lower bound for $\BB P(E_{n,k}')$. 
+To this end, for $k\in [1, \BB k_n]_{\BB Z}$ let $\wt E_{n,k}'$ be the event that the following is true. 
+\begin{enumerate}
+\item For each $i \in[ \lfloor \delta^k n \rfloor +1 , \lfloor \delta^{k-1} n \rfloor ]_{\BB Z}$, either $ d( i) - d( \lfloor \delta^k n \rfloor + 1) \geq 0\wedge \left(- C^{-1} (\delta^k n)^{1/2} +\xi_{\lfloor \delta^{k-1} n \rfloor   } \right)$ or $ d^*( i) - d^*( \lfloor \delta^k n \rfloor  + 1) \geq 0\wedge \left( -C^{-1} (\delta^k n)^{1/2} +\xi_{\lfloor \delta^{k-1} n \rfloor  } \right)$.  \label{item-nonempty-conds'}
+\item  $d( \lfloor \delta^{k-1} n \rfloor   )  - d( \lfloor \delta^k n \rfloor  +1)   $ and $d^*(\lfloor \delta^{k-1} n \rfloor   )  - d( \lfloor \delta^k n \rfloor +1) $ are each at least $C^{-1} (\delta^{k-1} n)^{1/2}$. \label{item-nonempty-burgers'}
+\item $\inf_{ i \in[ \lfloor \delta^k n \rfloor  +1 , \lfloor \delta^{k-1} n \rfloor  ]_{\BB Z}} \left( d(i) - d(\lfloor \delta^k n \rfloor +1)\right) \leq - C^{-1} (\delta^{k-1} n)^{1/2} - \xi_{\lfloor \delta^{k-1} n \rfloor }   $ and similarly with $d^*$ in place of $d$. \label{item-nonempty-orders'}
+\item $ \sup_{i \in[\lfloor \delta^k n \rfloor  +1 , \lfloor \delta^{k-1} n \rfloor  ]_{\BB Z}} |D(i)|    \leq (C/2) (\delta^{k-1} n)^{1/2} - \xi_{ \lfloor \delta^{k-1} n \rfloor }  $. \label{item-nonempty-length'}
+\item $\mcl N_{\tb F}\left( X( \lfloor \delta^k n \rfloor  + 1 , \lfloor \delta^{k-1} n \rfloor  ) \right) \leq \xi_{\lfloor \delta^{k-1} n \rfloor }$.  \label{item-nonempty-F'}
+\end{enumerate}
+We claim that $\wt E_{n,k}' \subset E_{n,k}'$. It is clear that conditions~\ref{item-nonempty-burgers'}, and~\ref{item-nonempty-F'} in the definition of $\wt E_{n,k}'$ imply the corresponding conditions in the definition of $E_{n,k}'$. Since the running infima of $i\mapsto d(X(1,i))$ and $i\mapsto d^*(X(1,i))$ up to time $m$ differ from $\mcl N_{\tb H}\left(X(1,m)\right)$ and $\mcl N_{\tb C}\left(X(1,m)\right)$, respectively, by at most $\mcl N_{\tb F}\left(X(1,n)\right)$, we find that conditions~\ref{item-nonempty-orders'} and~\ref{item-nonempty-length'} imply the corresponding conditions in the definition of $E_{n,k}'$. 
+
+Suppose condition~\ref{item-nonempty-conds'} in the definition of $\wt E_{n,k}'$ holds. If $i \in [ \lfloor \delta^k n \rfloor  +1  ,  \lfloor \delta^{k-1} n \rfloor    ]_{\BB Z}$ and $X(\lfloor \delta^k n \rfloor   + 1 , i)$ contains no burgers, then the condition $ d( i) - d( \lfloor \delta^k n \rfloor  + 1) \geq 0\wedge \left(- C^{-1} (\delta^k n)^{1/2} +\xi_{\lfloor \delta^{k-1} n \rfloor  } \right)$ together with condition~\ref{item-nonempty-F'} in the definition of $\wt E_{n,k}'$ implies $\mcl N_{\tb H} \left( X(\lfloor \delta^k n \rfloor  + 1 , i) \right) \leq 0\vee \left( C^{-1} (\delta^k n)^{1/2} - \xi_{  \lfloor \delta^{k-1} n \rfloor } \right)$. A similar statement holds if $ d^*( i) - d^*( \lfloor \delta^k n \rfloor  + 1) \geq 0\wedge \left( -C^{-1} (\delta^k n)^{1/2} +\xi_{\lfloor \delta^{k-1} n \rfloor  } \right)$. This proves our claim. 
+
+It now follows from~ \cite[Theorem 2.5 and Lemma 3.7]{shef-burger} together with~\eqref{eqn-bm-cone-asymp'} of Lemma~\ref{prop-bm-cone-asymp} (c.f.\ the proof of Lemma~\ref{prop-X-asymp}) that if $\xi$ is chosen appropriately (independently of $n$) then there is a constant $b \in (0,1)$, independent of $n$ and $\delta$, and a constant $m_* = m_*(\delta , C ,\xi )$ such that whenever $\lfloor \delta^k n \rfloor  \geq m_*$, we have $\BB P(E_{n,k}' ) \geq b \delta^{ \mu'  }$. We conclude exactly as in the proof of Lemma~\ref{prop-X-asymp}. 
+\end{proof}
+
+
+\subsection{Estimate for the number of flexible orders}
+\label{sec-F-prob}
+
+The main goal of this section is to prove the following more quantitative version of \cite[Lemma 3.7]{shef-burger} (which says that the number of $\tb F$'s in $X(1,n)$ is $o_n(n^{1/2})$ with high probability), which will turn out to be a relatively straightforward consequence of Lemma~\ref{prop-X-asymp'}. 
+
+ 
+\begin{lem} \label{prop-few-F}
+Let $\mu'$ be as in~\eqref{eqn-cone-exponent}. For each $n\in\BB N$ and each $\nu > \mu'$ we have
+\eqb \label{eqn-few-F}
+\BB P\left(\text{$\exists i \geq n$ with $\mcl N_{\tb F}\left(X(1,i)\right) \geq i^\nu$}   \right)    = o_n^\infty(n)       
+\eqe   
+(recall notation~\ref{def-o-notation}). The same holds if we fix $C>1$, let $n' \in [n, Cn]_{\BB Z}$, and condition on the event $\{\text{$X(1,n')$ has no burgers}\}$, in which case the $o_n^\infty(n)$ depends on $C$ but not the particular choice of $n'$. 
+\end{lem}
+ 
+Since $\mu' \in (1/3,1/2)$ for each $p \in (0,1/2)$, we have in particular that~\eqref{eqn-few-F} holds for some $\nu  < 1/2$. In other words, with high probability the number of flexible orders in $X(1,i)$ is of strictly smaller polynomial order than the length of $X(1,i)$, for each $i \geq n$.
+ 
+ 
+\begin{remark} \label{remark-few-F-stronger}
+The exponent $\mu'$ in Lemma~\ref{prop-few-F} is not optimal. We will show in Corollary~\ref{prop-few-F-optimal} below that $\mu'$ can be replaced by $1-\mu \leq \mu'$. However, the proof of Corollary~\ref{prop-few-F-optimal} indirectly uses Lemma~\ref{prop-few-F}. 
+\end{remark}
+
+We will extract Lemma~\ref{prop-few-F} from the following general fact about renewal processes, which will also be used in the proof of the stronger version of Lemma~\ref{prop-few-F} mentioned in Remark~\ref{remark-few-F-stronger}.
+
+\begin{lem} \label{prop-few-renewal}
+Let $(Y_j)$ be a sequence of iid positive integer valued random variables and for $m\in\BB N$ let $S_m := \sum_{j=1}^m Y_j$. For $i\in\BB N$, let $E_i$ be the event that $i = S_m$ for some $m\in\BB N$ and for $n\in\BB N$, let $M_n := \sup\{m \,:\, S_m \leq n\}$ be the number of $i\leq n$ for which $E_i$ occurs. Suppose that for some $\alpha > 0$, either 
+\eqb \label{eqn-few-renewal-upper}
+\BB P(E_i)  \leq i^{-\alpha + o_i(1)} ,\qquad \forall \, i\in\BB N   
+\eqe
+or
+\eqb
+\BB P(Y_1	\geq n)  \geq n^{-(1-\alpha) +o_n(1)} , \qquad \forall \, n\in\BB N.  \label{eqn-few-renewal-lower}
+\eqe
+Then for each $\nu  > 1-\alpha$, 
+\eqb \label{eqn-few-renewal}
+\BB P\left(\text{$\exists i \geq n$ with $M_i \geq i^\nu$}   \right)    = o_n^\infty(n)      .  
+\eqe
+\end{lem}
+
+We will prove Lemma~\ref{prop-few-renewal} by obtaining a moment bound for the quantities $M_n$. This, in turn, will be proven using the following recursive relation between the probabilities of the events $E_i$. 
+
+\begin{lem} \label{prop-renewal-relation}
+Suppose we are in the setting of Lemma~\ref{prop-few-renewal}. Suppose given integers $0 = i_0 < i_1 < \dots <  i_n  $. Then 
+\eqb \label{eqn-E_i-split}
+\BB P\left(\bigcap_{k=1}^n E_{i_k}\right) = \prod_{k=1}^n \BB P(E_{i_k - i_{k-1}}) .
+\eqe
+\end{lem}
+\begin{proof}
+Let $i' > i$ and let $K_i$ be the smallest $m\in\BB N$ for which $S_m \geq i$. Then $E_i =\{S_{K_i} = i\}$ so by the strong Markov property, 
+\eqbn
+\BB P\left(E_{i'} \,|\, Y_1 , \dots , Y_{K_i}  \right) \BB 1_{E_i} = \BB P\left(  \text{$i' - i = S_m - S_{M_n}$ for some $m > M_n$} \right)\BB 1_{E_i} =  \BB P\left( E_{i'-i} \right)\BB 1_{E_i}  .
+\eqen
+Hence, in the setting of~\eqref{eqn-E_i-split} we have
+\[
+\BB P\left(\bigcap_{k=1}^n E_{i_k} \,|\, \bigcap_{k=1}^{n-1} E_{i_k} \right) = \BB P\left(E_{i_n - i_{n-1}}\right) ,
+\]
+so 
+\[
+\BB P\left(\bigcap_{k=1}^n E_{i_k} \right)  = \BB P\left(E_{i_n-i_{n-1} }\right)  \BB P\left( \bigcap_{k=1}^{n-1} E_{i_k} \right) .
+\]
+We can now obtain~\eqref{eqn-E_i-split} by induction on $n$.  
+\end{proof}
+
+Now we can prove a $k$th moment bound for $M_n$ by induction on $k$. 
+ 
+\begin{lem} \label{prop-renewal-moment}
+Suppose we are in the setting of Lemma~\ref{prop-few-renewal}. Then for $k\in\BB N$ we have  
+\eqb \label{eqn-renewal-moment}
+\BB E\left(M_n^k \right) \leq  n^{k(1-\alpha)  + o_n(1)}    .
+\eqe 
+\end{lem}
+\begin{proof}
+First consider the case $k=1$. If the hypothesis~\eqref{eqn-few-renewal-upper} holds, then 
+\eqbn
+\BB E\left(M_n \right) = \sum_{i=1}^n \BB P\left(E_i\right) \leq  \sum_{i=1}^n i^{-\alpha + o_i(1)} = n^{1-\alpha + o_n(1) }. 
+\eqen
+Alternatively, if~\eqref{eqn-few-renewal-lower} holds, then for $m\in\BB N$, 
+\alb
+\BB P\left(M_n \geq m \right)  = \BB P\left(S_m \leq n \right) \leq  \BB P\left(\max_{j \in [1, m]_{\BB Z} } Y_j \leq n \right) = \BB P\left(Y_1 \leq n\right)^m .
+\ale
+By~\eqref{eqn-few-renewal-lower} we have
+\eqbn
+\BB P\left(Y_1 \leq n\right)^m \leq \left(1 - n^{-(1-\alpha) + o_n(1)} \right)^m .
+\eqen
+Hence
+\eqbn
+\BB E\left(M_n \right) = \sum_{m=1}^n \BB P\left(M_n \geq m  \right) \leq \sum_{m=1}^n\left(1 - n^{-(1-\alpha) + o_n(1)} \right)^m \leq n^{1-\alpha + o_n(1)} .
+\eqen
+This proves~\eqref{eqn-renewal-moment} for $k=1$. 
+
+Now consider the case $k>1$.  
+By Lemma~\ref{prop-renewal-relation},
+\begin{align} \label{eqn-k-moment-expand}
+\BB E\left(M_n^k \right)  
+&\preceq   \sum_{i=1}^n \sum_{i \leq  j_1 ,  \dots , j_{k-1} \leq n} \BB P\left( E_i\cap E_{j_1} \cap\dots \cap E_{j_{k-1}} \right)\notag \\ 
+&\preceq  \sum_{i=1}^n \BB P(E_i) + \sum_{i=1}^n \sum_{m=1}^{k-1}  \sum_{i <  j_1 < \dots < j_m \leq n} \BB P\left( E_i\cap E_{j_1} \cap\dots \cap E_{j_m} \right)\notag \\
+&=  \sum_{i=1}^n \BB P(E_i) +    \sum_{i=1}^n \BB P(E_i) \sum_{m=1}^{k-1}  \sum_{i <  j_1 <\dots < j_m \leq n} \BB P\left( E_{j_1-i} \cap\dots \cap E_{j_m -i} \right) \notag\\
+&\leq   \sum_{i=1}^n \BB P(E_i) +     \sum_{i=1}^n \BB P(E_i) \sum_{m=1}^{k-1} \sum_{1 \leq  j_1< \dots< j_m \leq n } \BB P\left( E_{j_1 } \cap\dots \cap E_{j_m  } \right) \notag \\
+&\leq \BB E(M_n)  \sum_{m=0}^{k-1}  \BB E\left(M_n^m   \right),
+\end{align}
+with implicit constants depending on $k$, but not $n$. We can now obtain~\eqref{eqn-renewal-moment} by induction on $k$. 
+\end{proof}
+
+
+\begin{proof}[Proof of Lemma~\ref{prop-few-renewal}]
+By Lemma~\ref{prop-renewal-moment} and the Chebyshev inequality, for $\nu > 1-\alpha$ and $k\in\BB N$, we have
+\eqbn
+\BB P\left(M_n \geq i^{ \nu} \right) \leq i^{k(1-\alpha-\nu)  + o_i(1)} .
+\eqen
+We conclude by applying the union bound. 
+\end{proof}
+
+
+\begin{proof}[Proof of Lemma~\ref{prop-few-F}]
+Let $K_0 = 0$ and for $m\in\BB N$, let $K_m$ be the $m$th smallest $i\in\BB N$ such that $X(1,i)$ contains no burgers. The times $K_m - K_{m-1}$ are iid and each has the same law as $K_1$. If $X(1,i)$ contains a burger for each $i\in [1,n]_{\BB Z}$, then $K_1 > n$. By Lemma~\ref{prop-X-asymp'}, we therefore have
+\eqbn
+\BB P\left(K_1 > n\right)  \geq n^{-\mu' + o_n(1)}. 
+\eqen
+Each time $i$ at which $\mcl N_{\tb F}\left(X(1,i)\right)$ increases is necessarily one of the times $K_m$. Thus~\eqref{eqn-few-F} follows from Lemma~\ref{prop-few-renewal}. The conditional version of the lemma follows by combining the unconditional version with Lemma~\ref{prop-X-asymp}. 
+\end{proof}
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

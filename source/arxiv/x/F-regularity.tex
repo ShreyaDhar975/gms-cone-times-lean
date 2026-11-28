@@ -1,0 +1,426 @@
+
+\subsection{Statement and overview of the proof}
+\label{sec-F-reg-setup}
+
+The goal of this section is to prove a regularity statement for the conditional law of the word $X(1,n)$ given the event that it contains no burgers. It will be convenient to read the word backwards, rather than forward, so we will mostly work with $X(-n,-1)$ instead of $X(1,n)$. 
+
+We will use the following notation. Let $J$ be the smallest $j\in\BB N$ for which $X(-j,-1)$ contains a burger. Note that $\{J > n\} $ is the same as the event that $X(-n,-1)$ contains no burgers, or the event that the walk $D$, run backward from time 0, stays in the first quadrant for $n$ units of time.
+Let $\mu'$ be as in Lemma~\ref{prop-few-F} and fix $\nu \in (\mu',1/2)$. Let $F_n$ be the event that $\mcl N_{\tb F} \left(X(-n,-1)\right) \leq n^\nu$, so that by Lemma~\ref{prop-few-F} we have $\BB P(F_n) \geq 1- o_n^\infty(n)$. For $\ep > 0$ and $n\in\BB N$, let $E_n(\ep)$ be the event that $J > n$ and $X(-n,-1)$ contains at least $\ep n^{1/2}$ hamburger orders and at least $\ep n^{1/2}$ cheeseburger orders. Let 
+\eqb \label{eqn-a-def}
+a_n(\ep) := \BB P\left( E_n(\ep) \,|\, J  >n   \right) .
+\eqe 
+The main result of this section is the following. 
+
+
+\begin{prop} \label{prop-F-regularity}
+In the above setting, 
+\eqb \label{eqn-a-lim}
+\lim_{\ep\rta 0} \liminf_{n\rta\infty} a_n(\ep) = 1 .
+\eqe 
+\end{prop}
+
+Proposition~\ref{prop-F-regularity} is the key input in the proof of Theorem~\ref{thm-no-burger-conv} below, which gives a scaling limit for the path $Z^n$ conditioned on the event $\{J > n\}$. This theorem, in turn, is the key input in the proof of Theorem~\ref{thm-cone-limit}. 
+  
+We now give a brief overview of the proof of Proposition~\ref{prop-F-regularity}. We will start by reading the word $X$ forward. For $n\in\BB N$, let $K_n$ be the last time $i\leq n$ for which $X(1,i)$ contains no burgers. We will argue (via an argument based on translation invariance of the word $X$) that $X(1,K_n)$ has uniformly positive probability to contain at least $\ep n^{1/2}$ hamburger orders and at least $\ep n^{1/2}$ cheeseburger orders if $\ep$ is chosen sufficiently small. For $m\in\BB N$, the conditional law of $X_1 \dots X_{m}$ given $\{K_n = m+1\}$ is the same as its conditional law given that $X(1,m)$ contains no burgers, which by translation invariance is the same as the law of $X(-m,-1)$ given $\{J>m\}$. This will allow us to extract a (possibly very sparse) sequence $m_j \rta \infty$ for which $\liminf_{j\rta\infty} a_{m_j}(\ep) >0$. This is accomplished in Section~\ref{sec-F-reg-forward}. 
+ 
+In Section~\ref{sec-F-reg-cond}, we will prove a general result which, for $s\in (0,1)$, allows us to compare the conditional law of $Z^n(\cdot) - Z^n(-s)$ given $\{J > n\}$ and a realization of $X_{-\lfloor n s \rfloor} \dots X_{-1}$ to the law of $Z(\cdot) - Z(-s)$ conditioned to stay in a neighborhood of the third quadrant. 
+
+In Section~\ref{sec-F-reg-reverse}, we will use the result of Section~\ref{sec-F-reg-cond} to show that if $a_m(\ep)$ is bounded below for some small $\ep > 0$ and $m$ is very large, then $a_n(\ep)$ is close to 1 for $n\geq m$ such that $m/n$ is of constant order. The intuitive reason why this is the case is that if $\ep$ is very small and $E_m(\ep)$ fails to occur, then it is unlikely that $J > n$; and if $E_m(\ep) \cap \{J>n\}$ occurs, then (by \cite[Theorem 2.5]{shef-burger}) $E_n(\ep)$ is likely to occur for small $\ep$. We will then complete the proof of Proposition~\ref{prop-F-regularity} using an induction argument and the results of Section~\ref{sec-F-reg-forward}. See Figure~\ref{fig-F-regularity} for an illustration of the basic idea of this argument.
+
+\begin{figure}[ht!]
+ \begin{center}
+\includegraphics{drawing-F-regularity.pdf} 
+\caption{An illustration of the main ideas of the proof of Proposition~\ref{prop-F-regularity}. Fix $\delta > 0$ and suppose $m < n \in\BB N$ with $m \geq \delta n$. Left figure: suppose the event $E_m(\ep)$ occurs, i.e.\ the path $D$ (defined as in~\eqref{eqn-discrete-paths}) is at uniformly positive distance from the boundary of the first quadrant at time $m$. By Lemma~\ref{prop-Z-cond-limit}, if $m$ is very large then it holds with uniformly positive probability that $J>n$ and $E_n(\ep)$ occurs, i.e.\ $D$ stays in the first quadrant until time $n$ and ends up at uniformly positive distance away from the boundary. Right figure: if $E_m(\ep)$ fails to occur and $n$ is very large, then it is unlikely that $J>n$. Hence if we are given an $m$-independent lower bound for $a_m(\ep)$ for some $m\in\BB N$ and $\ep  >0$, then Bayes' rule and an induction argument imply that $a_n(\ep)$ is close to 1 for $n > 2m$, say. We prove the existence of arbitrarily large values of $m$ for which $a_m(\ep)$ is uniformly positive in Section~\ref{sec-F-reg-forward}.} \label{fig-F-regularity}
+\end{center}
+\end{figure}
+  
+
+\subsection{Regularity along a subsequence} 
+\label{sec-F-reg-forward}
+
+In this section we will prove the following result, which is a much weaker version of Proposition~\ref{prop-F-regularity}.  
+
+\begin{lem}  \label{prop-F-regularity-subsequence}
+In the notation of~\eqref{eqn-a-def}, there is a $\ep_0 > 0$ and a $q_0 \in (0,1)$ such that for $\ep \in (0,\ep_0]$ there exists a sequence of positive integers $m_j \rta \infty$ (depending on $\ep$) such that for each $j\in\BB N$, 
+\eqb \label{eqn-subsequence-regularity} 
+a_{m_j}(\ep) \geq  q_0 . 
+\eqe 
+\end{lem}
+
+
+For the proof of Lemma~\ref{prop-F-regularity-subsequence}, we first need a result to the effect that the $\tb F$-excursions around 0, i.e.\ the discrete interval $[\phi(i) , i]_{\BB Z}$ containing 0 with $X_i = \tb F$, have uniformly positive probability to have a positive fraction of their length on the left side of 0. 
+
+
+\begin{figure}
+ \begin{center}
+\includegraphics{drawing-F-symmetry.pdf} 
+\caption{An illustration of the proof of Lemma~\ref{prop-F-symmetry} in the case when the event $Q_n$ occurs and $K_0^n < \phi(K_{\lfloor n/2\rfloor}^n)$.
+Each pair of times corresponding to a flexible order and its match are joined by an arc. Intervals belonging to $\mcl I_n$ are shown in blue with square endpoints. Points shown in red are those for which we know $A_i^n(\ep)$ occurs. If we make $\ep > 0$ small enough, the red points occupy a uniformly positive fraction of $[0,n]$ with uniformly positive probability. Since $\BB P(A_i^n(\ep))$ does not depend on $i$, this yields a lower bound for $\BB P(A_i^n(\ep))$. On the other hand, if $Q_n$ occurs and $K_0^n \geq \phi(K_{\lfloor n/2\rfloor}^n)$ then $A_{\lfloor n/2\rfloor}^n(\ep)$ must occur, so we get a lower bound for $\BB P(A_{\lfloor n/2\rfloor}^n(\ep))$. We then get a lower bound for $\BB P(A_n(\ep)) = \BB P(A_0^n(\ep))$ using translation invariance.
+} \label{fig-F-symmetry}
+\end{center}
+\end{figure}
+  
+
+\begin{lem} \label{prop-F-symmetry}
+For $n\in\BB N$, let $K_n$ be the largest $i\in[1, n]_{\BB Z}$ for which $X_i = \tb F$ and $\phi(i) \leq 0$ (or $K_n = 0$ if no such $k$ exists). For $\ep \geq 0$, let $A_n(\ep)$ be the event that $K_n \not=0$ and $K_n \leq (1-\ep) (K_n - \phi(K_n))$. There exists $\ep_0 > 0$, $n_0\in\BB N$, and $q_0 \in (0,1/3)$ such that for each $\ep \in (0,\ep_0]$ and $n\geq n_0$, 
+\eqbn
+\BB P\left(   A_n(\ep) \right)  \geq 3 q_0 .
+\eqen
+\end{lem} 
+\begin{proof}
+The idea of the proof is as follow. We look at a carefully chosen collection of disjoint discrete intervals $I = [\phi(j) ,  j]_{\BB Z}$ with $X_j = \tb F$. We will choose these intervals in such a way that for each such interval $I$, the event $A_n(\ep)$ occurs (with $i$ rather than 0 playing the role of the starting point of the word $X$) whenever $i \in I$ with $i \geq \ep(j-\phi(j)) + \phi(j)$ (i.e., for ``most" points of $I$). We then use translation invariance to conclude the statement of the lemma. See Figure~\ref{fig-F-symmetry} for an illustration.
+
+For $n\in\BB N$ and $i\in\BB Z$, let $K_i^n$ be the largest $j\in [i+1, i+n]_{\BB Z}$ for which $X_j = \tb F$ and $\phi(j) \leq i$ (if such a $j$ exists) and otherwise let $K_i^n  = i$. For $\ep \geq 0$, let $A_i^n(\ep)$ be the event that $K_i^n \not=i$ and $K_i^n - i \leq (1- \ep)(K_i^n - \phi(K_i^n))$, so in particular $A_i^n(0) = \{K_i^n \not=i\}$. Note that $A_0^n(\ep) = A_n(\ep)$, and on the event $A_n(0)$ we have $K_n = K_0^n$. By translation invariance,
+\eqb \label{eqn-A-translate}
+\BB P\left(A_i^n(\ep) \right) = \BB P\left(A_n(\ep)\right) ,\qquad \forall i \in\BB Z,\qquad \forall \ep \geq 0.
+\eqe
+ 
+Let $Q_n$ be the event that the following is true (using the re-scaled discrete paths from~\eqref{eqn-Z^n-def}).
+\begin{enumerate} 
+\item For each $t\in   [1,2]$ we have (in the notation~\eqref{eqn-Z^n-def}) either $U^n(t) \geq U^n(1/2) + 1$ or $V^n(t) \geq V^n(1/2)+1$. \label{item-shift-event1,2}
+\item For each $t\in [1/2 , 1]$, either $U^n(t) \geq U^n(0)+1$ or $V^n(t) \geq V^n(0)+1$. \label{item-shift-event1/2,1}
+\item The events $A_0^n(0)$ and $A_{\lfloor n/2 \rfloor}^n(0)$ occurs. \label{item-shift-event-F}
+\end{enumerate}
+ By \cite[Theorem 2.5]{shef-burger} (to deal with the first two conditions) and Proposition~\ref{prop-infinite-F} (to deal with condition~\ref{item-shift-event-F}), there exists $\wt q_0 \in(0,1)$ and $\wt n_0 \in \BB N $ such that for $n\geq \wt n_0$, we have $\BB P\left(Q_n\right) \geq \wt q_0$. We observe that for each $i\in \BB Z$, $n^{-1} (K_i^n-1)$ is a $\pi/2$-cone time for $Z^n$ (Definition~\ref{def-cone-time}) with $v_{Z^n}(n^{-1}(K_i^n-1) ) \leq n^{-1} i$. Consequently, condition~\ref{item-shift-event1,2} in the definition of $Q_n$ implies $K_i^n \leq n$ for each $i\in [1,  n/2]_{\BB Z}$. Similarly, condition~\ref{item-shift-event1/2,1} in the definition of $Q_n$ implies $K_0^n < \lfloor n/2 \rfloor$. 
+
+We claim that on $Q_n$, each $i\in [1,  K_0^n ]_{\BB Z}$ satisfies $K_i^n = K_0^n$. Since $K_i^n \leq n$, it follows from maximality of $K_i^n$ that either $K_i^n = K_0^n$ or $\phi(K_i^n) > 0$. Since two distinct discrete intervals between a $\tb F$ and its match are either nested or disjoint, if $\phi(K_i^n) >0$, then $[\phi(K_i^n) ,   K_i^n]_{\BB Z} \subset (\phi(K_0^n) ,  K_0^n)_{\BB Z}$, which contradicts maximality of $K_i^n$. Therefore we in fact have $K_i^n = K_0^n$. 
+
+We next claim that on $Q_n$, we have $[\phi(K_i^n) , K_i^n]_{\BB Z}\subset  [K_0^n  +1 ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$ for each $i \in [K_0^n +1 ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$. 
+Indeed, on $Q_n$ both $K_i^n$ and $K_{\lfloor n/2 \rfloor}^n$ are at most $n$, so if $K_i^n > K_{\lfloor n/2 \rfloor}^n$ then since $\phi(K_i^n) \leq i  < \lfloor n/2 \rfloor$, we contradict maximality of $K_{\lfloor n/2 \rfloor}^n$. 
+Hence either $K_i^n \in [\phi(K_{\lfloor n/2 \rfloor}^n) , K_{\lfloor n/2 \rfloor}^n]_{\BB Z}$ or $K_i^n \in [i ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$. The former case is impossible since two distinct discrete intervals between a $\tb F$ and its match are either nested or disjoint, so $K_i^n \in  [i ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$. 
+If $\phi(K_i^n) < 0$, then since $K_0^n + 1 \leq K_i^n \leq n$ we contradict maximality of $K_0^n$. 
+Hence we must have $\phi(K_i^n) \geq 0$ so since distinct discrete intervals between a $\tb F$ and its match are either nested or disjoint, we have $\phi(K_i^n) \geq K_0^n +1$. 
+ 
+Let $\mcl I_n$ be the set of maximal $\tb F$-intervals in $[K_0^n  +1 ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$, i.e.\ the set of discrete intervals $I = [\phi(j) ,   j]_{\BB Z} \subset [K_0^n+1 ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1 ]_{\BB Z}$ with $X_j = \tb F$ which are not contained in any larger such discrete interval. Note that we might have $\phi(K_{\lfloor n/2 \rfloor}^n) < K_0^n$, in which case $\mcl I_n$ is empty. 
+For $I = [\phi(j) , j]_{\BB Z} \in \mcl I_n$, we write $|I| = j - \phi(j)$. 
+ 
+We claim that if $Q_n$ occurs and $i \in [\phi(j)  , j -1]_{\BB Z}$ for some $I = [\phi(j) ,  j]_{\BB Z} \in\mcl I_n $, then $K_i^n = j$ (so in particular $A_i^n(0)$ occurs). Indeed, we have $[\phi(K_i^n)  , K_i^n]_{\BB Z}\subset  [K_0^n  +1 ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$ (by the argument above) and $i\in [\phi(j)   , j - 1]_{\BB Z}$, so the claim follows from maximality of $I$ and of $K_i^n$. Conversely, if $i \in [K_0^n +1  , \phi(K_{\lfloor n/2 \rfloor}^n ) -1]_{\BB Z}$ and $A_i^n(0)$ occurs, then $[\phi(K_i^n) , K_i^n]_{\BB Z} \in \mcl I_n$. Thus $\mcl I_n$ can alternatively be described as the set of discrete intervals $[\phi(K_i^n) , K_i^n]_{\BB Z}$ for $i\in [K_0^n+1 , \phi(K_{\lfloor n/2 \rfloor}^n) ]_{\BB Z}$.
+Consequently, if $i\in [K_0^n  +1 ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$ and $A_i^n(0)$ occurs, then $i \in [\phi(j)  , j -1]_{\BB Z}$ for some $I = [\phi(j) ,  j]_{\BB Z} \in\mcl I_n $. 
+By splitting $[1,n/2]_{\BB Z}$ into the three intervals $[0,K_0^n]_{\BB Z}$, $[K_0^n  +1 ,  \phi( K_{\lfloor n/2 \rfloor}^n)-1]_{\BB Z}$, and $[\phi(K_{\lfloor n/2 \rfloor}^n) , n/2]_{\BB Z}$, we obtain 
+\eqb \label{eqn-A(0)-sum}
+\sum_{i=1}^{\lfloor n/2 \rfloor} \BB 1_{A_i^n(0)} \leq \sum_{I \in \mcl I_n } |I|  + K_0^n    + \lfloor n/2 \rfloor - (\phi(K_{\lfloor n/2 \rfloor}^n) \vee 0 ) .
+\eqe 
+
+On the other hand, if $i\in [\phi(j), j-1]_{\BB Z}$ for some $I =[\phi(j),j]_{\BB Z} \in \mcl I_n$ and $i \geq \ep (j-\phi(j)) + \phi(j)$, then since $K_i^n = j$, the event $A_i^n(\ep)$ occurs. As argued above, on $Q_n$ we have $K_i^n = K_0^n$ for each $i\in [1, K_0^n]_{\BB Z}$ so if $i\in [\ep K_0^n ,  K_0^n]_{\BB Z}$ then $A_i^n(\ep)$ occurs.
+Therefore, on $Q_n$ we have
+\eqb \label{eqn-A(ep)-sum}
+\sum_{i=1}^{\lfloor n/2 \rfloor} \BB 1_{A_i^n(\ep)} \geq (1-\ep) \sum_{I \in \mcl I_n } |I|   + (1- \ep)  K_0^n  .
+\eqe 
+By Proposition~\ref{prop-infinite-F}, $\BB P\left(A_i^n(0) \right) \rta 1$ as $n\rta \infty$ (uniformly in $i$ by translation invariance) so for sufficiently large $n$ (depending only on $\wt q_0$),
+\eqbn
+\BB E\left( \BB 1_{  Q_n} \sum_{i=1}^{\lfloor n/2 \rfloor} \BB 1_{A_i^n(0)} \right)  = \sum_{i=1}^{\lfloor n/2 \rfloor} \BB P\left(A_i^n(0) \cap  Q_n\right)\geq \left(\BB P(Q_n) - o_n(1) \right)  \lfloor n/2 \rfloor    \geq  \frac{ \wt q_0 }{2}    \lfloor n/2 \rfloor . 
+\eqen
+By~\eqref{eqn-A(0)-sum},
+\eqbn
+\BB E\left( \BB 1_{ Q_n} \sum_{I \in \mcl I_n } |I| \right) + \BB E\left(\BB 1_{  Q_n}   K_0^n   \right) +  \BB E\left( \BB 1_{ Q_n}( \lfloor n/2 \rfloor - (\phi(K_{\lfloor n/2 \rfloor}^n) \vee 0 ) ) \right)  \geq  \frac{ \wt q_0 }{2}  \lfloor n/2 \rfloor  . 
+\eqen
+By~\eqref{eqn-A(ep)-sum},
+\eqb \label{eqn-P(A(ep))-sum}
+\BB E\left(\BB 1_{ Q_n} \sum_{i=1}^{\lfloor n/2 \rfloor} \BB 1_{A_i^n(\ep)} \right) \geq (1-\ep) \frac{ \wt q_0  }{2} \lfloor n/2 \rfloor - \BB E\left( \BB 1_{  Q_n}( \lfloor n/2 \rfloor - (\phi(K_{\lfloor n/2 \rfloor}^n) \vee 0 ) ) \right)  - \ep \BB E\left(\BB 1_{Q_n} K_0^n\right)   .
+\eqe 
+
+On the event $A_{\lfloor n/2 \rfloor}^n(\ep)^c$, we have $ \lfloor n/2 \rfloor - \phi(K_{\lfloor n/2 \rfloor}^n) \leq \ep n$. Therefore,
+\alb
+\BB E\left( \BB 1_{  Q_n}( \lfloor n/2 \rfloor - (\phi(K_{\lfloor n/2 \rfloor}^n) \vee 0 ) ) \right) &\leq  \lfloor n/2 \rfloor \BB P\left(A_{\lfloor n/2 \rfloor}^n(\ep) \cap   Q_n\right)  +  \ep n \BB P\left(A_{\lfloor n/2 \rfloor}^n(\ep)^c \cap   Q_n  \right)  \\
+&\leq  \lfloor n/2 \rfloor \BB P\left(A_{\lfloor n/2 \rfloor}^n(\ep)  \right)  +  \ep n .
+\ale
+By definition of $K_0^n$, $\BB E\left(\BB 1_{Q_n} K_0^n\right) \leq  n$, so~\eqref{eqn-P(A(ep))-sum} implies that for sufficiently large $n$, 
+\alb
+\BB E\left(\BB 1_{  Q_n} \sum_{i=1}^{\lfloor n/2 \rfloor} \BB 1_{A_i^n(\ep)} \right)  +   \lfloor n/2 \rfloor \BB P\left(A_{\lfloor n/2 \rfloor}^n(\ep)  \right)      \geq   (1-\ep) \frac{ \wt q_0 }{2} \lfloor n/2 \rfloor  - 2\ep n .
+\ale
+By~\eqref{eqn-A-translate},  
+\eqbn
+(1 + \ep ) \lfloor n/2 \rfloor \BB P\left(A_n(\ep)\right) \geq (1- \ep) \frac{\wt q_0}{2}  \lfloor n/2 \rfloor  - 2\ep n .
+\eqen
+Re-arranging this inequality implies the statement of the lemma for appropriate $\ep_0 >0$, $q_0 \in(0,1/3)$, and $n_0\in\BB N$.  
+\end{proof}
+
+From Lemma~\ref{prop-F-symmetry}, we can extract a lower bound for the number of leftover hamburger orders and cheeseburger orders in the word $X(1,K_n)$. 
+
+
+\begin{lem}\label{prop-K-regularity}
+Let $K_n$ be defined as in the statement of Lemma~\ref{prop-F-symmetry}. For $\ep  >0$, let $G_n(\ep)$ be the event that $X(1,K_n)$ contains at least $\ep \sqrt{K_n}$ hamburger orders and at least $\ep \sqrt{K_n}$ cheeseburger orders. Let $q_0$ be as in Lemma~\ref{prop-F-symmetry}. There exists $\ep_0 > 0$ and $n_0\in\BB N$ (depending only on $q_0$) such that for $\ep \in (0,\ep_0]$ and $n\geq n_0$, 
+\eqbn
+\BB P\left(  G_n(\ep) \right)  \geq 2q_0 .
+\eqen
+\end{lem}
+\begin{proof}
+The rough idea of the proof is as follows. By Lemma~\ref{prop-F-symmetry}, we know that for small enough $\wt \ep > 0$ we have $\phi(K_n) \leq -\wt \ep K_n$ with uniformly positive probability. By~\cite[Theorem 2.5]{shef-burger} (and since $X_1\dots X_{K_n}$ is independent from $\dots X_{-2} X_{-1}$), the word $X(-\wt \ep K_n , -1)$ is likely to contain at least of order $K_n^{1/2}$ burgers of each type. If this is the case and $X(1,K_n)$ contains too few burgers of either type, then $\phi(K_n)$ would have to be larger than $-\wt \ep K_n$. We now proceed wit the details. 
+
+Let $\wt \ep_0 > 0$ and $\wt n_0 \in \BB N$ be chosen so that the conclusion of Lemma~\ref{prop-F-symmetry} holds (with $\wt \ep_0$ in place of $\ep_0$ and $\wt n_0$ in place of $n_0$). For $n\in\BB N$ let $ A_n(\wt\ep_0)$ be the event of that lemma (with $\ep = \wt\ep_0$). Then for $n\geq \wt n_0$, we have $\BB P\left(A_n(\wt\ep_0) \right) \geq 3q_0$. 
+
+Fix $\alpha \in (0,1)$. Let $F_{K_n}$ be defined as in Section~\ref{sec-F-reg-setup} with $K_n$ in place of $n$ and $X(1,K_n)$ in place of $X(-K_n,-1)$. By Lemma~\ref{prop-few-F}, we can find $m \in \BB N$ such that the probability that there is even one $k\geq m$ such that $X(1,k)$ contains more than $k^\nu$ $\tb F$-symbols is at most $\alpha/2$. By Proposition~\ref{prop-infinite-F}, we can find $n_0' \geq \wt n_0$ such that for $n\geq n_0'$, we have $\BB P\left(K_n \geq m\right) \geq 1-\alpha/2$. For $n\geq n_0'$, we therefore have 
+\eqb \label{eqn-K-few-F}
+\BB P\left(F_{K_n}  \right) \geq 1 - \alpha .
+\eqe 
+For $\ep > 0$ and $k\in\BB N$, let $J_k^H(\ep)$ (resp. $J_k^C(\ep)$) be the smallest $j\in\BB N$ for which the word $X(-j,0)$ contains at least $\ep k^{1/2} + k^\nu + 1$ hamburgers (resp. cheeseburgers). By \cite[Theorem 2.5]{shef-burger}, the times $J_k^H(\ep)$ and $J_k^C(\ep)$ are typically of order $\ep^2 k  $. More precisely, we can find $\ep_0  \in (0,\wt\ep_0]$ and $k_0  \in \BB N$ such that for $k\geq k_0$ and $\ep \in (0,\ep_0]$, 
+\eqbn
+\BB P\left(J_k^H(\ep) \vee J_k^C(\ep) \geq  \wt\ep_0^2 k  \right) \leq \alpha .
+\eqen
+By Proposition~\ref{prop-infinite-F}, we can find $n_0  \geq n_0'$ such that for $n \geq n_0 $, we have $\BB P\left(K_n \leq   k_0\right) \leq  \alpha$. 
+
+On the event $G_n(\ep)^c \cap F_{K_n}$, we have $-\phi(K_n) \leq J_{K_n}^H(\ep) \vee J_{K_n}^C(\ep)$. Since $G_n(\ep)^c \cap F_n \cap \{K_n \geq k_0\}$ is independent from $\dots X_{-2} X_{-1}$, it follows that for $n\geq n_0'$ we have
+\alb
+&\BB P\left(G_n(\ep)^c \cap F_{K_n} \cap \{-\phi(K_n) \geq \wt \ep_0^2 K_n    \}    \right) \\
+ &\qquad \qquad \leq \BB P\left(K_n \leq   k_0 \right) + \BB E\left( \BB P\left(  G_n(\ep)^c \cap F_{K_n} \cap \{-\phi(K_n) \geq \wt \ep_0^2 K_n    \} \,|\, X_1 X_2 \dots        \right) \BB 1_{(K_n \geq   k_0)} \right) \\
+ &\qquad \qquad \leq \alpha + \BB E\left( \BB P\left(J_{K_n}^H(\ep) \vee J_{K_n}^C(\ep) \geq \wt \ep_0^2 K_n \,|\, K_n \right) \BB 1_{(K_n \geq   k_0)} \right) 
+ \leq 2\alpha .
+\ale
+By definition, on the event $A_n(\wt\ep_0)$ we have $-\phi(K_n) \geq \wt\ep_0^2 K_n$, so we have
+\eqbn
+\BB P\left(  -\phi(K_n) \geq \wt \ep_0^2 K_n  \right) \geq 3q_0 .
+\eqen
+Therefore,
+\eqbn
+\BB P\left(G_n(\ep)^c \cap F_{K_n} \right) \leq 1-3q_0 + 2\alpha .
+\eqen
+By combining this with~\eqref{eqn-K-few-F} we obtain
+\eqbn
+\BB P\left(G_n(\ep) \right) \geq 3q_0 - 3\alpha  .
+\eqen
+Since $\alpha$ is arbitrary this implies the statement of the lemma.
+\end{proof}
+
+ 
+
+
+\begin{proof}[Proof of Lemma~\ref{prop-F-regularity-subsequence}]
+Let $q_0$ be as in Lemma~\ref{prop-F-symmetry}. For $n\in\BB N$, define the time $K_n$ as in Lemma~\ref{prop-F-symmetry}. Choose $\ep_0 > 0$ and $n_0\in\BB N$ such that the conclusion of Lemma~\ref{prop-K-regularity} holds, and fix $\ep \in (0,\ep_0]$. By Proposition~\ref{prop-infinite-F}, if we are given $j \in \BB N$, we can choose $n \geq n_0$ such that $\BB P\left( j+1 \leq K_n \leq n \right) \geq 1-q_0/2$. Henceforth fix such an $n$. Then with $G_n(\ep)$ as in the statement of Lemma~\ref{prop-K-regularity}, we have
+\eqbn
+\BB P\left(G_n(\ep ) \cap \{j+1 \leq K_n \leq n\}\right) \geq  \frac32 q_0 .
+\eqen
+We therefore have
+\eqbn
+ \frac32 q_0 \leq \sum_{k=j+1}^n \BB P\left(G_n(\ep) \,|\, K_n = k\right) \BB P\left(K_n = k\right) .
+\eqen
+Hence we can find some $m_j \in [j  , n-1]_{\BB Z}$ for which
+\eqbn
+\BB P\left(G_n(\ep) \,|\, K_n = m_j+1 \right) \geq  \frac32  q_0 .
+\eqen
+We can write $\{K_n = m_j+1\}$ as the intersection of the event that $X(1,m_j )$ contains no burgers; and the event that $X_{m_j+1} = \tb F$ and $\mcl N_{\tb F}\left( X(m_j+2,n) \right) = 0$. The latter event is independent of $X_1\dots X_{m_j}$, so the conditional law of $X_1\dots X_{m_j}$ given $\{K_n = m_j+1\}$ is the same as its conditional law given that $X(1,m_j)$ contains no burgers. The event $G_n(\ep) \cap \{K_n = m_j+1\}$ is the same as the event that $K_n = m_j+1$ and $X(1,m_j)$ contains at least $\ep (m_j+1)^{1/2}$ hamburger orders and at least $\ep (m_j+1)^{1/2}$ cheeseburger orders. By Lemma~\ref{prop-few-F} and translation invariance,~\eqref{eqn-subsequence-regularity} holds for this choice of $m_j$ (with a slightly smaller choice of $\ep$) provided $j$ is chosen sufficiently large. Since $m_j \geq j$ and $j \in \BB N$ was arbitrary, we conclude.
+\end{proof}
+ 
+
+
+
+\subsection{Conditioning on an initial segment of the word} 
+\label{sec-F-reg-cond}
+
+To state the main result of this subsection, we introduce the following notation for paths corresponding to sub-words of $X$ and their continuum analogues. 
+
+\begin{notation} \label{def-Z-restrict}
+For $t_1,t_2\in \BB R$ with $t_1 \leq t_2$, we write
+\eqb \label{eqn-Z-restrict}
+Z^n_{[t_1,t_2]} := \left(Z^n - Z^n\left(n^{-1}  \lfloor n t_2 -1 \rfloor  \right)\right) |_{\left[t_1, n^{-1}  \lfloor n t_2 -1 \rfloor \right]} \quad \op{and} \quad Z_{[t_1,t_2]}:=(Z  - Z (t_2)) |_{[t_1,t_2]} .
+\eqe
+We extend the definition of $Z^n_{[t_1,t_2]}$ to $[t_1,t_2]$ be defining it to be identically zero for $t \in \left[n^{-1}  \lfloor n t_2 -1 \rfloor , t_2\right]$. 
+\end{notation}
+ 
+The reason why we use $n^{-1} \lfloor n t_2 -1\rfloor$ instead of just $t_2$ in the definition of $Z^n_{[t_1,t_2]}$ is that this choice implies that $Z^n_{[t_1 , t_2]}$ is independent from the future word $X_{\lfloor t_2 n \rfloor} X_{\lfloor t_2 n \rfloor + 1} \dots$. 
+
+In this subsection we will prove a lemma which allows us to estimate the conditional law of $Z^n_{[-1,-s]}$ for $s\in (0,1)$ given $\{J > n\}$ and a realization of $X_{-\lfloor n s \rfloor} \dots X_{-1}$.
+
+\begin{lem} \label{prop-Z-cond-limit}
+Fix $\lambda \in (0,1/2)$. For $n\in\BB N$ and $s \in [\lambda , 1-\lambda]$ define
+\eqb \label{eqn-h-c}
+h_n^s  :=  n^{-1/2} \mcl N_{\tb H}\left( X(-\lfloor sn \rfloor , -1)   \right)  \quad \op{and} \quad c_n^s := n^{-1/2}\mcl N_{\tb C}\left( X(-\lfloor sn \rfloor , -1)   \right)  .
+\eqe 
+For $\ep_1 , \ep_2  > 0$, let
+\eqb \label{eqn-tilde-G^s-def}
+\wt G^s(\ep_1 ,\ep_2) := \left\{ \inf_{t\in [-1,-s]} (U_t - U_{-s} ) \geq -s^{1/2} \ep_1 \right\} \cap \left\{ \inf_{t\in [-1,-s]} (V_t - V_{-s}) \geq -s^{1/2} \ep_2 \right\}.   
+\eqe 
+
+Suppose given $\ep > 0$ and $\alpha > 0$.
+There exists $n_* \in\BB N$ and $\zeta >0$ (depending only on $\lambda$, $\ep$, and $\alpha$) such that the following holds. 
+Suppose $n \geq n_*$; $s \in [\lambda , 1-\lambda]$; $\ep_1 , \ep_2 \geq \ep$; and $x$ is a realization of $X_{-\lfloor sn \rfloor} \dots X_{-1}$ for which $X(-\lfloor s n \rfloor , -1)$ contains no burgers, $|h_n^s - \ep_1| \leq \zeta$, $|c_n^s - \ep_2| \leq \zeta$, and $F_{\lfloor sn \rfloor}$ (as defined in Section~\ref{sec-F-reg-setup}) occurs. Then the Prokhorov distance (in the uniform metric) between the conditional law of $Z^n_{[-1,-s]}$ given $\{J > n\} \cap \{X_{-\lfloor s n \rfloor} \dots X_{-1} = x \}$ and the conditional law of $Z_{[-1,-s]}$ given $\wt G^s(\ep_1,\ep_2) $ is at most $\alpha$. Moreover, we can arrange that the same holds if we instead condition on $\{J > n\} \cap \{X_{-\lfloor s n \rfloor} \dots X_{-1} = x \}\cap F_n$. 
+\end{lem}
+\begin{proof}
+Let $\nu$ be as in Section~\ref{sec-F-reg-setup}. For $\ep_1 , \ep_2 > 0$, let $\ul G_{n}^s( \ep_1,\ep_2  )$ be the event that $\mcl N_{\tc H}\left(X(-n , -\lfloor sn \rfloor -1 ) \right) \leq \ep_1 n^{1/2}$ and $\mcl N_{\tc C}\left(X(-n , -\lfloor sn \rfloor -1 ) \right) \leq \ep_2 n^{1/2} $. Let $\ol G_{ n}^s(  \ep_1  ,\ep_2)$ be the event that $\mcl N_{\tc H}\left(X(-n , -\lfloor sn \rfloor-1 ) \right) \leq \ep_1 n^{1/2}  + (sn)^\nu $ and $\mcl N_{\tc C}\left(X(-n , -\lfloor sn \rfloor -1 ) \right) \leq \ep_2 n^{1/2} + (sn)^\nu$.    
+
+Let $x$ be a realization of $X_{-\lfloor sn \rfloor}\dots X_{-1}$ for which $F_{\lfloor sn \rfloor}$ occurs and let $\frk h_n^s$ and $\frk c_n^s$ be the corresponding realizations of $h_n^s$ and $c_n^s$. Then
+\begin{align}  \label{eqn-X-cond-G}
+& \{X_{-\lfloor sn \rfloor} \dots X_{-1} = x \} \cap   \ul G_{ n}^s(\frk h_n^s , \frk c_n^s )  \subset \{X_{-\lfloor sn \rfloor} \dots X_{-1} = x \} \cap  \{J > n\} \notag\\
+ & \qquad \qquad \subset \{X_{-\lfloor sn \rfloor} \dots X_{-1} = x \} \cap   \ol G_{n}^s( \frk h_n^s , \frk c_n^s   ).
+\end{align} 
+By~\eqref{eqn-X-cond-G} and independence of $X_{-\lfloor sn \rfloor} \dots X_{-1}$ from $Z^n_{[-1,-s]}$, we obtain that for any open subset $\mcl U$ of the space of continuous functions $[-1,-s]\rta \BB R^2$ in the uniform topology,
+\begin{align} \label{eqn-Z-cond-G}
+\frac{\BB P\left( Z^n_{[-1,-s]} \in \mcl U ,\,     \ul G_{n}^s(   \frk h_n^s , \frk c_n^s   )   \right) }{ \BB P\left(\ol G_n^s(\frk h_n^s , \frk c_n^s)   \right)   }       
+ \leq   \BB P\left(Z^n_{[-1,-s]} \in \mcl U    \,|\, J > n,\,  X_{-\lfloor sn \rfloor} \dots X_{-1} =  x  \right)  
+ \leq  \frac{\BB P\left( Z^n_{[-1,-s]} \in \mcl U ,\,  \ol G_n^s(  \frk h_n^s , \frk c_n^s  )   \right)  }{ \BB P\left(\ul G_n^s(\frk h_n^s , \frk c_n^s  )  \right)   } .
+\end{align} 
+Let
+\eqbn
+r := \inf_{\substack{\ep_1 , \ep_2 \geq \ep \\ s\in [\lambda , 1-\lambda]}} \BB P\left( \wt G^s(\ep_1,\ep_2) \right) .
+\eqen
+Then $r$ is a positive constant depending only on $\ep$ and $\lambda$. 
+We can find $\zeta \in (0,\alpha)$ depending only on $r$ and $\alpha$ such that for $\ep_1 , \ep_2 \geq \ep$ and $s \in [\lambda , 1-\lambda]$,  
+\eqb \label{eqn-tilde-G^s-close}
+\left| \BB P\left( \wt G^s\left( \ep_1 + \zeta , \ep_2 +  \zeta  \right) \right) - \BB P\left( \wt G^s\left( \ep_1 - \zeta , \ep_2 -  \zeta  \right)\right) \right| \leq  r \alpha  .
+\eqe 
+By \cite[Theorem 2.5]{shef-burger}, we can find an $n_*   \in \BB N$ depending only on $r$ and $\alpha$ such that for $n\geq n_*$, the Prokhorov distance between the unconditional law of $Z^n|_{[-1,0]}$ and the law of $Z|_{[-1,0]}$ is at most a constant (depending only on $\ep$) times $r \alpha$. By Lemma~\ref{prop-few-F}, by possibly further increasing $n_*$, we can arrange that the same holds with the law of $Z^n|_{[-1,-s]}$ replaced by the conditional law of $Z^n_{[-1,-s]}$ given $F_n$ for each choice of $s\in [\lambda ,1-\lambda]$.
+By combining this with our choice of $\zeta$ in~\eqref{eqn-tilde-G^s-close}, we obtain that whenever $n \geq n_*$ and $\ep_1^n , \ep_2^n > 0$ with $|\ep_1^n - \ep_1|$ and $|\ep_2^n - \ep_2|$ each smaller than $\zeta$,  
+\eqbn
+\left| \BB P\left(   \ol G_n^s(  \ep_1^n , \ep_2^n   )    \right)  -   \BB P\left(  \wt G^s(\ep_1,\ep_2)   \right)     \right| \preceq r \alpha ,
+\eqen
+with the implicit constant depending only on $\ep$, and similarly with $\ul G_n^s(\ep_1^n ,\ep_2^n)$ in place of $\ol G_n^s(\ep_1^n,\ep_2^n)$. Since $\alpha$ is arbitrary the statement of the lemma now follows from~\eqref{eqn-Z-cond-G}. 
+\end{proof}
+
+
+\subsection{Regularity at all sufficiently large times} 
+\label{sec-F-reg-reverse}
+
+In this section we will deduce Proposition~\ref{prop-F-regularity} from Lemma~\ref{prop-F-regularity-subsequence} and an induction argument. See Figure~\ref{fig-F-regularity} for an illustration of the argument. Our first lemma tells us that if $n > m$ with $n\asymp m$ and we condition on the event $\{J  > n\}$ and on a ``good" realization of $X_{-m}\dots X_{-1}$ (i.e.\ one for which $E_m(\ep)$ occurs), then it is likely that we also obtain a good realization of $X_{-n} \dots X_{-1}$. 
+
+\begin{lem}\label{prop-pos-stack}
+Let $q\in (0,1)$ and $\lambda \in (0,1/2 )$. There is a $\delta_0 > 0$ (depending only on $q$ and $\lambda$) such that for each $\delta \in (0,\delta_0]$ and each $\ep > 0$, there exists $n_* = n_*(\lambda,\delta,\ep ) \in \BB N$ such that for $n\geq n_*$ and $m \in \BB N$ with $\lambda \leq m/n \leq 1-\lambda$, the following holds. Let $x = x_{-m} \dots x_{-1}$ be any realization of $X_{-m} \dots X_{-1}$ for which $E_m(\ep) \cap F_m$ occurs. Then 
+\eqbn
+\BB P\left(E_n(\delta) \,|\, X_{-m} \dots X_{-1} = x    ,\, J > n \right) \geq 1-q .
+\eqen
+\end{lem}
+ 
+The main point of Lemma~\ref{prop-pos-stack} is that $\delta_0$ does not depend on $\ep$ (indeed, the lemma is a trivial consequence of \cite[Theorem 2.5]{shef-burger} without this requirement).  
+
+\begin{proof}[Proof of Lemma~\ref{prop-pos-stack}]
+We will deduce the lemma from an analogous estimate for Brownian motion and the scaling limit result~\cite[Theorem 2.5]{shef-burger}. 
+For $s\in [0,1]$ and $\delta >0$, let 
+\eqbn
+G^s(\delta )  :=  \left\{\text{$U_1 - U_s \geq  \delta$ and $V_1 - V_s \geq  \delta$}\right\}  .
+\eqen
+For $\ep_1 , \ep_2> 0$ define the event $\wt G^s(\ep_1,\ep_2)$ as in~\eqref{eqn-tilde-G^s-def}. By Lemma~\ref{prop-Z-cond-limit}, for each choice of $\delta >0$ we can find $n_* \in \BB N$ (depending on $\ep$, $\delta$, $q$, and $\lambda$) such that the following holds. Suppose $n \geq n_*$; $s \in [\lambda , 1-\lambda]$; and $x$ is a realization of $X_{-\lfloor sn \rfloor} \dots X_{-1}$ for which $F_{\lfloor sn \rfloor}$ occurs, $h_n^s \geq \ep $, and $ c_n^s \geq \ep$, with $h_n^s$ and $c_n^s$ as in~\eqref{eqn-h-c}. Let $\frk h_n^s$ and $\frk c_n^s$ be the corresponding realizations of $h_n^s$ and $c_n^s$. Then
+\alb
+\BB P\left(E_n(\delta) \,|\, X_{-\lfloor sn \rfloor} \dots X_{-1} = x    ,\, J > n \right) &\geq  \BB P\left(G^s(2\delta ) \,|\, \wt G^s(  \frk h_n^s   ,    \frk c_n^s )    \right) - \frac{q}{2} .
+\ale
+Taking $m = \lfloor s n \rfloor$, we see that it suffices to prove that for sufficiently small $\delta> 0$, we have 
+\eqb \label{eqn-delta-inf}
+\inf_{\substack{\ep_1,\ep_2 > 0 \\ s\in [\lambda , 1-\lambda]}} \BB P\left(G^s(\delta ) \,|\, \wt G^s( \ep_1 , \ep_2)    \right)  \geq 1 - \frac{q}{2}.
+\eqe 
+By \cite[Theorem 2]{shimura-cone} (c.f.\ the proof of Lemma~\eqref{prop-bm-cone-asymp}) the conditional laws $\BB P\left(  \cdot \,|\,    \wt G^s ( \ep_1,\ep_2  ) \right)$ converge weakly as $(\ep_1 , \ep_2) \rta 0$ to a non-degenerate limiting distribution. Hence we can find $\wt\delta_0 > 0$ and $\wt\ep_0 > 0$ depending only on $q$ and $\lambda$ such that whenever $\delta\in (0,\wt\delta_0]$ and $\ep_1 , \ep_2 \in (0, \ep_0]$, we have
+\eqb \label{eqn-G-bm-inf}
+\inf_{s\in [\lambda,1-\lambda]}  \BB P\left(   G^s ( \delta   )  \,|\,    \wt G^s ( \ep_1,\ep_2  ) \right) \geq 1-q  .
+\eqe 
+Moreover, by taking the opening angle of the cone in \cite[Theorem 2]{shimura-cone} to be $\pi$ and applying a linear transformation, we find that the  conditional laws  $\BB P\left(  \cdot \,|\,    \wt G^s ( \ep_1,\ep_2  ) \right)$ also converge weakly to a (different) non-degenerate limiting distribution if we send one of $\ep_1$ or $\ep_2$ to 0 and leave the other fixed. Hence we can find $\delta_0 \in (0,\wt\delta_0]$ depending only on $q$, $\lambda$, and $\ep_0$ such that~\eqref{eqn-G-bm-inf} holds whenever $\delta \in (0,\delta_0]$ and one of $\ep_1$ or $\ep_2$ is at least $\ep_0$. Hence if $\delta\in(0,\delta_0]$,~\eqref{eqn-G-bm-inf} holds for every choice of $\ep_1 , \ep_2 > 0$. This completes the proof of the lemma.
+\end{proof}
+
+
+ Our next lemma tells us that if $n > m$, then it is more likely for $\{J > n\}$ to occur if $E_m(\zeta)$ occurs than if $E_m(\zeta)^c$ occurs. Intuitively, the reason why this is the case is that if $E_m(\zeta)^c$ occurs, then at time $-m$ the walk $D$ is close to the boundary of the first quadrant, so it is likely to exit the first quadrant between times $-m$ and $-n$. 
+
+\begin{lem} \label{prop-empty-burger-ratio}
+Fix $\lambda \in (0,1/2)$, $q_0 \in (0,1)$, and $\ep > 0$. Suppose we are given $m_0 \in \BB N$ such that $a_{m_0}(\ep) \geq q_0$. Then for $m \in\BB N$ with $\lambda \leq m_0/m \leq 1-\lambda$, $n\in\BB N$ with $\lambda \leq m/n \leq 1-\lambda$, and $\zeta \in (0,1)$ we have  
+\eqb \label{eqn-empty-burger-ratio}
+\frac{\BB P\left(J > n \,|\, E_m(\zeta) \right)}{\BB P\left(J >n \,|\, E_m(\zeta)^c ,\, J > m \right)} \succeq \frac{ 1  }{   \zeta  + o_{m_0}(1)    }  ,
+\eqe  
+where the implicit constant depends only on $q_0$, $\lambda$, and $\ep$; and the rate of the $o_{m_0}(1)$ depends only on $\lambda$, $\ep$, and $\zeta$.
+\end{lem}
+\begin{proof} 
+Let $\delta_0 > 0$ be chosen so that the conclusion of Lemma~\ref{prop-pos-stack} holds with given $\lambda$ and $q =1/2$. Let $n_* = n_*(\lambda,\delta_0 ,\ep ) \in \BB N$ be as in that lemma. For $m_0 \geq n_*  $ and $m$ as in the statement of the lemma,  
+\eqbn \label{eqn-ep-to-delta}
+\BB P\left(E_m(\delta_0 ) \,|\, E_{m_0}(\ep)    ,\, J > m \right) \geq \frac12 .
+\eqen   
+Hence if $m_0 \geq n_*$ and $\zeta \in (0,1)$, then
+\begin{align}
+\BB P\left(E_m(\delta_0 ) \,|\, E_{m}(\zeta) \right)   &\geq \BB P\left(E_{m}(\delta_0 ) \,|\, J  > m  \right)\notag \\
+&\geq \BB P\left(E_{m}(\delta_0 ) \,|\, E_{m_0}(\ep)    ,\, J  > m \right)  \BB P\left(E_{m_0}(\ep) \,|\, J  > m \right) \notag \\
+&\geq \frac12 \BB P\left(E_{m_0}(\ep) \,|\, J  > m \right) . \label{eqn-delta0-split}
+\end{align}
+By Bayes' rule,
+\begin{align}
+\BB P\left(E_{m_0}(\ep) \,|\ J  >  m \right) &= \frac{\BB P\left(  J  > m \,|\, E_{m_0}(\ep) \right) \BB P\left(E_{m_0}(\ep) \,|\, J > m_0 \right) }{\BB P\left(  J  > m   \,|\,   J>m_0 \right)} \notag \\
+&\geq  \frac{\BB P\left(  J  > m \,|\, E_{m_0}(\ep) \right) a_{m_0}(\ep)  }{\BB P\left(J > m\,|\, E_{m_0}(\ep) \right) a_{m_0}(\ep) + \BB P\left(J  > m ,\,  E_{m_0}(\ep)^c  \,|\, J > m_0 \right) }  .  \label{eqn-ep-to-delta-bayes}
+\end{align} 
+By \cite[Theorem 2.5]{shef-burger} and our hypothesis on $a_{m_0}(\ep)$, this quantity is bounded below by a constant depending only on $q_0$, $\lambda$, and $\ep$ (not on $\zeta$). By~\eqref{eqn-delta0-split}, we arrive at
+\eqbn  
+\BB P\left(E_m(\delta_0 ) \,|\, E_m(\zeta) \right) \succeq 1 .
+\eqen
+By combining this with \cite[Theorem 2.5]{shef-burger} we obtain
+\eqb  \label{eqn-top-bound}
+\BB P\left(J > n \,|\, E_m(\zeta) \right) \geq \BB P\left(J > n \,|\, E_m(\delta_0) \right)\BB P\left(E_m(\delta_0 ) \,|\, E_m(\zeta) \right) \succeq 1 .
+\eqe 
+ 
+Next we consider the denominator in~\eqref{eqn-empty-burger-ratio}. By Lemma~\ref{prop-few-F}, 
+\begin{align}
+\BB P\left( J> n \,|\, E_m(\zeta)^c   ,\, J > m  \right) &= \frac{\BB P\left(J > n ,\, E_m(\zeta)^c  \,|\, J> m \right)}{\BB P\left( E_m(\zeta)^c   \,|\, J > m \right)} \notag  \\
+&\leq \frac{\BB P\left(J > n ,\, F_m ,\, E_m(\zeta)^c  \,|\, J> m \right) + o_{m_0}^\infty(m_0)}{\BB P\left( E_m(\zeta)^c \cap F_m  \,|\, J > m \right)}  .\label{eqn-F-to-no-F}
+\end{align}
+We have
+\alb
+ \BB P\left( E_m(\zeta)^c \cap F_m   \,|\, J > m \right)  &\geq \BB P\left( E_m(\zeta)^c \cap F_m   \,|\, E_{m_0}(\ep) ,\, J > m\right) \BB P\left(E_{m_0}(\ep) \,|\, J >  m \right)    \\
+&\geq \BB P\left( E_m(\zeta)^c \cap F_{m}   \,|\, E_{m_0}(\ep) \right) \frac{ \BB P\left(E_{m_0}(\ep) \right) }{\BB P\left(J > m\right)} .
+\ale
+By \cite[Theorem 2.5]{shef-burger}, $\BB P\left(E_{m}(\zeta)^c \,|\, E_{m_0}(\ep) ,\, J > m \right)$ is at least a positive constant depending on $\ep$, $\lambda$, and $\zeta$ but not on $m_0$ (provided $m_0$ is sufficiently large). By Lemma~\ref{prop-X-asymp}, $\frac{ \BB P\left(E_{m_0}(\ep) \right) }{\BB P\left(J >m\right)}$ is bounded below by a constant (depending only on $\ep$ and $\lambda$) times a power of $m_0$. Hence~\eqref{eqn-F-to-no-F} implies
+\eqbn
+\BB P\left( J> n \,|\,  E_{m}(\zeta)^c   ,\, J > m  \right) \leq \BB P\left( J> n \,|\,  E_{m}(\zeta)^c ,\, F_{m} ,\, J> m  \right) + o_{m_0}^\infty(m_0) .
+\eqen 
+If $ E_{m}(\zeta)^c \cap F_{m}$ occurs and $J> n$, then $X(-n , -m-1)$ contains either at most $\zeta m^{1/2} + O_n(n^\nu)$ hamburgers or at most $\zeta m^{1/2} + O_n(n^\nu)$ cheeseburgers. By \cite[Theorem 2.5]{shef-burger}, we therefore have
+\eqb \label{eqn-bottom-bound}
+\BB P\left( J> n \,|\,  E_{m}(\zeta)^c   ,\, J > m  \right)   \preceq \zeta+ o_{m_0}(1) .
+\eqe 
+We conclude by combining~\eqref{eqn-top-bound} and~\eqref{eqn-bottom-bound}. 
+\end{proof}
+
+The following lemma is the main input in the induction argument used to prove Proposition~\ref{prop-F-regularity}.
+
+\begin{lem} \label{prop-F-induct}
+Let $q , q_0\in (0,1)$ and $\lambda \in (0,1/2)$. There is a $\ep_0 > 0$ (depending only on $q , q_0$, and $\lambda$) such that for each $\ep \in (0,\ep_0]$ we can find $m_* = m_*(q,q_0,\lambda,\ep) \in \BB N$ with the following property. Suppose $ m <n \in \BB N$ with $m \geq m_*$ and 
+\eqb  \label{eqn-m/n-relation}
+  \lambda \leq m/n \leq 1-\lambda .
+\eqe 
+Suppose further that $a_m(\ep) \geq q_0$. Then $a_n(\ep) \geq 1-q$. 
+\end{lem}
+\begin{proof}
+Fix $q\in (0,1)$. Let $\wt m := \frac{m+n}{2}$.
+ By Lemma~\ref{prop-pos-stack} we can find $\ep_0 > 0$ (depending only on $  q$ and $\lambda$) such that for $\ep \in (0,\ep_0]$ and $\zeta \in (0,\ep]$, there exists $\wt m_* = \wt m_*(\zeta , \ep,  q,\lambda)\in \BB N$ such that if $m\geq \wt m_*$ and~\eqref{eqn-m/n-relation} holds, then
+\begin{align}\label{eqn-last-given-mid}
+\BB P\left(E_n(\ep) \,|\, E_{\wt m}(\zeta) ,\, J> n \right)  \geq  1- q  \quad \op{and} \quad \BB P\left(E_{\wt m}(\zeta) \,|\, E_m(\ep),\, J> \wt m\right)  \geq  1- q   . 
+\end{align} 
+Henceforth fix $\ep \in (0,\ep_0]$. 
+
+Fix $\alpha \in (0,1)$ to be chosen later (depending on $q, q_0, \lambda$, and $\ep$). By Lemma~\ref{prop-empty-burger-ratio}, we can find $  \zeta  \in (0, \ep]$ (depending on $\lambda$, $\alpha$, $q_0$, and $\ep$) and $m_*   \geq \wt m_*$ (depending on $\lambda$, $\alpha$, $q_0$, $\ep$, and $\zeta$) for which the following holds. If $m\geq m_*$,~\eqref{eqn-m/n-relation} holds, and $a_m(\ep) \geq q_0$, then 
+\eqb \label{eqn-ratio-compare}
+  \BB P\left( J > n \,|\, E_{\wt m}(\zeta)^c ,\, J > \wt m \right)  \leq  \alpha \BB P\left(J >n \,|\, E_{\wt m}(\zeta) \right) .
+\eqe
+ 
+Hence if $m\geq m_* $,~\eqref{eqn-m/n-relation} holds, and $a_m(\ep) \geq q_0$ then
+\begin{align}
+a_n(\ep) &= \frac{\BB P(E_n(\ep))}{\BB P(J >n )}
+\geq \frac{ \BB P\left(E_n(\ep) \,|\, E_{\wt m}(\zeta) \right) a_{\wt m}(\zeta) }{\BB P\left(J > n \,|\, E_{\wt m}(\zeta) \right)  a_{\wt m}(\zeta)   + \BB P\left( J > n \,|\, E_{\wt m}(\zeta)^c,\, J > \wt m \right) (1-a_{\wt m}(\zeta))     } \notag \\
+&\geq \frac{   \BB P\left(E_n(\ep) \,|\, E_{\wt m}(\zeta) \right)   }{\BB P\left(J > n \,|\, E_{\wt m}(\zeta) \right) } \times   \frac{ a_{\wt m}(\zeta) }{  a_{\wt m}(\zeta)   + \alpha(1-a_{\wt m}(\zeta))     }  . \label{eqn-a-induct1}
+\end{align}
+By~\eqref{eqn-last-given-mid},
+\alb
+\frac{   \BB P\left(E_n(\ep) \,|\, E_{\wt m}(\zeta) \right)   }{\BB P\left(J > n \,|\, E_{\wt m}(\zeta) \right) }  = \BB P\left(E_n(\ep) \,|\, E_{\wt m}(\zeta) ,\, J > n\right) \geq 1-  q .
+\ale
+Furthermore,
+\eqb \label{eqn-a(ep)-lower}
+a_{\wt m}(\zeta) \geq \BB P\left(E_{\wt m}(\zeta) \,|\, E_m(\ep) ,\, J >\wt m \right) \BB P\left(E_m(\ep) \,|\, J > \wt m\right) \geq (1- q ) \BB P\left(E_m(\ep) \,|\, J > \wt m\right) .
+\eqe 
+By Bayes' rule,
+\begin{align}
+\BB P\left(E_{m}(\ep) \,|\ J  >  \wt m \right) &= \frac{\BB P\left(  J  > \wt m \,|\, E_{m}(\ep) \right) \BB P\left(E_{m}(\ep) \,|\, J > m \right) }{\BB P\left(  J  > \wt m   \,|\,   J> m \right)} \notag \\
+&\geq  \frac{\BB P\left(  J  > \wt m \,|\, E_{m}(\ep) \right) a_{m}(\ep)  }{\BB P\left(J > \wt m\,|\, E_{m}(\ep) \right) a_{m}(\ep) + \BB P\left(J  > \wt m ,\,  E_{ m}(\ep)^c  \,|\, J >m \right) }  .  
+\end{align} 
+By \cite[Theorem 2.5]{shef-burger} and our assumption on $a_m(\ep)$, this quantity is at least a positive constant $c $ depending on $q_0$, $\lambda$ and $\ep$ (but not on $\zeta$). Therefore,~\eqref{eqn-a(ep)-lower} implies $a_{\wt m}(\zeta) \geq (1-  q ) c $, so~\eqref{eqn-a-induct1} implies
+\eqbn
+a_n(\ep )\geq \frac{(1-  q)^2 c }{(1-  q )c  + \alpha } .
+\eqen
+If we choose $\alpha$ sufficiently small relative to $c $ (and hence $\zeta$ sufficiently small and $m$ sufficiently large), we can make this quantity as close to $1-q$ as we like. Since $q \in (0,1)$ is arbitrary we obtain the statement of the lemma.
+\end{proof}
+
+
+
+
+
+
+
+\begin{proof}[Proof of Proposition~\ref{prop-F-regularity}]
+Let $q_0$ be as in the conclusion of Lemma~\ref{prop-F-regularity-subsequence}. Also fix $q\in (0,1-q_0]$ and $\lambda \in (0,1/2)$. Let $\ep_0  > 0$ and $m_*  = m_*(q,q_0,\lambda,\ep_0) \in \BB N$ be chosen so that the conclusion of Lemma~\ref{prop-F-induct} holds with this choice of $q_0$. By Lemma~\ref{prop-F-regularity-subsequence} we can find $m \geq m_*$ such that $a_m(\ep_0) \geq q_0$. It therefore follows from Lemma~\ref{prop-F-induct} that $a_n(\ep_0) \geq 1-q$ for each $n \in \BB N$ with $(1-\lambda)^{-1} m \leq n \leq \lambda^{-1} m$. By induction, for each $k\in\BB N$ and each $n\in\BB N$ with $(1-\lambda)^{-k} m \leq n \leq \lambda^{-k} m$, we have $a_n( \ep_0) \geq 1-q \geq q_0$. For sufficiently large $k\in\BB N$, the intervals $[(1-\lambda)^{-k} m , \lambda^{-k} m]$ and $[(1-\lambda)^{-k-1} m , \lambda^{-k-1} m]$ overlap, so it follows that for sufficiently large $n\in\BB N$, we have $[n,\infty)\subset \bigcup_{k\in\BB N} [(1-\lambda)^{-k} m , \lambda^{-k} m]$. Hence $a_n(\ep_0) \geq 1-q$ for each such $n$. Thus~\eqref{eqn-a-lim} holds. 
+\end{proof}
+
+
+
+
+
+
+ 
+
+
+

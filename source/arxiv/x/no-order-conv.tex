@@ -1,0 +1,161 @@
+
+
+In this appendix, we will explain how to adapt the proofs found in Sections~\ref{sec-F-reg},~\ref{sec-no-burger}, and~\ref{sec-cone-conv} to obtain analogues of the results of those sections when we consider the event that $X(1,n)$ contains no orders, rather than the event that $X(-n,-1)$ contains no burgers. Although the results of this appendix are not needed for the proof of Theorem~\ref{thm-cone-limit}, they are of independent interest and will be needed in the sequels to this work~\cite{gms-burger-local,gms-burger-finite}. 
+
+In Section~\ref{sec-no-order-conv} we will consider an analogue of Theorem~\ref{thm-no-burger-conv} with no orders rather than no burgers and in Section~\ref{sec-no-order-reg-var} we will prove some regular variation estimates. In Section~\ref{sec-cone-limit-forward}, we will consider a generalization of Theorem~\ref{thm-cone-limit}. 
+
+Throughout this section, we let $I$ denote the smallest $i \in \BB N$ for which $X(1,i)$ contains an order. 
+
+\subsection{Convergence conditioned on no orders}
+\label{sec-no-order-conv}
+
+In this subsection we will explain how to adapt the arguments of Sections~\ref{sec-F-reg} and~\ref{sec-no-burger} to obtain the following result. 
+
+\begin{thm} \label{thm-no-order-conv}
+As $n\rta \infty$, the conditional law of the path $Z^n|_{[0,1]}$ defined in~\eqref{eqn-Z^n-def} given $\{I > n\}$ (i.e.\ the event that $X(1,n)$ contains no orders) converges to the law of a correlated Brownian motion as in~\eqref{eqn-bm-cov} conditioned to stay in the first quadrant until time 1. 
+\end{thm} 
+
+The first step in the proof of Theorem~\ref{thm-no-order-conv} is to establish an exact analogue of Proposition~\ref{prop-F-regularity}, which reads as follows.
+
+\begin{prop} \label{prop-ancestor-reg}
+For $\ep > 0$, let $E_n(\ep)$ be the event that $X(1,n)$ contains at least $\ep n^{1/2}$ burgers of each type. Then we have
+\eqbn
+\lim_{\ep\rta 0} \liminf_{n \rta \infty} \BB P\left(E_n(\ep) \,|\, I > n\right) = 1.
+\eqen
+\end{prop}
+
+To adapt the proof of Proposition~\ref{prop-F-regularity} in order to obtain Proposition~\ref{prop-ancestor-reg}, one needs an appropriate analogue of the times $i \in\BB Z$ with $X_i = \tb F$. 
+ 
+\begin{defn} \label{def-ancestor}
+Say that $i \in \BB Z$ is a \emph{pre-burger time} if $X_{i+1}$ is a burger. For a pre-burger time $i$, we write $\ol\phi(i)$ for the smallest $j \geq i+1$ for which $X(i+1,j)$ contains an order. 
+\end{defn} 
+
+Suppose $i$ is a pre-burger time. We observe the following
+\begin{enumerate}
+\item The word $X(i+1, \ol\phi(i))$ contains a single order and some number of burgers, all of the same type. If the single order is a $\tb F$, there are no burgers. Otherwise, the burgers are of the type opposite the order. \label{item-ancestor-reduced}
+\item We need not have $\ol\phi(i) \in \{\phi(i) , \phi(i+1)\}$. To see this consider the word $X_1\dots X_5 = \tb C \tc H \tc C \tb C \tb C$. Here 1 is a pre-burger time and $\ol\phi(1) = 5$.  
+\item If $i'$ is another pre-burger time with $i' \in (i , \ol \phi(i))_{\BB Z}$, then $\ol\phi(i') \in [i+1,\ol\phi(i)]_{\BB Z}$. To see this, we observe that $X_{\ol\phi(i)}$ is an order whose match is at a time before $i+1$ (and hence also before $i'+1$), whence $X(i'+1 , \ol\phi(i))$ contains an order. Note, however, that we can have $\ol\phi(i') = \ol\phi(i)$, which does not happen for nested $\tb F$-excursions. \label{item-ancestor-nested}
+\item The time $n^{-1} i$ is a weak forward $\pi/2$-cone time for $Z^n$, as defined just below, and $\ol v_{Z^n}(n^{-1} i) = n^{-1} ( \ol\phi(i) - 1)$.\label{item-ancestor-cone}
+\end{enumerate}
+
+\begin{defn}\label{def-cone-time-forward}
+A time $t$ is called a \emph{(weak) forward $\pi/2$-cone time} for a function $Z = (U,V) : \BB R \rta \BB R^2$ if there exists $t' > t$ such that $U_s \geq U_{t }$ and $V_s \geq V_{t }$ for $s\in  [t    , t']$. Equivalently, $Z([t,t'])$ is contained in the cone $Z_{t } + \{z\in \BB C : \op{arg} z \in [0,\pi/2]\}$. We write $ \ol v_Z(t)$ for the supremum of the times $t'$ for which this condition is satisfied, i.e. $\ol v_Z(t)$ is the exit time from the cone. We write $\ol u_Z(t)$ for the infimum of the times $t_* > t$ for which $\inf_{s\in [t,t_*]} U_s < U_t$ and $\inf_{s\in [t,t_*]} V_s < V_t$. 
+\end{defn} 
+
+Note that a forward $\pi/2$-cone time for $Z$ is a $\pi/2$-cone time in the sense of Definition~\ref{def-cone-time} for the time reversal of $Z$.
+
+The following is the analogue of Lemma~\ref{prop-F-symmetry} for the case of no orders, rather than no burgers.
+
+\begin{lem} \label{prop-ancestor-symmetry}
+For $n\in\BB N$, let $P_n$ be the largest $k\in[1, n]_{\BB Z}$ for which $X(-k,-1)$ contains no orders (or $P_n = n+1$ if no such $j$ exists). For $\ep \geq 0$, let $A_n(\ep)$ be the event that $P_n < n+1$ and $P_n \leq (1-\ep) (\ol \phi(-P_n)+ P_n)$. There exists $\ep_0 > 0$, $n_0\in\BB N$, and $q_0 \in (0,1/3)$ such that for each $\ep \in (0,\ep_0]$ and $n\geq n_0$, 
+\eqbn
+\BB P\left(   A_n(\ep) \right)  \geq 3 q_0 .
+\eqen
+\end{lem} 
+
+In light of observations~\ref{item-ancestor-reduced} through~\ref{item-ancestor-cone} above, Lemma~\ref{prop-ancestor-symmetry} can be proven via an argument which is nearly identical to the proof of Lemma~\ref{prop-F-symmetry}, except that one reads the word $X$ backward and considers maximal discrete intervals of the form $[k,\ol\phi(k)]_{\BB Z}$ with $k$ a pre-burger time instead of maximal $\tb F$-excursions. Note that there are a.s.\ infinitely many such intervals containing any fixed $i\in\BB Z$ by Proposition~\ref{prop-infinite-F}. 
+
+
+Using Lemma~\ref{prop-ancestor-symmetry} and almost exactly the same argument which appears in Section~\ref{sec-F-reg-forward} one obtains the existence of a sequence of positive integers $m_j \rta \infty$ and an $\ep  >0$ such that (in the notation of Proposition~\ref{prop-ancestor-reg})
+\eqbn
+ \liminf_{j\rta\infty} \BB P\left(E_{m_j}(\ep) \,|\, I > m_j\right)  > 0 .
+\eqen
+This, in turn, leads to a proof of Proposition~\ref{prop-ancestor-reg} by means of the inductive argument of Section~\ref{sec-F-reg-reverse}, but with the word $X$ read forward rather than backward. We note that the obvious analogue of Lemma~\ref{prop-Z-cond-limit} holds in this setting, with a similar but slightly easier proof (since the initial segment of the word one is conditioning on contains no flexible orders). 
+
+With Proposition~\ref{prop-ancestor-reg} established, the argument of Section~\ref{sec-no-burger} carries over more or less verbatim to yield Theorem~\ref{thm-no-order-conv}. The only difference is that the word is read in the opposite direction and times $j$ for which $X(-j,-1)$ contains no orders are used in place of times $i$ for which $X(1,i)$ contains no burgers.
+
+
+
+\subsection{Regular variation for times with no orders}
+\label{sec-no-order-reg-var}
+
+In this subsection we will prove analogues of some of the results of Section~\ref{sec-reg-var} for times when the word has no orders, rather than no burgers. Recall the definition of regular variation from Section~\ref{sec-reg-var}. 
+ 
+\begin{lem} \label{prop-I-reg-var}
+Let $I$ be defined as in the beginning of this appendix. Then the law of $I$ is regularly varying with exponent $\mu$ (defined as in~\eqref{eqn-cone-exponent}).
+\end{lem}
+\begin{proof}
+This follows from Theorem~\ref{thm-no-order-conv} and the results of \cite{shimura-cone} via exactly the same argument used in the proof of Proposition~\ref{prop-J-reg-var}. 
+\end{proof}
+
+
+Borrowing some terminology from~\cite{wedges}, we say that $i\in \BB N$ is \emph{ancestor free}
+if there is no $k\in [1,i ]_{\BB Z}$ such that $X(k,i)$ contains no orders. Equivalently, $X(i-j, i)$ contains an order for every $j\in [0,i-1]_{\BB Z}$; or there is no pre-burger time (Definition~\ref{def-ancestor}) $k\leq i-1$ such that $i \in [k+1,\ol\phi(k)]_{\BB Z}$. The ancestor free times can be described as follows. 
+ 
+\begin{lem} \label{prop-I-af}
+Let $I_1 = I$ be the the smallest $i\in\BB N$ for which $X(1,i)$ contains an order. Inductively, for $m\geq 2$ let $I_m$ be the smallest $i\geq I_{m-1}+1$ for which $X(I_{m-1}+1 , i)$ contains an order. Then $I_m$ is precisely the $m$th smallest ancestor free time in $\BB N$.
+\end{lem}
+\begin{proof}
+Let $I_0 = \wt I_0 = 0$. For $m\in\BB N$, let $\wt I_m$ denote the $m$th smallest ancestor free time. We must show $\wt I_m = I_m$ for each $m\geq 0$. We prove this by induction, starting with the trivial base case $m=0$. Now suppose $m\geq 1$ and we have shown $\wt I_{m-1} = I_{m-1}$. By definition, $X_{I_m}$ is an order whose match is $\leq I_{m-1}$. Hence this order appears in $X(j , I_m)$ for each $j\in [ I_{m-1} +1 , I_m]_{\BB Z}$. By the inductive hypothesis, $I_{m-1}$ is ancestor free, so $X(j,I_{m-1})$ contains an order for each $j\in [1,I_{m-1}]_{\BB Z}$. Therefore $X(j , I_m)$ contains an order for each $j \in [1,I_m]_{\BB Z}$, so $I_m$ is ancestor free and $I_m \geq \wt I_m$. 
+
+Conversely, since $\wt I_m$ is ancestor free, the word $X(\wt I_{m-1} + 1 , \wt I_m)$ contains an order. Since $\wt I_{m-1}  = I_{m-1}$ (by the inductive hypothesis) it follows that $\wt I_m \geq I_m$.
+\end{proof}
+ 
+The following is the analogue of Corollary~\ref{prop-K-reg-var} for times with no orders. 
+
+
+\begin{lem} \label{prop-P-reg-var}
+Let $P$ be the smallest $j \in \BB N$ for which $X(-j,-1)$ contains no orders. Then the law of $P$ is regularly varying with exponent $1-\mu$, with $\mu$ as in~\eqref{eqn-cone-exponent}. 
+\end{lem} 
+\begin{proof}
+Define the times $I_m$ for $m\in\BB N$ as in Lemma~\ref{prop-I-af}. For $n\in\BB N$, let $M_n$ be the largest $m\in\BB N$ for which $I_m \leq n$. For $l\in\BB N$, let $P_l$ be the $l$th smallest $j\in\BB N$ for which $X(-j,-1)$ contains no orders and let $L_n$ be the largest $l\in\BB N$ for which $P_l\leq n$.
+
+By Lemma~\ref{prop-I-af}, for $k\in\BB N$ the event $\{I_{M_n} = k\}$ is the same as the event that $k$ is ancestor free, i.e.\ $X(j , k)$ contains an order for each $j\in [1,k]_{\BB Z}$; and $I_{M_n+1}  > n$, i.e.\ $X(k+1,n)$ contains no orders. 
+The event $\{P_{L_n} = k' \}$ is the same as the event that $X(-k' ,-1)$ contains no orders; and $X(-j,-k' )$ contains an order for each $j \in [k'  +1 ,n]_{\BB Z}$. By translation invariance, 
+\eqbn
+P_{L_n} \eqD n - I_{M_n}   .
+\eqen
+
+By Lemma~\ref{prop-I-reg-var} and the Dynkin-Lamperti theorem~\cite{dynkin-limits,lamperti-limits}, it follows that $n^{-1}(n - I_{M_n})$ converges in law to the generalized arcsine distribution with parameter $\mu$ as $n\rta\infty$. Therefore $n^{-1}(n - P_{L_n})$ converges in law to a generalized arcsine distribution with parameter $1-\mu$. By the converse to the Dynkin-Lamperti theorem, we obtain the statement of the lemma. 
+\end{proof}
+
+
+
+\subsection{Convergence of the forward cone times}
+\label{sec-cone-limit-forward}
+
+In this subsection we record a generalization of Theorem~\ref{thm-cone-limit} which includes convergence of the times of this subsection to the forward $\pi/2$-cone times of the correlated Brownian motion $Z$. We first need the following analogue of Definition~\ref{def-maximal}. 
+
+
+\begin{defn}\label{def-maximal-forward}
+A forward $\pi/2$-cone time for a path $Z$ is called a \emph{maximal forward $\pi/2$-cone time} in an (open or closed) interval $I\subset \BB R$ if $[t, \ol v_Z(t)] \subset I$ and there is no forward $\pi/2$-cone time $t'$ for $Z$ such that $[t' , \ol v_Z(t')  ]\subset I$ and $[ t , \ol v_Z(t)] \subset (  t' , \ol v_Z(t'))$. Equivalently, $-t$ is a maximal $\pi/2$-cone time for $Z(-\cdot)$ (Definition~\ref{def-maximal}). An integer $i\in \BB Z$ is called a \emph{maximal pre-burger time} in an interval $I\subset \BB R$ if $i$ is a pre-burger time (Definition~\ref{def-ancestor}), $[   i ,\ol\phi(i) ]_{\BB Z} \subset I$, and there is no pre-burger time $i' \in \BB Z$ with $[i, \ol\phi(i)  ]_{\BB Z} \subset (i',  \ol \phi(i')   )_{\BB Z}$ and $[i', \ol\phi(i')  ]_{\BB Z} \subset I$. 
+\end{defn}
+
+\begin{thm} \label{thm-cone-limit-forward}
+Let $Z$ be a correlated Brownian motion as in~\eqref{eqn-bm-cov}. There is a coupling of countably many instances $\{ X^n \}_{n\in\BB N} $ of the bi-infinite word $X$ described in Section~\ref{sec-burger-prelim} with $Z$ such that the conditions of Theorem~\ref{thm-cone-limit} are satisfied and the following additional conditions hold a.s. 
+\begin{enumerate}
+\setcounter{enumi}{5}  
+\item Suppose given a bounded open interval $I \subset \BB R$ with endpoints in $\mcl Q$ and $a \in I \cap \mcl Q$. Let $\ol t$ be the maximal forward $\pi/2$-cone time for $Z$ in $I$ with $a\in [\ol t, \ol v_Z(\ol t)]$. For $n\in\BB N$, let $\ol i_n$ be the maximal pre-burger time $i$ (with respect to $X^n$) in $n I$ with $a n \in [ i , \ol\phi(i) ]$ (or $\ol i_n = \lfloor a n \rfloor$ if no such $i$ exists); and let $\ol t_n = n^{-1} \ol i_n$. Then 
+\eqbn
+\left( \ol t_n , v_{Z^n} (\ol t_n) , u_{Z^n}(\ol t_n) \right) \rta \left( \ol t , v_Z(\ol t) ,u_Z(\ol t) \right) .
+\eqen
+\label{item-cone-limit-maximal''}
+\item For $r  > 0$ and $a\in \BB R$, let $\ol\tau^{a,r}$ be the greatest forward $\pi/2$-cone time $t$ for $Z$ such that $t\leq a$ and $\ol v_Z(t) - t \geq r$. For $n\in\BB N$, let $\ol\iota_n^{a,r}$ be the greatest pre-burger time $i\in\BB Z$ such that $i \leq a n$ and $\ol\phi(i) - i \geq r n - 1$ (or $\ol\iota_n^{a,r} = - \infty$ if no such $i$ exists); and let $\ol\tau_n^{a,r} = n^{-1} \ol\iota_n^{a,r}$. 
+Then 
+\eqbn
+\left( \ol \tau_n^{a,r}  , v_{Z^n} (\ol \tau_n^{a,r}) , u_{Z^n}(\ol \tau_n^{a,r}) \right) \rta \left( \ol \tau^{a,r} , v_Z(\ol \tau^{a,r}) ,u_Z(\ol \tau^{a,r}) \right)  
+\eqen
+for each $(a,r) \in \mcl Q\times (\mcl Q\cap (0,\infty))$. \label{item-cone-limit-stopping''}
+\item For each sequence of positive integers $n_k \rta \infty$ and each sequence $\{i_{n_k} \}_{k\in\BB N}$ such that $X^{n_k}_{i_{n_k}+1}  $ is a burger for each $k\in\BB N$, $n_k^{-1} i_{n_k} \rta t \in \BB R$, and $\liminf_{k\rta\infty} (  \ol v_{Z^{n_k}}(n_k^{-1} i_{n_k}) -  n_k^{-1} i_{n_k} ) > 0$, it holds that $t$ is a forward $\pi/2$-cone time for $Z$ and in the notation of Definition~\ref{def-cone-time-forward}, we have
+\eqbn
+\left(n_k^{-1} i_{n_k} , \,  \ol v_{Z^{n_k}}(n_k^{-1} i_{n_k}), \,  \ol u_{Z^{n_k}}(n_k^{-1} i_{n_k}) \right) \rta \left( t , v_Z(t) , u_Z(t) \right) .
+\eqen
+\end{enumerate}
+\end{thm}
+\begin{proof}
+From Lemma~\ref{prop-I-reg-var}, the Dynkin-Lamperti theorem, and the same argument used in the proof of Lemma~\ref{prop-F-conv}, one obtains an analogue of the latter lemma with the times $\ol\tau^{a,r}$ and $\ol\iota_n^{a,r}$ in place of the times $\tau^{a,r}$ and $\iota_n^{a,r}$. From this, Lemma~\ref{prop-cone-conv}, Lemma~\ref{prop-F-conv}, and the Skorokhod theorem, we infer that we can find a coupling of the sequence $(X^n)$ with the path $Z$ such that conditions~\ref{item-cone-limit-Z} and~\ref{item-cone-limit-stopping} of Theorem~\ref{thm-cone-limit} and condition~\ref{item-cone-limit-stopping''} of the present theorem hold simultaneously a.s. The rest of the theorem now follows from exactly the same argument given in the proof of Theorem~\ref{thm-cone-limit}.
+\end{proof}
+
+\begin{remark}
+One can also obtain versions of Corollary~\ref{prop-cone-limit-no-burger} in the setting of this appendix, i.e.\ the natural analogues of Theorem~\ref{thm-cone-limit-forward} hold when we condition on the event that $X(-n,-1)$ contains no burgers (resp. $X(1,n)$ contains no orders) and consider only negative (resp. positive) time.  
+\end{remark}
+
+
+
+
+
+
+
+
+
+ 

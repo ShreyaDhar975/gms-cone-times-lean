@@ -1,0 +1,22 @@
+name = "GMSConeTimes"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["GMSConeTimes"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Re-uses the formalization of Sheffield, "Quantum gravity and inventory accumulation".
+# Local path while developing; switch to the git form when the repo is public:
+#   git = "https://github.com/ShreyaDhar975/sheffield-hamburger-lean"
+#   rev = "main"
+#   subDir = "SheffieldHamburger"
+[[require]]
+name = "SheffieldHamburger"
+path = "../sheffield-hamburger-lean/SheffieldHamburger"
+
+[[lean_lib]]
+name = "GMSConeTimes"

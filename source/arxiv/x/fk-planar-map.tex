@@ -1,0 +1,402 @@
+
+In this section we will study the encoding of FK planar maps via Sheffield's bijection and see how Theorem~\ref{thm-cone-limit} implies Theorem~\ref{thm-loop-limit}. The rest of the paper will be devoted to the proof of Theorem~\ref{thm-cone-limit}. 
+We start in Section~\ref{sec-burger-bijection} by reviewing the infinite-volume version of Sheffield's bijection, which encodes an infinite-volume FK planar map in terms of a bi-infinite word $X$ consisting of elements of $\Theta$ (recall Section~\ref{sec-burger-prelim}). In Sections~\ref{sec-detecting-inner-discrete} and~\ref{sec-fk-loops}, we will explain how this word $X$ encodes the complementary connected components of FK loops. Finally, in Section~\ref{sec-loop-limit-proof} we will explain how this encoding together with Theorem~\ref{thm-cone-limit} implies Theorem~\ref{thm-loop-limit}. 
+
+\subsection{Sheffield's bijection} 
+\label{sec-burger-bijection}
+
+The primary reason for our interest in the inventory accumulation model of Section~\ref{sec-burger-prelim} is its relationship to FK planar maps via the bijection~\cite[Section 4.1]{shef-burger}.
+Since the result of this paper primarily concern infinite-volume FK planar maps, in this subsection we will explain how to define an infinite-volume FK planar map and how to encode it by means of a bi-infinite word consisting of elements of $\Theta$. 
+
+Fix $q \in (0,4)$. An infinite-volume (critical) FK planar map with parameter $q$ is a random triple $(M , e_0 , S)$ where $M$ is an infinite planar map, $e_0$ is an oriented root edge for $M$, and $S$ is a set of edges of $M$. This object is the limit in the Benjamini-Schramm topology~\cite{benjamini-schramm-topology} of finite-volume FK planar maps of size $n$ and parameter $q$ as $n\rta\infty$. The existence of this limit is alluded to in~\cite[Section 4.2]{shef-burger} and is explained more precisely in~\cite{chen-fk,blr-exponents}.
+  
+Suppose now that $(M , e_0 , S)$ is an infinite-volume FK planar map. We will describe how to associate a bi-infinite word with $(M , e_0 , S)$ which has the law of the word $X$ of Section~\ref{sec-burger-prelim}. The construction is essentially the same as the finite-volume bijection in~\cite[Section 4.1]{shef-burger} and is the inverse of the procedure described in~\cite[Proposition 9]{chen-fk}. See Figure~\ref{fig-hc-bijection} for an illustration of this construction.
+
+
+\begin{figure}[ht!]
+ \begin{center}
+\includegraphics{drawing-hc-bijection.pdf} 
+\caption{Illustration of the loop-joining procedure in Sheffield's bijection. Edges of $Q$ (resp. $S$, $S^*$) are shown in black (resp. blue, red).
+The left panel shows the loop $\ell_0$ (orange) containing the root edge $\BB e_0$ of $Q$ (purple). The loops adjacent to $\ell_0$ are shown in green. The grey quadrilaterals are the last quadrilaterals crossed by $\ell_0$ which are also crossed by each of these loops. To join the orange and green loops into a single loop, we replace the edge of $S$ (resp. $S^*$) which bisects each of these grey quadrilaterals by the edge of $S^*$ (resp. $S$) which crosses it. 
+The right panel shows the situation after making these replacements. We have joined the green loops in the left panel to the orange loop $\ell_0$ to get a new orange loop. 
+The green loops in the right panel are the ones adjacent to this new orange loop, and the grey quadrilaterals are the ones in which we will replace an edge of $S$ or $S^*$ at the next stage of the construction.  
+Iterating this procedure countably many times a.s.\ joins all of the loops together into a single space-filling path $\lambda$. 
+ } \label{fig-hc-bijection}
+\end{center}
+\end{figure}
+
+%Let $M^*$ be the dual map of $M$ and let $Q = Q(M)$ be the graph whose vertex set is the union of the vertex sets of $M$ and $M^*$ (i.e.\ the set of vertices and faces of $M$), with two such vertices joined by an edge if and only if they correspond to a face of $M$ and a vertex incident to that face. Note that $Q$ is a quadrangulation and that each face of $Q$ is bisected by an edge of $M$ and an edge of $M^*$. We define the \emph{root edge} of $Q$ to be the edge $\BB e_0$ of $Q$ with the same initial vertex as $e_0$ and which is the next edge clockwise (among all edges of $M$ and $Q$ that start at that endpoint) from $e_0$. Let $S^*$ be the set of edges of $M^*$ which do not cross edges of $S$, so that each face of $Q$ is bisected by either an edge of $S$ or an edge of $S^*$, but not both. 
+
+Define the dual map $M^*$, the rooted quadrangulation $(Q, \BB e_0)$, and the dual edge set $S^*$ as in Section~\ref{sec-quasi}. Also let $\mcl T$ be the graph whose edge set is the union of $S$, $S^*$, and the edge set of $Q$, and note that $\mcl T$ is a triangulation. 
+ 
+Let $\mathcal C$ be the set of connected components of the graph obtained by removing all edges not in $S$ from $M$. Each element of $\mathcal C$ is surrounded by a loop $\ell$ (described by a cyclically ordered set of edges in $Q$) which passes through no edges in $S$ or $S^*$. Let $\mathcal L$ be the set of such loops and let $\ell_0$ be the loop in $\mcl L$ which passes through the root edge $\BB e_0$. 
+Let $C_1 , \dots , C_k$ be the connected components in the set of triangles of $\mcl T$ obtained by removing the triangles crossed by $\ell_0$ from $\mcl T$. The boundary of each $C_j$ shares an edge with at least one triangle in $\ell_0$. Let $A_j$ be the last triangle sharing an edge with $\partial C_j$ hit by $\ell_0$ when it is traversed in the clockwise direction starting from $\BB e_0$. Let $a_j$ denote the shared edge. 
+
+If $a_j \in S$, we replace $a_j$ by the edge in $M^*$ which it crosses, and if $a_j\in S^*$, we replace $a_j$ with the edge in $M$ which it crosses. Call the new edge a \emph{fictional edge}. Making these replacements for each $j\in [1,k]_{\BB Z}$ joins one loop in each of $C_1,\dots,C_k$ to the loop $\ell_0$. 
+Since $(Q,S)$ is the local limit of finite-volume FK planar maps~\cite[Section 4.2]{shef-burger}, it follows that we can a.s.\ iterate this procedure countably many times (each time starting with a larger initial loop $\ell_0$) to join all of the loops in $\mcl L$ into a single bi-infinite path $\lambda$ which hits every edge of $Q$ exactly once and separates a spanning tree $ T$ of $M$ from a dual spanning tree $T^*$ of $M^*$. We view $\lambda$ as a function from $\BB Z$ to the edge set of $Q$, with $\lambda(0) = \BB e_0$.  
+  
+Each edge $\lambda(i)$ for $i\in\BB Z$ connects a vertex in $M$ to a vertex of $M^*$. For each $i\in  \BB Z $, write $d(i)$ for the distance in the primal tree $ T$ from the primal endpoint of $\lambda(i)$ to the primal endpoint of $\BB e_0$ and $d^*(i)$ for the distance in the dual tree $ T^*$ from the dual endpoint of $\lambda(i)$ to the dual endpoint of $\BB e_0$. We also write $D(i) = (d(i) ,d^*(i))$. We associate to the loop $\lambda$ a bi-infinite word $Y = \dots Y_{-1} Y_0 Y_1\dots$ with symbols in $\{\tc H,\tc C , \tb H , \tb C\}$ as follows. For $i\in \BB Z$, we set $Y_i = \tc H, \tc C,  \tb H, $ or $\tb C$ according to whether $D(i)  - D(i-1) = (1,0), (0,1) , (-1,0),$ or $(0,-1)$.   
+Then in the terminology of Notation~\ref{def-theta-count}, we have
+\eqbn
+d(i) = d(Y(1,i))  \quad \op{and} \quad d^*(i) = d^*(Y(1,i))  , \quad \forall i \in \BB N
+\eqen
+where $Y(1,i)$ is as in~\eqref{eqn-X(a,b)} with $Y$ in place of $X$. 
+
+Note that $\lambda$ crosses each quadrilateral of $Q$ twice. A burger in the word $Y$ corresponds to the first time at which $\lambda$ crosses some quadrilateral, and the order matched to this burger corresponds to the second time at which $\lambda$ crosses this quadrilateral. 
+
+The bi-infinite word $X$ corresponding to the triple $(M,e_0,S)$ is constructed from $Y$ as follows. Whenever $\lambda$ crosses a quadrilateral bisected by a fictional edge for the second time at time $i$, we replace $Y_i$ by an $\tb F$-symbol. As explained in~\cite[Section 4.1]{shef-burger}, this does not change the match of any order in the word $Y$. Furthermore, passing to the infinite-volume limit in the finite-volume version of Sheffield's bijection shows that the symbols of $X$ are iid samples from the law~\eqref{eqn-theta-prob} with $p = \sqrt q/(2 + \sqrt q)$. 
+
+ 
+ 
+\subsection{Cycles and discrete ``bubbles"} 
+\label{sec-detecting-inner-discrete}
+
+Throughout the remainder of this section we continue to assume that $(M , e_0 , S)$ is an infinite-volume FK planar map and use the notation of Section~\ref{sec-burger-bijection}. 
+In the next two subsections, we will give explicit descriptions of the objects involved in Theorem~\ref{thm-loop-limit} in terms of the bi-infinite word $X$ which encodes the infinite-volume FK planar map. We note that although the description given here is in the context of the infinite-volume version of Sheffield's bijection, a completely analogous description holds in the finite-volume case, with the same proofs.
+  
+Our first task is to describe how cycles in $S$ and $S^*$ are encoded by the word $X$. 
+To this end, let $\mcl I$ be the set of $i\in \BB Z$ such that $X_i = \tb F$. Also let $\mcl I^L$ (resp. $\mcl I^R$) be the set of $i\in \mcl I$ such that $X_{\phi(i)} = \tc C$ (resp. $X_{\phi(i)} = \tc H$). We recall the notations $\phi(i)$ for the match of $i \in \BB Z$ and $\phi_*(i)$ for the index of the match of the rightmost order in $X(\phi(i) ,i)$ from Notation~\ref{def-match-function}.
+
+The set $\mcl I$ is the discrete analogue of the set of $\pi/2$-cone times of the correlated Brownian motion $Z$. The match $\phi(i)$ of $i$ corresponds (modulo a constant-order error) to the time $v_Z(\cdot)$ in Definition~\ref{def-cone-time} and the time $\phi_*(i)$ corresponds (modulo a constant order error) to the time $u_Z(\cdot)$ in Definition~\ref{def-cone-time}. The sets $\mcl I^L$ and $\mcl I^R$ correspond to the left and right $\pi/2$-cone times of $Z$, respectively, which explains the choice of notation. 
+
+Intervals $[\phi(i) , i-1]_{\BB Z}$ with $i \in \mcl I^L \cup \mcl I^R$ are closely related to cycles in $S\cup S^*$, as the following lemma demonstrates. 
+  
+\begin{lem} \label{prop-cone-loops-discrete}
+Let $i\in \mcl I^L$ and let $U = \lambda([\phi(i) , i-1]_{\BB Z})$, so that $U$ is a set of edges of $Q$. There is a simple cycle $C\subset S$ such that $U$ is the set of edges of $Q$ disconnected from $\infty$ by $C$. In this case $\op{Area}(U) = i - \phi(i)$ and $\op{Len}(C) = |X(\phi(i) , i)|+1$ (recall Definition~\ref{def-discrete-length}). Furthermore, $\phi_*(i)$ is the first time at which $\lambda$ crosses a quadrilateral of $q$ bisected by an edge of $C$. The same holds with $\mcl I^R$ in place of $\mcl I^L$ and $S^*$ in place of $S$.   
+\end{lem}
+
+Lemma~\ref{prop-cone-loops-discrete} implies that one can interpret Theorem~\ref{thm-cone-limit} as a scaling limit result for the joint law of the areas and boundary lengths of certain macroscopic cycles of $S$ and $S^*$.
+ 
+
+\begin{proof}[Proof of Lemma~\ref{prop-cone-loops-discrete}]
+First consider a time $i\in\mcl I^L$. The construction of Sheffield's bijection implies that there is a quadrilateral $q$ of $Q$ bisected by an edge $a$ of $S$ such that $\lambda$ crosses $q$ for the first time at time $\phi(i)$ and for the second time at time $i$.  
+The set $A$ of edges of $T$ which bisect quadrilaterals of $Q$ crossed (either once or twice) by $\lambda$ during the time interval $[\phi(i) , i]_{\BB Z}$ is a connected graph. Since each edge of $q$ is incident to an edge in $A$, the set $  A \cup \{a\}$ disconnects $\lambda([\phi(i) , i-1]_{\BB Z})$ from the root edge, so contains a simple cycle $C  \subset S$ which disconnects $\lambda([\phi(i) , i-1]_{\BB Z})$ from the root edge, none of whose edges are crossed by $\lambda$ except for $a$.
+Since $\lambda$ cannot cross itself or $C \setminus \{a\}$ and hits every edge of $Q$, it must be the case that $U = \lambda([\phi(i) , i-1]_{\BB Z})  $ is precisely the set of edges of $Q$ disconnected from the root edge by $C$. %If $\lambda$ fails to hit an edge in $U$ before time $i$, it must cross $C$ after time $i$ to get to this edge. On the other hand, if $\lambda$ hits an edge of $U$ before time $\phi(i)$, then $\lambda$ must cross $C\setminus \{a\}$.
+
+We now claim that $C\setminus \{a\}$ is precisely the set of edges of $A$ which bisect quadrilaterals crossed only once by $\lambda$ during $[\phi(i ) , i]_{\BB Z}$. Indeed, if $b \in A$ is such an edge, then part of the quadrilateral bisected by $b$ is not disconnected from $\infty$ by $C$, so $b$ cannot be disconnected from $ \infty$ by $C$, so $b\in C \setminus \{a\}$. Conversely, if $b\in C\setminus \{a\}$, then some edge of the quadrilateral bisected by $b$ lies outside $C$, and this edge is not hit by $\lambda$ during $[\phi(i) , i]_{\BB Z}$. 
+Since $X_i = \tb F$ and $X_{\phi(i)} = \tc C$, the word $X(\phi(i) , i)$ contains only hamburger orders, so the times during $[\phi(i) ,i]_{\BB Z}$ at which $\lambda$ crosses a quadrilateral bisected by an edge of $C\setminus \{a\}$ correspond precisely to the symbols in $X(\phi(i) , i)$.   
+
+It is immediate from the above descriptions of $U$ and $C$ that $\op{Area}(U) = i - \phi(i)$ and $\op{Len}(C) = |X(\phi(i) , i)|+1$.
+Furthermore, recalling Notation~\ref{def-match-function}, we see that $\phi_*(i)$ is the first time at which $\lambda$ crosses a quadrilateral of $q$ bisected by an edge of $S$ which is crossed for the second time during the time interval $[\phi(i)+1 ,i]_{\BB Z}$, i.e.\ the first time $\lambda$ crosses a quadrilateral of $q$ bisected by an edge of $C$.
+
+The statement for $\mcl I^R$ follows from symmetry.
+\end{proof}
+
+ 
+In light of Lemma~\ref{prop-cone-loops-discrete}, it will be convenient to have a notation for the discrete ``bubble" corresponding to an $\tb F$-time $i\in\mcl I$. 
+ 
+\begin{defn} \label{def-discrete-bubble-map}
+For $i \in \mcl I $, we write $P(i ) := \lambda([\phi(i) ,   i-1]_{\BB Z})$.  
+\end{defn}
+
+
+We next state a partial converse to Lemma~\ref{prop-cone-loops-discrete}, giving conditions for a cycle in $S$ or $S^*$ to correspond to an $\tb F$. 
+ 
+ 
+
+\begin{defn} \label{def-max-cycle}
+A \emph{maximal simple cycle} in the edge set $S$ (resp. $S^*$) is a simple cycle $C\subset S$ such that the following is true. Let $U$ be the set of edges of $Q$ disconnected from $\infty$ by $C$. There is no simple cycle $C'\subset S$ (resp. $C'\subset S^*$) such that $C'$ shares an edge with $C$ and $C'$ disconnects $U$ from $\infty$. 
+\end{defn}
+
+Our main example of a maximal simple cycle is the boundary of a complementary connected component of an FK loop (Definition~\ref{def-fk-component}).
+
+
+\begin{lem} \label{prop-max-cycle}
+Suppose $C \subset S \cup S^*$ is a maximal simple cycle. There exists $i\in \mcl I$ such that $P(i)$ is the set of edges of $Q$ disconnected from $\infty$ by $C$.  
+\end{lem}
+\begin{proof}
+By symmetry it suffices to treat the cases of cycles in $S$. 
+Suppose $C\subset S$ is a maximal simple cycle and let $U$ be the set of edges of $Q$ disconnected from $\infty$ by $C$. Let $i_U'$ be the smallest $i\in \BB Z$ for which $\lambda(i) \in U$ and let $i_U  := \phi(i_U')$. By Sheffield's bijection $X_{i_U'} = \tc C$ and $X_{i_U} = \tb F$. Let $U' := P(i_U)$. We will show that $U' = U$. By Lemma~\ref{prop-cone-loops-discrete}, $C' := \partial U'$ is a simple cycle in $S$. Furthermore, $C' \cap C$ contains the edge of $S$ which bisects the quadrilateral of $Q$ crossed by $\lambda$ at times $i_U$ and $i_U'$. By maximality of $C$ we must have $U' \subset U$.  Now suppose by way of contradiction that there is an edge $e$ of $U$ which is not contained in $U'$. Then there is a quadrilateral $q$ of $Q$ with edges contained in $U$ (bisected by an edge of $C'$) which is crossed by $\lambda$ for the first time during the time interval $[i_U' , i_U-1]_{\BB Z}$ and for the second time after time $i_U$. This contradicts the fact that $X(\phi(i_U) , i_U)$ contains no burgers.
+\end{proof}
+
+
+Our next lemma allows us to identify when two cycles in $S$ or $S^*$ intersect in terms of the word $X$. 
+ 
+\begin{lem} \label{prop-L-nest}
+Let $i,i'\in \mcl I^L$ or $i,i' \in \mcl I^R$. Suppose $P(i)\subset P(i')$. Then $\partial P(i ) \cap \partial P(i') \not= \emptyset$ (Definition~\ref{def-discrete-bdy}) if and only if $\phi_*(i) \leq \phi(i')$ (Definition~\ref{def-match-function}). 
+\end{lem}
+\begin{proof}
+By symmetry we can assume without loss of generality that $i,i' \in \mcl I^L$.  
+
+First suppose $\partial P(i) \cap \partial P(i') = \emptyset$. Then the cycle $\partial P(i)\subset S$ is disconnected from $\infty$ by $\partial P(i')$. Therefore each edge quadrilateral of $Q$ which contains an edge of $P(i)$ has all of its edges contained in $P(i')$. Consequently, each $k \in [\phi(i) , i]_{\BB Z}$ satisfies $\phi(k) \in [\phi(i') , i']_{\BB Z}$. In particular, $\phi_*(i) > \phi(i')$.  
+
+Conversely, suppose $\partial P(i) \cap\partial P(i') \not=\emptyset$. Let $k$ be the first time at which $\lambda$ crosses a quadrilateral bisected by an edge of $\partial P(i)\cap\partial P(i')$. Then $k \leq \phi(i')$ and $\phi(k) \in [\phi(i) , i]_{\BB Z}$. Therefore $\phi_*(i) \leq k  \leq \phi(i')$. 
+\end{proof}
+ 
+ 
+\subsection{Complementary connected components of FK loops} 
+\label{sec-fk-loops}
+
+
+In this subsection we will describe the complementary connected components of FK loops on the infinite-volume FK planar map $(M , e_0 , S)$ in terms of the word $X$ (recall Definition~\ref{def-fk-component}).  
+
+Let $\{\ell_j \}_{j\in\BB N}$ be the sequence of loops in $\mcl L$ which disconnect the root edge $\BB e_0$ from $\infty$, as in Section~\ref{sec-loop-limit}.
+We assume that our numbering is such that if $j$ is odd then $\ell_j$ surrounds a component of $S$ and if $j$ is even then $\ell_j$ surrounds a component of $S^*$. This can be arranged by including (as $\ell_1$) the loop which contains $\BB e_0$ if and only if this loop surrounds a component of $S $. 
+ 
+For $j \in \BB N$, let $M_j^0$ be the complementary connected component of $M\setminus \ell_j$ incident to the primal endpoint of $\BB e_0$ (Definition~\ref{def-fk-component}). If $j \geq 2$, this is the same as the complementary connected component of $M\setminus \ell_j$ containing $\BB e_0$. Also let $M_j^\infty$ be the union of $\ell_j $ and the set of edges in $Q$ which are disconnected from $ \infty$ by $\ell_j$. 
+
+For $j\in\BB N$, let $\iota_j$ be the largest $i\in \BB N$ such that $\lambda(i-1) \in M_j^0$. Also let $\wt\theta_j$ (resp. $\theta_j$) be the time at which $\lambda$ starts tracing the loop $\ell_j $ (resp. the time immediately after $\lambda$ finishes tracing $\ell_j $). Let $I_j$ (resp. $\Theta_j$) be the set of maximal $\tb F$-times (Definition~\ref{def-maximal}) $i \in \mcl I $ in $(\wt\theta_j, \theta_j)_{\BB Z} $ such that the bubble $P(i)$ of Definition~\ref{def-discrete-bubble-map} is not (resp. is) contained in $M_j^\infty$. 
+
+See Figure~\ref{fig-loop-sequence} for an illustration of these objects.
+
+\begin{figure}[ht!]
+ \begin{center}
+\includegraphics{drawing-loop-sequence.pdf} 
+\caption{An illustration of the edge set $M_{j+1}^0 = P(\iota_{j+1}^0)$ and several other regions contained in it. The set $P(\theta_j)$ is the union of the blue and grey regions. The individual blue regions are sets of the form $P(i)$ for $i\in I_j$. The set $M_j^\infty$ is shown in grey, and is not traced by $\lambda$ in a single interval of time. The set $M_j^0 = P(\iota_j)$ is shown in pink. The loop $\ell_j $ is shown in green (other FK loops are not shown). The times which encode these sets are shown on a number line below the figure. } \label{fig-loop-sequence}
+\end{center}
+\end{figure}
+   
+
+We first describe the the times $\iota_j$ in terms of the word $ X$.
+ 
+\begin{lem} \label{prop-discrete-inner}
+Let $j\in \BB N$ be odd (resp. even). Then $\iota_j$ is the largest time $i \in \mcl I^L$ (resp. $i\in \mcl I^R$) such that $i   < \iota_{j+1}$ and $0 \in [\phi(i),  i]_{\BB Z}$. 
+Furthermore, in the notation of Definition~\ref{def-discrete-bubble-map} we have $P(\iota_j) = M_j^0$.
+\end{lem}
+\begin{proof}
+By symmetry we can assume without loss of generality that $j$ is odd. 
+By the definition of the loops $\ell_j $ and by Lemmas~\ref{prop-cone-loops-discrete} and~\ref{prop-max-cycle}, we have $\iota_j \in \mcl I^L$ and $P(\iota_j) = M_j^0$. 
+Since $0\in M_j^0 \subset M_{j+1}^0$, we consequently have $0 \in [\phi(\iota_{j}) ,  \iota_{j}]_{\BB Z} \subset [\phi(\iota_{j+1}) ,  \iota_{j+1}]_{\BB Z}$.  
+
+Suppose $i \in \mcl I^L$ with $i  < \iota_{j+1}$ and $0\in  [ \phi(i),  i]_{\BB Z}$. Since $\partial P(i)$ consists of edges of $S$ and $\partial P(\iota_{j+1})$ consists of edges of $S^*$, it follows from the construction in Section~\ref{sec-burger-bijection} that $\lambda$ must branch into the interior of one of the outermost loops in $\mcl L$ contained in $P(\iota_{j+1})$ before entering $P(i)$, so $P(i)$ must be disconnected from $\infty$ by some loop $ \ell' \in \mcl L$ surrounded by $\ell_{j+1}$ with $\ell' \not= \ell_{j+1}$. Let $i'$ be the first time $\lambda$ traces an edge of this loop $\ell'$. By the construction in Section~\ref{sec-burger-bijection} we have $i' \in \mcl I^L \cap [\phi(i ) ,i]_{\BB Z}$ and by our choice of $i'$ we have $0 \in [\phi(i'), i']_{\BB Z}$. The loop $\ell' $ has the same orientation as $\ell_j $, so $\ell'  $ must either be equal to $\ell_j $ or disconnected from $\BB e_0$ by $\ell_j $. In the latter case, $\ell' $ and hence also $P(i)$ is contained in $M_j^0$. In particular, $i \leq \iota_j$. 
+
+The final assertion of the lemma is immediate from Lemma~\ref{prop-cone-loops-discrete}.
+\end{proof}
+
+Next we will describe the times $\wt\theta_j$ and $\theta_j$ in terms of $ X$. 
+ 
+
+\begin{lem} \label{prop-discrete-outer}
+Let $j \in [2,\infty)_{\BB Z}$ be odd (resp. even). In the notation of Section~\ref{sec-fk-loops}, we have that $\theta_j$ is the first time $i > \iota_j$ such that $i \in \mcl I^R$ (resp. $i\in \mcl I^L$) and $0\in [\phi(i), i]_{\BB Z}$; and $\wt\theta_j = \phi(\theta_j)$.  
+Furthermore, 
+\eqb \label{eqn-outer-area-discrete}
+ \op{Area}\left( M_j^\infty\right)=  \theta_j - \wt\theta_j - \sum_{i  \in I_j} (i - \phi(i))  
+\eqe
+and
+\eqb \label{eqn-nu-discrete} 
+\op{Len} \left(\partial M_j^\infty \right) =  - |X(\wt\theta_j , \theta_j)|   +  \sum_{i  \in I_j } (  |X(\phi(i) , i)|   +1)    + 2 \# U_j + 1 , 
+\eqe  
+where $U_j$ is the set of $i \in [\wt\theta_j, \theta_j]_{\BB Z}$ with $X_i = \tb C$ (resp. $X_i = \tb H$) and $\phi(i)  < \wt\theta_j$ such that $i\notin [\phi(i' ) ,   i']_{\BB Z}$ for any $i'  \in I_j$. 
+\end{lem}
+\begin{proof} 
+Assume without loss of generality that $j$ is odd. It is clear from Sheffield's bijection that $\theta_j \in \mcl I^R$, $\wt\theta_j = \phi(\theta_j)$,  $\theta_j > \iota_j$, and $0\in [\wt\theta_j, \theta_j]_{\BB Z}$. Since $\ell_j $ is the smallest loop in $\mcl L$ which surrounds $M_j^0$, it follows that $\theta_j$ is in fact the smallest time in $\mcl I^R$ with these properties. 
+ 
+To prove the formulas for $\op{Area}(M_j^\infty)$ and $\op{Len}(\partial M_j^\infty)$, we observe that each element of $P(I_j)$ is contained in a loop in $\mcl L$ which lies outside $M_j^\infty$. Therefore 
+\eqb \label{eqn-loop-outer-decomp}
+M_j^\infty = P(\theta_j) \setminus \bigcup_{i  \in I_j} P(i ) .
+\eqe 
+This together with the maximality condition in the definition of $I_j$ immediately implies the formula~\eqref{eqn-outer-area-discrete}. 
+
+To prove~\eqref{eqn-nu-discrete}, we first argue that 
+\eqb \label{eqn-U-char}
+\#\left( \bdy M_j^\infty  \cap \bdy P(\theta_j) \right) = \# U_j + 1 .
+\eqe 
+Indeed, if $i \in U_j$ then at time $i$ the path $\lambda$ crosses a quadrilateral bisected by an edge of $\bdy P(\theta_j)$ which does not belong to $\bdy P(i)$ for any $i\in I_j$. By~\eqref{eqn-loop-outer-decomp}, such an edge must belong to $\bdy M_j^\infty$. On the other hand, each $\bdy P(i)$ for $i\in I_j$ is a simple cycle (Lemma~\ref{prop-cone-loops-discrete}) so no edge of $\bdy P(i)$ belongs to both $\bdy M_j^\infty$ and $\bdy P(\theta_j)$.
+Hence every edge in $\bdy M_j^\infty \cap \bdy P(\theta_j)$ except for the first edge of $\bdy P(\theta_j)$ (equivalently $\bdy M_j^\infty$) crossed by $\lambda$ belongs to $U_j$. We must obtain~\eqref{eqn-U-char}. 
+
+The relation~\eqref{eqn-loop-outer-decomp} implies that each edge of $\bdy M_j^\infty \setminus \bdy P(\theta_j)$ belongs to $\bdy P(i)$ for some $i\in I_j$. Recalling the formula for boundary length from Lemma~\ref{prop-cone-loops-discrete}, we find that the sum of the first two terms on the right in~\eqref{eqn-nu-discrete} is equal to $\# \left( \bdy M_j^\infty \setminus \bdy P(\theta_j) \right) + 1$ minus the number of edges in $\bdy P(\theta_j)$ which do not belong to $\bdy P(i)$ for any $i\in I_j$. By~\eqref{eqn-U-char}, the number of such edges is $\# U_j + 1$. By combining this with~\eqref{eqn-U-char}, we obtain~\eqref{eqn-nu-discrete}.  
+\end{proof}
+
+We will now describe the time set $I_j$ defined as in the beginning of this subsection solely in terms of $X$. 
+ 
+\begin{lem} \label{prop-extra-bubbles-discrete}
+ Let $j\in\BB Z$ be odd (resp. even). 
+The set $I_j$ is the same as the set of maximal elements $i$ of $\mcl I$ in $(\wt\theta_j , \theta_j)$ such that $i  \in \mcl I^R$ (resp. $i\in \mcl I^L $) and $\phi_*(i ) < \wt\theta_j$.  
+\end{lem}
+\begin{proof}
+Assume without loss of generality that $j$ is odd. 
+Suppose that $i  \in I_j$. Since $P(i ) \not\subset M_j^\infty$, it follows from Sheffield's bijection that $\lambda$ must branch outward from the loop $\ell_j $ when it begins tracing $P(i )$, i.e.\ it crosses $\partial M_j^\infty$. Therefore $i  \in \mcl I^R$. Since $\bdy P(i)$ is a simple cycle which is not disconnected from $\infty$ by $\bdy M_j^\infty$, 
+we can find an edge $a\in \partial P(i) \setminus \partial M_j^\infty$. Let $q$ be the quadrilateral of $Q$ bisected by $a$. Note that the edge of $\partial P(i)$ which is crossed by $\lambda$ belongs to $\partial M_j^\infty$, so $a$ is not replaced by a fictional edge. Let $k$ be the first time $\lambda$ crosses the quadrilateral $q$. Then we have $X_k = \tc C$. We claim that $k  < \wt \theta_j$. If not, then $k \in [\phi(i') , i']_{\BB Z}$ for some $i'\in I_j$ with $i' < i$. But, $X(\phi(i') , i')$ contains only orders, so this is impossible. Hence $\phi_*(i) \leq k < \wt\theta_j$.  
+
+Conversely, it follows from Lemmas~\ref{prop-cone-loops-discrete} and \ref{prop-L-nest} that any $i\in  \BB Z $ satisfying the conditions of the lemma is such that $\partial P(i) \cap \partial P(\theta_j) \not=\emptyset$ and $P(i)$ is not contained in $P(i')$ for any $i' \in \mcl I \cap (\wt\theta_j , \theta_j)_{\BB Z}$. Complementary connected components of $\ell_j$ which do not contain the root edge have boundaries disjoint from $\partial P(\theta_j)$. Therefore $P(i)$ cannot be contained in such a component, so we must have $i \in I_j$. 
+\end{proof}
+
+Finally, we describe the significance of the time set $\Theta_j$ (which we recall is the same as the set of maximal $\tb F$-times in $(\wt\theta_j , \theta_j)_{\BB Z}$ which are not contained in $I_j$). 
+
+\begin{lem}\label{prop-discrete-components}
+Let $j\in \BB N$ be odd (resp. even). Then $P$ maps $\Theta_j$ to the set of bounded complementary connected components of the loop $\ell_j$ (Definition~\ref{def-fk-component}). 
+Elements of $\Theta_j \cap \mcl I^L$ (resp. $\Theta_j \cap \mcl I^R$) correspond to components in the interior of $\ell_j $ and elements of $\Theta_j \cap \mcl I^R$ (resp. $\Theta_j \cap \mcl I^L$) correspond to components which are not in the interior of $\ell_j$.
+\end{lem}
+\begin{proof}
+Assume without loss of generality that $j$ is odd. 
+Let $U$ be a bounded complementary connected component of $Q\setminus \ell_j $.  
+The set $\partial U$ is a maximal simple cycle (Definition~\ref{def-max-cycle}). 
+By Lemma~\ref{prop-max-cycle}, there exists $i \in \mcl I \cap (\wt\theta_j ,\theta_j)_{\BB Z}$ such that $P(i) = U$. This $i$ cannot belong to $I_j$ since $U\subset M_j^\infty $. To show that $i\in \Theta_j$ it remains to check that $i$ is maximal in $(\wt\theta_j , \theta_j)_{\BB Z}$. If not, then there is an $i' \in (\wt\theta_j , \theta_j)_{\BB Z} \cap \mcl I$ with $[\phi(i) , i]_{\BB Z}\subset (\phi(i'),i')_{\BB Z}$. By Lemma~\ref{prop-cone-loops-discrete}, $\partial P(i)$ is a cycle in either $S$ or $S^*$. Such a cycle cannot cross the loop $\ell_j$, so since it surrounds $\partial P(i)$ it must in fact surround $\ell_j$ (recall Definition~\ref{def-fk-component}). But then $P(i') \not\subset \lambda( (\wt\theta_j ,\theta_j)_{\BB Z}  )$, which contradicts our choice of $i'$. 
+
+Conversely, suppose $i\in \Theta_j$. Since $i\notin I_j$, we have $P(i) \subset M_j^\infty$. Therefore $P(i) \subset U$ for some bounded complementary connected component $U$ of $\ell_j$. By Lemma~\ref{prop-max-cycle}, $U = P(i')$ for some $\tb F$-time $i' \in [\wt\theta_j , \theta_j]_{\BB Z}$. By maximality of $i$ we have $P(i) =U$. 
+ 
+The distinction between $I_j\cap \mcl I^L$ and $I_j \cap \mcl I^R$ comes from the fact that $\ell_j$ surrounds a cluster of $S$. 
+\end{proof}
+
+
+\subsection{Proof of Theorem~\ref{thm-loop-limit}}
+\label{sec-loop-limit-proof}
+ 
+In this subsection we will prove scaling limit statements for the objects studied in Sections~\ref{sec-fk-loops} which will eventually lead to a proof of Theorem~\ref{thm-loop-limit}. 
+
+Throughout this subsection, we fix a coupling of $\{X^n\}_{n\in\BB N}$ with $Z$ as in Theorem~\ref{thm-cone-limit} with $\mcl Q = \BB Q$ and let $\{(M^n , e_0^n , S^n)\}_{n\in\BB N}$ be the corresponding FK planar maps. We use the notation of Section~\ref{sec-fk-loops} but we add an extra superscript or subscript $n$ to each of the objects involved to denote which of the FK planar maps $\{(M^n , e_0^n , S^n)\}_{n\in\BB N}$ it is associated with. We define $\sigma_j > 0$ and $\Sigma_j \subset (v_Z(\sigma_j) , \sigma_j) $ for $j\in\BB Z$ as in Section~\ref{sec-loop-limit}. We also let $\tau_j$ be the largest $\pi/2$-cone time $t$ for $Z$ with $\tau_j < \sigma_j$, so that $\tau_j$ is in the opposite direction from $\sigma_j$ and is in the same direction as $\sigma_{j-1}$. Finally, we let $T_j$ be the set of maximal $\pi/2$-cone times $t$ for $Z$ in the interval $(v_Z(\sigma_j) , \sigma_j)$ which satisfy $u_Z(t)  < v_Z(\sigma_j)$, i.e.\ those which do not belong to $\Sigma_j$.  
+
+The reader should note that the only inputs in the proofs of the results in this section are Theorem~\ref{thm-cone-limit} and the description of the FK loops in Section~\ref{sec-fk-loops}. In particular, if we had a finite-volume analogue of Theorem~\ref{thm-cone-limit} (which will be proven in~\cite{gms-burger-finite}) the argument of this subsection would immediately yield a finite-volume version of Theorem~\ref{thm-loop-limit}. 
+
+Our first lemma gives convergence of the times corresponding to the connected component of a given loop which contains the root edge, and implies the existence of the index shift $b^n$ appearing in Theorem~\ref{thm-loop-limit}. 
+ 
+
+\begin{lem} \label{prop-inner-conv}  
+For $n\in\BB N$, let $\tau_j^n := n^{-1} \iota_j^n$ (in the notation of Lemma~\ref{prop-discrete-inner}). Let $b^n$ be the smallest $j\in \BB N $ for which $\tau_j^n \geq (\tau_0 + \tau_{-1})/2 $, with $\tau_{-1}$ defined just above. Almost surely, for each $j\in\BB Z$ we have $\tau_{j+b^n}^n\rta \tau_j$ as $n\rta\infty$. 
+\end{lem} 
+\begin{proof}%[Proof of Proposition~\ref{prop-inner-conv}]
+Recall that each $\tau_j$ is a $\pi/2$-cone time for $Z$ with $v_Z(\tau_j) < 0 < \tau_j$ such that the next $\pi/2$-cone time $t> \tau_j$ for $Z$ with $v_Z(t) < 0 < t$ is in the opposite direction from $\tau_j$. Therefore, for each $j\in\BB Z$ there exists $\ep > 0$ such that there are no $\pi/2$-cone times $t$ for $Z$ in $[\tau_j , \tau_j + \ep]$ with $0 \in [v_Z(t) , t]$. Hence we can a.s.\ find a random open interval $A_j$ with rational endpoints such that $\tau_j$ is the maximal $\pi/2$-cone time $t$ for $Z$ in $A_j$ with $0 \in [v_Z(t) , t]$. For $n\in\BB N$, let $i_j^n$ be the maximal element $i$ of $\mcl I_n^L$ (if $j$ is even) or $\mcl I_n^R$ (if $j$ is odd) in $A_j$ with $ 0 \in [\phi^n(i) , i]_{\BB Z}$. Let $t_j^n := n^{-1} (i_j^n-1)$. 
+By condition~\ref{item-cone-limit-maximal} in Theorem~\ref{thm-cone-limit}, we a.s.\ have
+\eqb \label{eqn-tau-limits}
+t_j^n \rta \tau_j \quad \op{and} \quad v_Z(t_j^n) \rta v_Z(\tau_j) \quad \forall j\in \BB N. 
+\eqe 
+Furthermore, the $\pi/2$-cone times $t_j^n$ and $\tau_j$ are in the same direction for sufficiently large $n$. 
+
+For $j\in\BB Z$, let $\psi^n(j)$ be the largest $j' \in \BB N$ for which $\tau_{j'}^n \leq t_{j+1}^n$ and $\tau_{j'}^n$ is not in the same direction as $t_j^n$. By Lemma~\ref{prop-discrete-inner}, for large enough $n$, $\iota_{\psi^n(j) }^n$ is the largest $i \in \BB N$ such that $X_i^n = \tb F$, $i \leq i_{j+1}^n$, $\phi^n(i)  < 0 $, and $X_{\phi^n(i)}^n \not= X_{\phi^n(i_{j+1}^n)}^n$. 
+
+We claim that a.s.\
+\eqb \label{eqn-tau-psi-conv}
+\lim_{n\rta\infty} \tau_{\psi^n(j)}^n  =  \tau_j .
+\eqe
+By~\eqref{eqn-tau-limits} and our characterization of $\iota_{\psi^n(j)}^n$, we have $ \tau_{\psi^n(j)}^n \geq    t_j^n $ for sufficiently large $n$. By compactness, from any sequence of positive integers tending to $\infty$, we can extract a subsequence $n_k\rta \infty$ such that $\tau_{\psi_{n_k}(j)}^{n_k} \rta \wt t \in [\tau_j , \tau_{j+1}]$. 
+By~\eqref{eqn-tau-limits} and since any two $\pi/2$-cone intervals are either nested or disjoint, $\liminf_{n\rta\infty} ( \tau_{\psi_{n_k}(j)}^{n_k} - v_{Z^{n_k}}(\tau_{\psi_{n_k}(j)}^{n_k}) ) \geq \tau_j - v_Z(\tau_j) > 0$. Hence condition~\ref{item-cone-limit-times} in Theorem~\ref{thm-cone-limit} implies that $\wt t$ is a $\pi/2$-cone time for $Z$ in the opposite direction from $ \tau_{j+1}$ with $v_Z(\wt t) \leq v_Z(\tau_j) \leq \tau_j \leq \wt t$. Therefore $\wt t=\tau_j$. 
+
+Next we claim that for each $j\in\BB N$, there a.s.\ exists a (random) $n_* = n_*(j) \in\BB N$ such that for $n\geq n_*$, we have 
+\eqb \label{eqn-psi-add}
+\psi^n(j)+1 = \psi^n(j+1)\quad \forall n\geq n_* .
+\eqe
+Suppose by way of contradiction that this is not the case, i.e.\ there exists $j_0 \in \BB Z$ and a sequence $n_k\rta\infty$ such that $\psi_{n_k}(j_0) < \psi_{n_k}(j_0+1) - 1$ for each $k$. For $k\in\BB N$ let $j_{n_k}  := \psi_{n_k}(j_0) + 1$ and $j_{n_k}' := \psi_{n_k}(j_0+1)-1$. Since
+\eqbn
+\tau_{\psi_{n_k}(j_0)}^{n_k} < \tau_{j_{n_k}}^n  \leq  \tau_{j_{n_k}'}^n  <  \tau_{\psi_{n_k}(j_0+1)}^{n_k}
+\eqen
+and the two times on the left and right converge to $\tau_{j_0}$ and $\tau_{j_0+1}$, respectively, as $k\rta\infty$, 
+we can (by possibly passing to a further subsequence) arrange that $\tau_{j_{n_k} }^n \rta t$ and $\tau_{j_{n_k}' }^n \rta t'$ for some $t , t'\in [\tau_{j_0} , \tau_{j_0+1}]$ with $t\leq t'$. By condition~\ref{item-cone-limit-times} in Theorem~\ref{thm-cone-limit}, $t$ (resp. $t'$) is a $\pi/2$-cone time for $Z$ with $v_Z(t) < 0 < t$ (resp. $v_Z(t') < 0 < t'$), in the opposite direction from $\tau_{j_0}$ (resp. $\tau_{j_0+1}$). 
+Since $[v_Z(\tau_{j_0}) , \tau_{j_0}]$ is the outermost $\pi/2$-cone interval for $Z$ containing 0 which is contained in $[v_Z(\tau_{j_0+1} , \tau_{j_0+1}]$ and is in the opposite direction from $\tau_{j_0+1}$, we infer that $t' = \tau_{j_0}$. Since $\tau_{j_0} \leq t\leq t'$ we have $t  = \tau_{j_0 }$. But, $t $ is in the opposite direction from $\tau_{j_0}$, so we obtain a contradiction and conclude that~\eqref{eqn-psi-add} holds.
+
+To conclude the proof of the lemma, we observe that~\eqref{eqn-tau-psi-conv} implies that $b^n = \psi^n(0)$ for large enough $n$. By~\eqref{eqn-psi-add}, for each $j \in \BB Z$, it holds for sufficiently large $n\in\BB N$ that $j + b^n = \psi^n(j)$. Therefore~\eqref{eqn-tau-psi-conv} implies $\tau_{j+b^n}^n\rta \tau_j$ as $n\rta\infty$. 
+\end{proof}
+
+Next we prove convergence of the times when the exploration path $\lambda$ finishes tracing a loop. 
+
+\begin{lem} \label{prop-outer-conv} 
+For $n\in\BB N$, let $\sigma_j^n := n^{-1} \theta_j^n$ (in the notation of Lemma~\ref{prop-discrete-outer}). Let $b^n$ be as in Lemma~\ref{prop-inner-conv}. Almost surely, for each $j\in\BB Z$, we have $\sigma_{j+b^n}^n\rta \sigma_j$ as $n\rta\infty$. 
+\end{lem}
+\begin{proof}
+Recall that $\sigma_j$ is the smallest $\pi/2$-cone time $t > \tau_j$ for $Z$ such that $0 \in [v_Z(t) , t]$ and $t$ is in the opposite direction from $\tau_j$. By Lemma~\ref{prop-discrete-inner}, an analogous characterization holds for the times $\theta_j^n$. 
+
+Since $\sigma_{j+b^{n }}^{n } \in [v_{Z^{n }}(\tau_{j+1+b^{n}}^{n }) ,\tau_{j+1+b^{n }}^{n }]$ and the endpoints of this interval converge (by Lemma~\ref{prop-inner-conv}), from any sequence of $n$'s tending to $\infty$, we can extract a subsequence $n_k \rta\infty$ such that $\sigma_{j+b^{n_k}}^{n_k}$ converges to some $t \in [0,2]$. By condition~\ref{item-cone-limit-times} in Theorem~\ref{thm-cone-limit}, this time $t$ is a $\pi/2$-cone time for $Z$ in the same direction as $\sigma_j$ with $0\in [v_Z(t) , t]$ and $t\in [ \tau_j,   \sigma_j]$. We must show that in fact $t = \sigma_j$. 
+
+It is clear from the above characterization of $\sigma_j$ that $t\geq  \sigma_j$. On the other hand, we can a.s.\ find $r \in \BB Q \cap (0,2)$ such that $\sigma_j  = \tau^{0 , r}_n$ (defined in condition~\ref{item-cone-limit-stopping} from Theorem~\ref{thm-cone-limit}). Then Theorem~\ref{thm-cone-limit} implies $\tau^{0 , r}_n \rta \sigma_j$ and $v_{Z^n}(\tau^{0 , r}_n) \rta v_Z(\sigma_j)$. Hence for sufficiently large $n\in\BB N$, we have $\tau^{0 , r}_n  \geq \tau_{j+b^n}^n$, $0 \in [v_{Z^n}(\tau^{0 , r}_n)  , \tau^{0 , r}_n ]$, and $\tau^{0 , r}_n $ is in the same direction as $\sigma_j^n$. Therefore $\sigma_j^n \leq \tau^{0, r}_n$ for sufficiently large $n$. Passing to the limit along the subsequence $(n_k)$ we get $t \leq \sigma_j$. 
+\end{proof}
+
+Recall the set $\Theta_j^n$ and $I_j^n$ considered in Lemmas~\ref{prop-extra-bubbles-discrete} and~\ref{prop-discrete-components}, respectively, which correspond to excursions of the exploration path outside of the loop $\ell^n$ and bounded complementary connected components of $\ell^n$, respectively. 
+Our next definition will be used to isolate the ``macroscopic" $\tb F$-times in $I_j^n$ and $\Theta_j^n$. 
+
+\begin{defn} \label{def-big-max-cones}
+For $j\in\BB Z$, let $T_j$ be defined as in the beginning of this subsection and for $n\in\BB N$ let $I_j^n$ be as in Section~\ref{sec-fk-loops}. For $\zeta>0$, let $T_j(\zeta)$ (resp. $I_j^n(\zeta)$) be the set of $t\in T_j$ (resp. $i\in I_j$) with $t-v_Z(t) \geq \zeta $ (resp. $i-\phi^n(i) \geq \zeta n$). 
+Also let $\Sigma_j$ be as in Section~\ref{sec-loop-limit} and for $n\in\BB N$ let $\Theta_j^n$ be as in Section~\ref{sec-fk-loops}. For $\zeta>0$, let $\Sigma_j(\zeta)$ (resp. $\Theta_j^n(\zeta)$) be the set of $t\in\Sigma_j$ (resp. $i\in \Theta_j^n$) with $t-v_Z(t) \geq \zeta $ (resp. $i-\phi^n(i) \geq \zeta n$). 
+\end{defn}  
+
+Recall that $T_j \cup \Sigma_j$ is the set of maximal $\pi/2$-cone times for $Z$ in $(v_Z(\sigma_j) , \sigma_j)$. In particular, $T_j(\zeta) \cup \Sigma_j(\zeta)$ is a finite set. By Lemmas~\ref{prop-extra-bubbles-discrete} and~\ref{prop-discrete-components}, $I_j^n \cup \Theta_j^n$ is the set of maximal $\tb F$-times for $X^n$ in $(\wt\theta_j^n , \theta_j^n)_{\BB Z}$. 
+
+The following lemma will imply~\eqref{eqn-component-conv} of Theorem~\ref{thm-loop-limit}. 
+ 
+\begin{lem} \label{prop-all-bubble-conv} 
+Fix $\zeta>0$ and $j\in\BB Z$. Let $t_1,\dots,t_{\BB m}$ be the elements of $ T_j(\zeta) \cup \Sigma_j(\zeta)$, listed in chronological order. 
+For $n\in\BB N$, let $b^n$ be as in Lemma~\ref{prop-inner-conv} and let $i_1^n,\dots,i_{\BB m^n}^n$ be the elements of $I_{j+b^n}^n(\zeta)\cup \Theta_{j+b^n}^n(\zeta)$, listed in chronological order. Almost surely, for sufficiently large $n\in\BB N$ we have $\BB m^n = \BB m$. Furthermore, it is a.s.\ the case that for each $k\in [1,\BB m]_{\BB Z}$, it holds for sufficiently large $n\in\BB N$ that the $\pi/2$-cone times $t_k$ for $Z$ and $n^{-1}  i_k^n $ for $Z^n$ are in the same direction; $i_k^n \in I_j^n(\zeta)$ (resp. $i_k^n \in \Theta_j^n(\zeta)$) for large enough $n$ if and only if $t_k \in T_j(\zeta)$ (resp. $t_k \in \Sigma_j(\zeta)$); and
+\begin{align} \label{eqn-component-conv-t}
+ n^{-1} i_k^n \rta t_k ,
+\quad n^{-1} \phi^n(i_k^n) \rta v_Z(t_k ) ,
+\quad n^{-1} \phi^n_*(i_k^n) \rta u_Z(t_k) .
+\end{align} 
+\end{lem} 
+\begin{proof} 
+Let $\BB m_* := \lceil 2\zeta^{-1} (\sigma_j -v_Z(\sigma_j) ) \rceil$. Since elements of $T_j(\zeta) \cup \Sigma_j(\zeta)$ correspond to disjoint time intervals contained in $[v_Z(\sigma_j) , \sigma_j]$, we have $\BB m \leq \BB m_*$. 
+Using Lemma~\ref{prop-outer-conv} and condition~\ref{item-cone-limit-times} in Theorem~\ref{thm-cone-limit}, we also have $\BB m^n \leq\BB m_*$ for large enough $n\in\BB N$. 
+For $k\in [\BB m+1,\BB m_*]_{\BB Z}$ (resp. $k\in [\BB m^n+1,\BB m_*]_{\BB Z}$) let $t_k := t_{\BB m}$ (resp. $i_k^n := i_{\BB m^n}^n$).   
+
+For each $k\in [1, \BB m_*]_{\BB Z}$, we can a.s.\ find an open interval $A_k \subset  (v_Z(\sigma_j) , \sigma_j)$ with rational endpoints and a rational $a_k \in A_k$ such that $t_k$ is the maximal $\pi/2$-cone time $t$ for $Z$ in $A_k$ with $a_k \in [v_Z(t) , t] $. 
+For $k\in [1, \BB m]_{\BB Z}$, let $\wt i_k^n$ be the maximal $\tb F$-time for $X^n$ in $n I_k$ with $\phi^n(i) \leq  n a_k \leq i$ and let $\wt t_k^n  = n^{-1} \wt i_k^n$. By condition~\ref{item-cone-limit-maximal} in Theorem~\ref{thm-cone-limit}, we a.s.\ have $\wt t_k^n \rta t_k$. 
+ 
+On the other hand, from any sequence of integers tending to $\infty$ we can extract a subsequence $n_l\rta\infty$ such that $(\wt t_k^{n_l} )$ converges to some $\wh t_k \in [v_Z(\sigma_j ) , \sigma_j]$ for each $k \in [1,  \BB m_*]_{\BB Z}$. By condition~\ref{item-cone-limit-times} in Theorem~\ref{thm-cone-limit}, $\wh t_k$ is a $\pi/2$-cone time for $Z$ with $\wh t_k - v_Z(\wh t_k) \geq \zeta $, and $v_Z(\wh t_k) = \lim_{l\rta\infty} n_l^{-1} \phi^{n_l}(\wh i_k^{n_l})$. 
+
+We claim that $\wh t_k \not= \sigma_j$. Indeed, if this is not the case then $n_l^{-1}(\phi^{n_l}(i^{n_l}_k) - \wt\theta_j^{n_l}) \rta 0$ and $n_l^{-1}(\theta_{j + b^{n_l}}^{n_l} - i^{n_l}_k) \rta 0$ as $l\rta\infty$. This is a contradiction since $\iota_{j + b^{n_l}}^{n_l}$ is a maximal $\tb F$-time in $(\wt\theta_{j + b^{n_l}}^{n_l} , \theta_{j + b^{n_l}}^{n_l})$ (Lemma~\ref{prop-discrete-inner}) and $n_l^{-1}  \theta_{j + b^{n_l}}^{n_l}$ and $n_l^{-1}\iota_{j + b^{n_l}}^{n_l}$ converge a.s.\ to distinct times (Lemmas~\ref{prop-inner-conv} and~\ref{prop-outer-conv}). 
+
+It follows that for each $k\in [1, \BB m]_{\BB Z}$, there is some $\wh k \in [1, \BB m]_{\BB Z}$ such that $[v_Z(\wh t_k) , \wh t_k]\subset   [v_Z(t_{\wh k}) , t_{\wh k}]$. Hence for each given $\ep   > 0$, it holds for sufficiently large $l\in\BB N$ that $t^{n_l}_k \in [v_{Z^{n_l}}(\wt t^{n_l}_{\wh k}) - \ep , \wt t^{n_l}_{\wh k} + \ep]$. By maximality of $i^{n_l}_k$, it is necessarily the case that for sufficiently large $l$, we have $t^{n_l}_k \in [\wt t^{n_l}_{\wh k} , \wt t^{n_l}_{\wh k} + \ep]$. Hence $t^{n_l}_k\rta t_{\wh k}$. 
+
+The times $t^{n_l}_k$ and $t^{n_l}_{k+1}$ differ by at least $\zeta$ for $k\in [1, \BB m^n-1]_{\BB Z}$. Hence the mapping $k\mapsto \wh k$ is increasing on $[1,\BB m ]_{\BB Z}$. In particular this mapping is injective and $\BB m^{n_l} \leq \BB m$ for sufficiently large $l$. 
+
+We next argue that for each $k_* \in [1,\BB m]_{\BB Z}$, there is some $k \in [1,\BB m_*]_{\BB Z}$ for which $\wh k = k_*$. To see this, first observe that a.s.\ $t_{k_*} - v_Z(t_{k_*}) > \zeta$, so it is a.s.\ the case that for each sufficiently large $l \in \BB N$ we have $n_l^{-1} (\wt i_{k_*}^{n_l} - \phi^{n_l}(\wt i_{k_*}^{n_l}))  > \zeta$ and $[\phi^{n_l}(\wt i_{k_*}^{n_l}) , \wt i_{k_*}^{n_l} ]_{\BB Z} \subset (\wt\theta_{j + b^{n_l}}^{n_l} ,\theta_{j + b^{n_l}}^{n_l} )_{\BB Z}$. For such an $l$ we have $[\phi^{n_l}(\wt i_{k_*}^{n_l}) , \wt i_{k_*}^{n_l} ]_{\BB Z} \subset [\phi^{n_l}(i_{k_l}^{n_l}) , i_{k_l}^{n_l}]_{\BB Z}$ for some $k_l \in [1,\BB m^{n_l}]_{\BB Z}$. Upon passing to the scaling limit, we find that there is some $ k\in [1,\BB m_*]_{\BB Z}$ for which $[v_Z(t_{k_*}) , t_{k_*}] \subset [v_Z(t_{\wh k}) , t_{\wh k}]$ which (by the argument above) implies $\wh k = k_*$. 
+
+It follows that the mapping $k\mapsto \wh k$ is an increasing bijection from $[1,\BB m^{n_l}]_{\BB Z}$ to $[1,\BB m]_{\BB Z}$ for sufficiently large $l$, which implies that in fact $\BB m^{n_l} =\BB m$ for sufficiently large $l$ and $t_k^{n_l} \rta t_k$ for each $k\in [1,\BB m]_{\BB Z}$. Since our initial choice of sequence was arbitrary, we infer that $\BB m^n = \BB m$ for sufficiently large $n$ and $t_k^n \rta t_k$ for each $k\in [1,\BB m]_{\BB Z}$. 
+
+By condition~\ref{item-cone-limit-times} in Theorem~\ref{thm-cone-limit}, it is a.s.\ the case that for each $k\in [1,\BB m]_{\BB Z}$, it holds for sufficiently large $n\in\BB N$ that the $\pi/2$-cone times $t_k$ for $Z$ and the $\pi/2$-cone times $t_k^n$ and $t_k^n + n^{-1}$ for $Z^n$ are in the same direction. Furthermore, $ n^{-1} \phi^n(i_k^n) \rta v_Z(t)$ and $ n^{-1} \phi^n_*(i_k^n) \rta u_Z(t)$. Hence~\eqref{eqn-component-conv-t} holds. 
+  
+By definition, we have $t_k \in T_j(\zeta)$ if and only if $u_Z(t_k) < \wt\sigma_j$. By Lemma~\ref{prop-extra-bubbles-discrete}, we have $i_k^n\in I_{j + b^{n }}^n(\zeta)$ if and only if $\phi^n_*(i_k^n) < \wt\theta_j^n$. Hence~\eqref{eqn-component-conv-t} implies that $i_k^n \in I_{j + b^{n }}^n(\zeta)$ (resp. $i_k^n \in \Theta_{j + b^{n}}^n(\zeta)$) for large enough $n$ if and only if $t_k \in T_j(\zeta)$ (resp. $t_k \in \Sigma_j(\zeta)$)
+\end{proof}
+
+Our next lemma will be used for the proof of~\eqref{eqn-full-conv} of Theorem~\ref{thm-loop-limit}. We prove a slightly more general statement than we need here, since the proof is no more difficult and the more general statement will be used in~\cite{gwynne-miller-cle}. 
+
+
+\begin{lem} \label{prop-bubble-sum}
+For $n\in\BB N$, let $b^n$ be as in Lemma~\ref{prop-inner-conv}. Also fix $j\in\BB N$. The following is true almost surely. Let $\wt a ,a \in [v_Z(\sigma_j) , \sigma_j]_{\BB Z}$ be two times with $\wt a  < a$. Then  
+\begin{align} \label{eqn-bubble-sum}
+&n^{-1} \sum_{i\in I_{j+b^n}^n \cap (\wt a n  , a  n)_{\BB Z}} (i-\phi^n(i)) \rta \sum_{t\in T_j \cap (\wt a , a)} (t-v_Z(t)) \notag\\
+&n^{-1} \sum_{i\in \Theta_{j+b^n}^n \cap \mcl I_n^L \cap (\wt a n  , a  n)_{\BB Z}} (i-\phi^n(i)) \rta \sum_{t\in \Sigma_j \cap \mcl T^L \cap (\wt a , a)} (t-v_Z(t))   \\
+&n^{-1} \sum_{i\in \Theta_{j+b^n}^n \cap \mcl I_n^R \cap (\wt a n  , a  n)_{\BB Z}} (i-\phi^n(i)) \rta \sum_{t\in \Sigma_j \cap \mcl T^R \cap (\wt a , a)} (t-v_Z(t))   \notag
+\end{align} 
+where here $\mcl T^L$ (resp. $\mcl T^R$) denotes the set of left (resp. right) $\pi/2$-cone times for $Z$ (Definition~\ref{def-cone-time}).
+\end{lem}
+\begin{proof}
+Almost surely, Lebesgue-a.e. $s\in [v_Z(\sigma_j) ,\sigma_j] $ belongs to $(v_Z(t) , t)$ for some $t\in T_j \cup \Sigma_j$. Hence for each $\ep  > 0$, there a.s.\ exists $\zeta >0$ such that 
+\eqbn
+\sum_{t\in  T_j(\zeta ) \cup \Sigma_j(\zeta)  } (t-v_Z(t)) \geq \sigma_j - v_Z(\sigma_j) -\ep ,
+\eqen
+so since intervals $[v_Z(t) , t] $ for distinct $t \in T_j \cup \Sigma_j$ are disjoint,
+\eqb \label{eqn-bubble-small}
+\sum_{t\in  (T_j \cup \Sigma_j) \setminus ( T_j(\zeta ) \cup \Sigma_j(\zeta) )  } (t-v_Z(t)) \leq \ep . 
+\eqe 
+By Lemma~\ref{prop-all-bubble-conv}, it is a.s.\ the case that for large enough $n\in\BB N$, we have
+\eqbn
+n^{-1}\sum_{i\in (I_{j+b^n}^n(\zeta) \cup \Theta_{j+b^n}^n(\zeta)) } (i-\phi^n(i)) \geq n^{-1} \theta_{j+b^n}^n -n^{-1} \wt\theta^n_{j+b^n} - 2\ep ,
+\eqen
+so since intervals $[\phi^n(i) , i]_{\BB Z}$ for distinct $i \in I_{j+b^n}^n \cup \Theta_{j+b^n}^n$ are disjoint, 
+\eqb \label{eqn-bubble-sum-small-n}
+n^{-1}\sum_{i\in (I_{j+b^n}^n \cup \Theta_{j+b^n}^n)\setminus  (I_{j+b^n}^n(\zeta) \cup \Theta_{j+b^n}^n(\zeta)) } (i-\phi^n(i))  \leq 2\ep .
+\eqe 
+By Lemma~\ref{prop-all-bubble-conv}, is is a.s.\ the case that for each $\wt a , a$ as in the statement of the lemma,  
+\begin{align} \label{eqn-bubble-sum-zeta}
+&n^{-1} \sum_{i\in I_{j+b^n}^n(\zeta) \cap (\wt a n  , a  n)_{\BB Z}} (i-\phi^n(i)) \rta \sum_{t\in T_j(\zeta)  \cap (\wt a , a)} (t-v_Z(t)) \notag\\
+&n^{-1} \sum_{i\in \Theta_{j+b^n}^n(\zeta)  \cap \mcl I_n^L \cap (\wt a n  , a  n)_{\BB Z}} (i-\phi^n(i)) \rta \sum_{t\in \Sigma_j(\zeta)  \cap \mcl T^L \cap (\wt a , a)} (t-v_Z(t)) \\
+&n^{-1} \sum_{i\in \Theta_{j+b^n}^n(\zeta)  \cap \mcl I_n^R \cap (\wt a n  , a  n)_{\BB Z}} (i-\phi^n(i)) \rta \sum_{t\in \Sigma_j(\zeta)  \cap \mcl T^R \cap (\wt a , a)} (t-v_Z(t)) .\notag 
+\end{align} 
+Since $\ep $ is arbitrary, we can now conclude by combining~\eqref{eqn-bubble-small},~\eqref{eqn-bubble-sum-small-n}, and~\eqref{eqn-bubble-sum-zeta}. 
+\end{proof}
+  
+ 
+  
+\begin{proof}[Proof of Theorem~\ref{thm-loop-limit}]
+For $n\in\BB N$, let $ (M^n , e_0^n , S^n) $ be the infinite-volume FK planar map corresponding to $X^n$ under Sheffield's bijection. 
+The convergence~\eqref{eqn-component-conv} follows from Lemma~\ref{prop-discrete-components} and Lemma~\ref{prop-all-bubble-conv}. 
+
+To obtain~\eqref{eqn-full-conv}, recall the formula for $\op{Area}  \left(M_{j+b^n}^{n,\infty} \right) $ from Lemma~\ref{prop-discrete-outer}. By Lemma~\ref{prop-outer-conv} we a.s.\ have $n^{-1} (\theta_{j+b^n}^n -\wt\theta_{j+b^n}^n) \rta \sigma_j - v_Z(\sigma_j)$. By Lemma~\ref{prop-bubble-sum} we a.s.\ have $n^{-1} \sum_{i\in I_{j+b^n}^n } (i-\phi^n(i)) \rta \sum_{t\in T_j } (t-v_Z(t))$. Almost surely, Lebesgue-a.e.\ point of $[v_Z(\sigma_j) , \sigma_j]$ is contained in $(v_Z(t) , t)$ for some $t\in T_j\cup \Sigma_j$, so since these intervals are disjoint for different values of $t$,
+\eqbn
+ \sigma_j - v_Z(\sigma_j) - \sum_{t\in T_j } (t-v_Z(t)) = \sum_{t\in \Sigma_j } (t-v_Z(t)) .
+\eqen 
+Thus~\eqref{eqn-full-conv} holds a.s. 
+
+To obtain~\eqref{eqn-in-conv}, we note that $\Sigma_j^{\op{in}} = \Sigma_j\cap \mcl T^L$ or $\Sigma_j\cap \mcl T^R$, depending on the direction of the $\pi/2$-cone time $\sigma_j$. Furthermore, by Lemma~\ref{prop-discrete-components}, if $j$ is odd we have
+\[
+ M_j^{n,\op{in}} = M_j^{n,\infty}\setminus \bigcup_{i\in \Theta_j \cap \mcl I_n^R} [\phi^n(i) , i-1]_{\BB Z}
+ \]
+and we have a similar formula if $j$ is even. We then conclude using a similar argument as in the proof of~\eqref{eqn-full-conv}. 
+\end{proof}
+
+
+
+
+
+
+
+  
+  

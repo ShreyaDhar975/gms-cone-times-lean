@@ -1,0 +1,336 @@
+\subsection{Statement and overview of the proof} \label{sec-no-burger-setup}
+In this section we will prove the following theorem, which is of independent interest but is also needed for the proof of Theorem~\ref{thm-cone-limit}. 
+ 
+\begin{thm} \label{thm-no-burger-conv}
+As $n\rta \infty$, the conditional law of $Z^n|_{[-1,0]}$ given the event that $X(-n,-1)$ contains no burgers converges to the law of $\wh Z(-\cdot)$, where $\wh Z$ has the law of a Brownian motion as in~\eqref{eqn-bm-cov} started from 0 and conditioned to stay in the first quadrant until time 1 (as defined just above Lemma~\ref{prop-bm-meander}). 
+\end{thm}
+
+\begin{remark}
+There is an analogue of Theorem~\ref{thm-no-burger-conv} when we condition on the event that $X(1,n)$ contains no orders, rather than the event that $X(-n,-1)$ contains no orders, which is proven in a similar manner as Theorem~\ref{thm-no-burger-conv}. See Appendix~\ref{sec-no-order-conv}. 
+\end{remark}
+
+Throughout this section, we continue to use the notation of Section~\ref{sec-F-reg-setup}, so in particular $J$ is the smallest $j\in\BB N$ for which $X(-j,-1)$ contains a burger.  
+
+The basic outline of the proof of Theorem~\ref{thm-no-burger-conv} is as follows. First, in Section~\ref{sec-burger-times-pos}, we will prove a result to the effect that when $N \in \BB N$ is large, it holds with uniformly positive probability that there is an $i\in [n,Nn]_{\BB Z}$ such that $X(1,i)$ contains no burgers. Using this, in Section~\ref{sec-upper-reg} we will prove a result to the effect that $X(-m_n ,-1)$ is unlikely to have too \textit{many} orders when we condition on $\{J  >n\}$, for $m_n \leq n$ with $m_n\asymp n$ (this complements Proposition~\ref{prop-F-regularity}, which says that $X(-n,-1)$ is unlikely to have too few orders under this conditioning). In Section~\ref{sec-no-burger-tight}, we will use these results to prove tightness of the conditional laws of $Z^n|_{[-1,0]}$ given $\{J>n\}$. In Section~\ref{sec-no-burger-proof}, we will complete the proof of Theorem~\ref{thm-no-burger-conv} by using Lemma~\ref{prop-bm-meander} to identify a subsequential limiting law. 
+
+\subsection{Times with empty burger stack}
+\label{sec-burger-times-pos}
+
+In this section, we will prove the following straightforward consequence of Lemma~\ref{prop-F-regularity}, which is a weaker version of Proposition~\ref{prop-late-F} (but which is indirectly needed for the proof of Proposition~\ref{prop-late-F}).
+
+
+\begin{lem} \label{prop-F-pos}
+Fix $N\in\BB N$ and for $n\in\BB N$, let $\mcl E_n = \mcl E_n(N)$ be the event that there is an $i \in [n ,    Nn]_{\BB Z}$ such that $X(1,i)$ contains no burgers. There is a constant $b > 0$ and an $N_*\in\BB N$ (independent of $n$) such that for $N\geq N_*$ and $n\in\BB N$, 
+\eqb \label{eqn-F-pos}
+\BB P\left(\mcl E_n \right) \geq b  ,\quad \forall n\in\BB N.
+\eqe 
+\end{lem} 
+
+First we need the following lemma.
+
+
+\begin{lem} \label{prop-J-compare}
+Let $J$ be as in Section~\ref{sec-F-reg-setup} and let $\mu$ be as in~\eqref{eqn-cone-exponent}. For each $N\in\BB N$, we have
+\eqbn
+ \BB P\left( J  > N n \,|\, J > n \right) \succeq N^{-\mu} + o_n(1) ,
+\eqen
+with the implicit constant independent of $n$ and $N$. 
+\end{lem}
+\begin{proof}
+By Proposition~\ref{prop-F-regularity}, we can find $\ep  > 0$, independent of $n$, such that (in the notation of that lemma) we have $a_n(\ep ) \geq \frac12 + o_n(1)$. By \cite[Theorem 2.5]{shef-burger} and Lemma~\ref{prop-bm-cone-asymp} we have $\BB P\left( J  > N n \,|\, E_n(\ep) \right) \succeq 
+N^{-\mu} + o_n(1)$, with the implicit constant depending on $\ep$ but not on $n$. Therefore,
+\alb
+ \BB P\left( J  > N n \,|\, J > n \right) \geq  \BB P\left( J  > N n \,|\, E_n(\ep) \right) a_n(\ep) \succeq N^{-\mu} + o_n(1). 
+\ale
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{prop-F-pos}]
+For $i\in\BB N$, let $E_i$ be the event that $X(1,i)$ contains no burgers.
+For $j_1 \leq j_2 \in\BB N$, let $B(j_1,j_2)$ be the number of $i\in [j_1+1, j_2]_{\BB Z}$ such that $E_i$ occurs. Set $B_n := B(n,N n)$.
+By Lemma~\ref{prop-renewal-relation} (applied with $S_m$ equal to the $m$th time $i$ for which $X(1,i)$ contains no burgers) we have
+\begin{align} \label{eqn-second-moment-expand}
+\BB E\left(B_n^2 \right) &=  \sum_{i=n}^{Nn-1} \BB P(E_i) +     2 \sum_{i=n}^{N n} \sum_{j=i+1}^{N n} \BB P\left( E_i \cap E_j \right) \notag \\
+&=  \BB E(B_n)  +     2 \sum_{i= n}^{ N n -1 } \sum_{j=i+1}^{N n} \BB P\left( E_i  \right) \BB P\left(E_{j-i}\right)\notag \\
+&= \BB E(B_n) +     2 \sum_{i= n}^{ N n -1 } \BB P\left( E_i  \right)  \sum_{j=1}^{Nn - i  }  \BB P\left(E_j \right)\notag \\ 
+&=  \BB E(B_n) +     2 \sum_{i= n}^{ N n -1  } \BB P\left( E_i  \right) \BB E\left(B(1 , Nn - i   ) \right)       \notag  \\
+&\leq  \BB E(B_n)+     2 \BB E(B_n) \BB E\left(B(1 , Nn ) \right)       .
+\end{align}
+By Lemma~\ref{prop-J-compare}, we can find a constant $c > 0$, independent from $N$ and $n$, such that for sufficiently large $i\in\BB N$ we have (with $J$ as in that lemma) that  
+\eqbn
+\BB P\left(E_{Ni} \right) = \BB P(J  > Ni ) \geq c N^{-\mu} \BB P(J>i) = c N^{-\mu}\BB P(E_i)  .
+\eqen
+Therefore,  
+\[
+\BB E\left(B(1 , Nn ) \right) = \sum_{i=1}^{Nn} \BB P(E_i) \leq c^{-1} N^{ \mu} \sum_{i=1}^{Nn} \BB P(E_{N i})  + O_n(1) . 
+\]
+Since $\BB P(E_i) = \BB P(J>i)$ is decreasing in $i$, this quantity is at most $c^{-1} N^{ \mu - 1} \BB E\left(B(1 , N^2n ) \right) + O_n(1)$. On the other hand,   
+\eqb \label{eqn-B-expand}
+ \BB E\left(B(1 , N^2n) \right)  = \BB E\left(B(1 , Nn ) \right) + \sum_{k=2}^{N } \BB E\left(B\left((k-1) Nn+1 , k Nn \right) \right)    .
+\eqe 
+By monotonicity each term in the big sum in~\eqref{eqn-B-expand} is at most $\BB E(B_n)$. Hence
+\eqbn
+ cN^{1-\mu}   \BB E\left( B(1 , Nn )    \right)    \leq    \BB E\left(B(1 , Nn ) \right) + (N  - 1) \BB E(B_n)   + O_n(1) .
+\eqen
+Upon re-arranging we get that for $N$ sufficiently large,
+\eqbn
+\BB E\left( B(1 , Nn )    \right) \leq \frac{N-1}{c N^{1-\mu}-1} \BB E(B_n)  + O_n(1) \preceq N^\mu \BB E(B_n) + O_n(1)     .
+\eqen
+By combining this with~\eqref{eqn-second-moment-expand}, we obtain
+\alb
+\BB E\left(  B_n^2 \right) \preceq  \BB E(B_n)+  N^\mu  \BB E(B_n)^2      .
+\ale
+Hence the Payley-Zygmund inequality implies
+\eqbn
+\BB P\left(\mcl E_n \right) =\BB P\left(B_n > 0\right) \succeq N^{-\mu}   .
+\eqen
+It is clear that $\BB P\left(\mcl E_n\right)$ is increasing in $N$, so we obtain the statement of the lemma. 
+\end{proof}
+
+
+\subsection{Upper bound on the number of orders}
+\label{sec-upper-reg}
+
+Proposition~\ref{prop-F-regularity} tells us that it is unlikely that there are fewer than $O_n(n^{1/2})$ hamburger orders or cheeseburgers orders in $X(-n,-1)$ when we condition on $\{J > n\}$. In this section, we will prove some results to the effect that it is unlikely that there are more than $O_n(n^{1/2})$ orders in $X(-n,-1)$ under this conditioning. These results are needed to prove tightness of the conditional law of $Z^n|_{[-1,0]}$ given $\{J > n\}$. 
+
+We first need an elementary lemma which allows us to compare the lengths of the reduced words which we get when we read a given word forward to the lengths when we read the same word backward.
+
+\begin{lem} \label{prop-reverse-length}
+For $n\in\BB N$ and $j\in [2, n]_{\BB Z}$, we have 
+\eqbn
+  |X(j , n)| \leq     |X(1 , n)| +   |X(1,j-1 )|   .
+\eqen
+\end{lem}
+\begin{proof}
+For $j\in [1, n]_{\BB Z}$, let $A_j$ denote the set of $k \in [j, n]_{\BB Z}$ with $\phi(k) \in [1, j-1]_{\BB Z}$ and let $B_j$ denote the set of $k \in [j, n]_{\BB Z}$ with $\phi(j) \leq 0$ or $\phi(j) \geq n+1$. Since every symbol in $X$ a.s.\ has a match, it follows that $| X(j,n)| = |A_j| + |B_j|$. On the other hand, for $k\in A_j$ we have that $X_{\phi(k)}$ appears in $X(1,j-1)$ and for $k\in B_j$ we have that $X_k$ appears in $ X(1,n) $. The statement of the lemma follows.
+\end{proof}
+
+We next prove a regularity result for the length of the reduced words condition on $\{J > m\}$ which holds for a set of times $m \in \BB N$ which is at most exponentially sparse.
+
+\begin{lem} \label{prop-upper-regularity-subsequence}
+For $C>1$ and $m\in\BB N$, let
+\eqbn
+\wh G_m(C) := \left\{\sup_{j\in [1, m]_{\BB Z}} |X(-j,-1)| \leq C m^{1/2}\right\} .
+\eqen
+There is an $N_* \in \BB N$ such that for each $N\geq N_*$, there is a constant $c_*(N) >0$ (depending only on $N$) such that the following is true. For each $q\in (0,1/2 )$, there exists $k_* = k_*(q, N)$ such that for $k\geq k_*$, we can find $m \in [N^{k-1} + 1 ,  N^k]_{\BB Z}$ satisfying 
+\eqb \label{eqn-upper-regularity-subsequence}
+\BB P\left(  \wh G_{m} \left( c_*(N) \log q^{-1} \right) \,|\, J > m\right) \geq 1-q .
+\eqe 
+\end{lem}
+\begin{proof} 
+The proof is similar to that of Lemma~\ref{prop-F-regularity-subsequence}. For $k\in\BB N$, define the time $K_{N^k}$ as in Lemma~\ref{prop-F-symmetry} with $n = N^k$. Let $A_k$ be the event that $K_{N^k} \in [N^{k-1}+1,  N^k]_{\BB Z}$. For $C >1$, let 
+\[
+\wh G_k'(  C) := \left\{ \sup_{i\in [1, K_{N^k}]_{\BB Z}} |X(1,i)| \leq C K_{N^k}^{1/2} \right\} .
+\]
+By Lemma~\ref{prop-F-pos}, there is an $N_*\in\BB N$, a $k_* \in \BB N$, and a constant $c_0 > 0$ such that for $N\geq N_*$ and $k\geq k_*$ we have $\BB P\left( A_k \right) \geq c_0 N^{-\mu }  $. By~\cite[Lemma 3.13]{shef-burger},  
+there are constants $c_1 >0$ and $c_2 > 0$ (depending only on $p$) such that for each $C>1$, 
+\eqbn
+\BB P\left( \sup_{i\in [1,\dots,N^k ]_{\BB Z} } |X(1,i)|    \geq C N^{k/2}   \right) \leq c_1 e^{-c_2 C} .
+\eqen
+Hence
+\eqbn
+\BB P\left(\wh G_k'(C)^c \cap A_k  \right) \leq c_1 e^{-c_2 N^{-1/2} C}  .
+\eqen
+The right side of this inequality is at most $   q c_0 N^{-\mu} \leq q \BB P(A_k)$ provided we take 
+\[
+C \geq 2c_*(N) \log q^{-1} , 
+\]
+for an appropriate choice of $c_*(N) > 0$ depending only on $N$. With this value of $c_*(N)$ we therefore have 
+\eqbn
+\BB P\left( \wh G_k'\left(2c_*(N) \log q^{-1} \right)    \right)  \geq  \left(1- q  \right) \BB P(A_k) .
+\eqen
+That is, 
+\eqbn
+ \sum_{n=N^{k-1}+1}^{N^k} \BB P\left( \wh G_k'\left(2c_*(N) \log q^{-1} \right)   \,|\, K_{N^k} = n\right) \BB P\left(K_{N^k} = n\right) \geq  \left(1-q \right)  \sum_{n=N^{k-1}+1}^{N^k}   \BB P\left(K_{N^k} = n\right).
+\eqen
+Hence we can find some $m \in [N^{k-1} ,  N^k - 1]_{\BB Z}$ for which
+\eqbn
+ \BB P\left(    \sup_{i\in [1, m ]_{\BB Z}} |X(1,i)|   \leq   2c_*(N) \log q^{-1}   m^{1/2}       \,|\, K_{N^k} = m +1\right) \geq 1- q .
+\eqen
+By taking a supremum over all $j$ in the inequality of Lemma~\ref{prop-reverse-length}, we also have
+\eqbn
+ \BB P\left(    \sup_{j\in [1,  m ]_{\BB Z}} |X(j,m)|   \leq   c_*(N) \log q^{-1}   m^{1/2}       \,|\, K_{N^k} = m +1\right) \geq 1- q .
+\eqen
+Since the conditional law of $X_1\dots X_m$ given $\{K_{N^k} = m+1\}$ is the same as its conditional law given that $X(1,m)$ contains no burgers and by translation invariance,
+\eqbn
+\BB P\left(   \wh G_m\left( c_*(N) \log q^{-1}\right)   \,|\, J > m\right) \geq 1- q .
+\eqen
+\end{proof}
+
+In order to prove a tightness result for the conditional law of $X_{-n} \dots X_{-1}$ given $\{J > n\}$, we only need to prove a regularity condition for an initial segment of the word $X_{-n} \dots X_{-1}$ with length proportional to $n$. The reason why this is sufficient is that once we condition on such a segment and the event $\{J > n\}$, we can estimate the rest of the word using comparison to Brownian motion. In the following lemma, we use Lemma~\ref{prop-upper-regularity-subsequence} to obtain a regularity statement for such an initial segment. 
+
+\begin{lem} \label{prop-initial-reg}
+Let $q\in (0,1)$ and $\zeta > 0$. There exists $ \lambda_0, \lambda_1 \in (0,1)$ and $n_* \in \BB N$ (depending on $\zeta$ and $q$) such that for each $n\geq n_*$, we can find a deterministic $m_n = m_n(\zeta ,   q) \in [   \lambda_0  n   ,    \lambda_1 n   ]_{\BB Z}$ such that the following is true. Let $  G_{m_n}(  \zeta)$ be the event that $J  > m_n$ and $|X(-j,-1)| \leq \zeta n^{1/2}$ for each $j\in [1,  m_n]_{\BB Z}$. 
+Then we have
+\eqb \label{eqn-initial-reg}
+\BB P\left( G_{m_n}(  \zeta) \,|\, J > n \right) \geq 1-q .
+\eqe  
+\end{lem}
+\begin{proof}
+Fix $\alpha \in (0,1/4)$ to be chosen later (depending on $\zeta$ and $q$). 
+Let $N_* \in\BB N$ be chosen sufficiently large that the conclusion of Lemma~\ref{prop-upper-regularity-subsequence} holds. Fix $N\geq N_*$ and let $c_*(N)$ be as in that lemma. Given $\zeta > 0$, let $k_n $ be the largest $k\in\BB N$ for which $c_*(N) \log \alpha^{-1} N^{k/2} \leq \zeta n^{1/2}$. If $n$ is chosen sufficiently large, then by Lemma~\ref{prop-upper-regularity-subsequence} we can find $m_n \in [N^{k_n-1} ,  N^{k_n}]_{\BB Z}$ such that~\eqref{eqn-upper-regularity-subsequence} holds with $\alpha$ in place of $q$. In the notation of~\eqref{eqn-upper-regularity-subsequence} we have
+\eqbn
+  \wh G_{m_n}\left(  c_*(N) \log \alpha^{-1} \right) \cap \{J > m_n\}  \subset G_{m_n}\left(   \zeta   \right) .
+\eqen
+Let
+\eqbn
+ \rho(\alpha) := \left( c_*(N) \log \alpha^{-1} \right)^{-1}  .
+\eqen
+Then $   \lambda_0(\alpha)  n   \leq m_n \leq   \lambda_1(\alpha)   n $ for $\lambda_0(\alpha)  = N^{-2}\rho(\alpha)^2 \zeta^2$ and $\lambda_1(\alpha)  = \rho(\alpha)^2 \zeta^2$.   
+
+We have $\BB P\left(G_{m_n}(\zeta)  \,|\, J > m_n \right) \geq 1-\alpha$. We need to show that if $\alpha$ is chosen sufficiently small and $n$ is chosen sufficiently large (depending on $\zeta$ and $q$), then we can transfer this to a lower bound when we further condition on $\{J>n\}$. We will do this via a Bayes rule argument. 
+
+By Proposition~\ref{prop-F-regularity}, we can find $\ep > 0$ (depending only on $p$) and $\wt n_* \in \BB N$ (depending on $\ep$, $\alpha$, $N$, and $\zeta$) such that (in the notation of that proposition) we have $a_{m_n}(\ep) \geq 1/2$ for each $n \geq \wt n_*$. 
+For this choice of $\ep$, we have for $n\geq \wt n_*$ that
+\alb
+ \BB P\left(   J > n \,|\, G_{m_n}(\zeta)   \right)  
+&\geq    \BB P\left(   J > n \,|\,  E_{m_n}(\ep)    \cap G_{m_n}(\zeta)   \right) \BB P\left(E_{ m_n}(\ep) \cap  G_{m_n}(\zeta) \,|\, J > m_n   \right) \\
+&\geq   \frac14 \BB P\left(   J > n \,|\,  E_{m_n}(\ep)    \cap G_{m_n}(\zeta)   \right)   .
+\ale
+By \cite[Theorem 2.5]{shef-burger} and Lemma~\ref{prop-bm-cone-asymp}, there is an $n_* \geq \wt n_*$ (depending on $\ep$ and $\lambda_0$) and a constant $c_0  >0$ (depending only on $p$) such that for $n\geq n_*$, 
+\eqbn
+ \BB P\left(   J > n \,|\,  E_{ m_n}(\ep)   \cap G_{m_n}(\zeta)    \right) \geq c_0 \ep^\mu  \left(  N^{- 1} \rho(\alpha)  \zeta \right)^{ \mu} .
+\eqen
+Hence for $n\geq n_*$, 
+\eqbn
+ \BB P\left(   J > n \,|\, G_{m_n}(\zeta)  \right)  \geq \wh \rho(\alpha) := \frac{c_0 \ep^\mu}{4} \left(  N^{- 1} \rho(\alpha)  \zeta \right)^{2\mu}   .
+\eqen
+By Bayes' rule, 
+\alb
+\BB P\left( G_{m_n}(\zeta)  \,|\, J > n   \right)  %&= \frac{ \BB P\left(   J > n \,|\, G_{m_n}(\zeta)  \right)  \BB P\left(G_{m_n}(\zeta) \,|\, J>m_n\right)    }{ \BB P\left(   J > n \,|\, G_{m_n}(\zeta)   \right)  \BB P\left(G_{m_n}(\zeta) \,|\, J>m_n\right)   +  \BB P\left(   J > n \,|\, G_{m_n}(\zeta)^c ,\, J >m_n   \right)  \BB P\left(G_{m_n}(\zeta)^c \,|\, J>m_n\right)     } \\
+&\geq \frac{ \BB P\left(   J > n \,|\, G_{m_n}(\zeta)  \right)  \BB P\left(G_{m_n}(\zeta) \,|\, J>m_n\right)    }{ \BB P\left(   J > n \,|\, G_{m_n}(\zeta)   \right)  \BB P\left(G_{m_n}(\zeta) \,|\, J>m_n\right)   +  \BB P\left(G_{m_n}(\zeta)^c \,|\, J>m_n\right)     } \\
+&\geq \frac{ (1-\alpha) \wh \rho(\alpha)       }{ (1-\alpha) \wh \rho(\alpha)    +  \alpha   } 
+= \frac{ (1-\alpha)        }{ (1-\alpha)     +  \alpha  \wh \rho(\alpha)^{-1} }.
+\ale
+As $\alpha \rta 0$, we have $\alpha  \wh \rho(\alpha)^{-1} \rta 0$, so if $\alpha$ is chosen sufficiently small (depending on $\zeta$ and $q$), and hence $n_*$ is chosen sufficiently large (depending on $\zeta$, $q$, and $\alpha$) this quantity is at least $1-q$.  
+\end{proof}
+
+
+
+
+\subsection{Proof of tightness} 
+\label{sec-no-burger-tight}
+
+In this section we will prove tightness of the conditional laws of $Z^n|_{[-1,0]}$ given $\{J>n\}$. We first need the following basic consequence of the results of Section~\ref{sec-F-reg}.
+
+
+\begin{lem} \label{prop-reverse-cond-regularity}
+Suppose we are in the setting of Section~\ref{sec-F-reg-setup}. Let $\lambda \in (0,1/2)$ and $q\in (0,1)$. There exists $\ep > 0$ and $n_* \in \BB N$, depending only on $q$ and $\lambda$, such that for each $n\geq n_*$ and $m\in\BB N$ with $\lambda \leq m/n\leq 1-\lambda$, 
+\eqbn
+\BB P\left( E_m(\ep) \,|\, J > n  \right)  \geq 1-q .
+\eqen
+\end{lem}
+\begin{proof} 
+Fix $\alpha \in (0,1)$ to be determined later, depending only on $q$. By Proposition~\ref{prop-F-regularity}, we can find $\ep_0 > 0$ and $m_* \in\BB N$ such that (in the notation of Section~\ref{sec-F-reg-setup}) it holds for each $m \geq m_*$ and $\ep \in (0,\ep_0]$ that $a_{m}(\ep ) \geq 1-\alpha$. By Lemma~\ref{prop-empty-burger-ratio}, we can find $\ep \in (0,\ep_0]$ and $n_* \in \BB N$ with $n_* \geq  \lambda^{-2} m_*$ such that for $n\geq n_*$ and $m$ as in the statement of the lemma, we have  
+\eqbn
+\BB P\left(  J > n \,|\, E_{m }(\ep)^c ,\, J > m \right)        \leq  \alpha \BB P\left(  J > n \,|\, E_{m}(\ep) \right)  .
+\eqen
+By Bayes' rule,  
+\alb
+\BB P\left( E_{m }(\ep) \,|\, J > n \right)  &= \frac{   \BB P\left(  J > n \,|\, E_{m }(\ep) \right) a_{m }(\ep) }{\BB P\left(  J > n \,|\, E_{m  }(\ep) \right) a_{m }(\ep) + \BB P\left(  J > n \,|\, E_{m }(\ep)^c ,\, J > m  \right)(1- a_{m }(\ep) )    } \\
+ &\geq \frac{   1-\alpha  }{ 1-\alpha  + \alpha^2    }  .
+\ale
+By choosing $\alpha$ sufficiently small, in a manner which depends only on $q$, we can make this last quantity greater than or equal to $1-q$. 
+\end{proof}
+
+
+\begin{lem} \label{prop-no-burger-tight}
+The conditional laws of $Z^n|_{[-1,0]}$ given $\{J>n\}$ for $n\in\BB N$ are a tight family of probability measures on the set of continuous functions on $[-1,0]$ in the topology of uniform convergence.
+\end{lem}
+\begin{proof} 
+For $\delta , \zeta>0$ and $n\in\BB N$, let $\wt G_n( \zeta , \delta)  $ be the event that the following is true. Whenever $t_1,t_2 \in [-1,0]$ with $|t_1-t_2| \leq \delta$, we have $|Z^n(t_1) - Z^n(t_2)| \leq \zeta$. For a continuous non-decreasing function $\rho : (0,\infty) \rta (0,\infty)$ with $\lim_{\zeta\rta 0} \rho(\zeta) = 0$, let 
+\eqbn
+\mcl G_n(\rho  ) :=  \bigcap_{\zeta > 0 } \wt G_n(\zeta , \rho(\zeta) )  .
+\eqen
+By the Arz\'ela-Ascoli theorem (note that equicontinuity implies uniform boundedness in this case since each $Z^n$ vanishes at the origin), it suffices to show that for each given $q \in (0,1)$, we can find $\rho$ as above, independent of $n$, such that  
+\eqb \label{eqn-no-burger-tight}
+\BB P\left(\mcl G_n(\rho)  \,|\, J > n\right) \geq 1-q ,\quad \forall n\in \BB N .
+\eqe 
+
+First suppose we are given $\zeta >0$ and $\alpha \in(0,1)$. By Lemma~\ref{prop-initial-reg}, we can find $n_1 \in \BB N$ and $\lambda_0 , \lambda_1\in (0,1)$ (depending on $\zeta$ and $\alpha$) such that for each $n\geq n_1$ there exists $m_n \in [ \lambda_0 n ,   \lambda_1 n ]_{\BB Z}$ such that (in the notation of Lemma~\ref{prop-initial-reg}), we have that~\eqref{eqn-initial-reg} holds with $1-\alpha/2$ in place of $1-q$. 
+
+By Lemma~\ref{prop-reverse-cond-regularity}, we can find $\ep > 0$ and $n_2 \geq n_1$ (depending on $\zeta$ and $\alpha$) such that for $n \geq n_2$, we have $\BB P\left( E_{m_n}(\ep) \,|\, J > n  \right) \geq 1-\alpha/2$. 
+By Lemma~\ref{prop-Z-cond-limit} that we can find $n_3 \geq n_2$ and $\delta_0 = \delta_0(\alpha,\zeta) >0$ such that if $n\geq n_3$, then with conditional probability at least $ 1-\alpha $ given $E_{m_n}(\ep) \cap G_{m_n}(\zeta) \cap  \{J>n\}$, it holds that whenever $t_1 , t_2 \in [-1,-m_n/n]$ with $|t_1-t_2|\leq \delta_0$, we have $|Z^n(t_1) - Z^n(t_2)| \leq \zeta$. Call this last event $A$. If $A$ occurs and $G_{m_n}(\zeta)$ occurs then $\wt G_n( \zeta , \delta_0)$ occurs.
+Therefore, if $n\geq n_3$, then 
+\alb
+\BB P\left( \wt G_n( 2\zeta , \delta_0)    \,|\, J > n\right) &\geq \BB P\left(   A \cap G_{m_n}(\zeta) \,|\, J>n    \right)\\
+&\geq \BB P\left(   A   \,|\,  E_{m_n}(\ep) \cap G_{m_n}(\zeta)  ,\, J>n \right) \BB P\left(E_{m_n}(\ep) \cap G_{m_n}(\zeta)  \,|\, J > n\right) \\
+&\geq (1-\alpha)^2 . 
+\ale
+Since there are only finitely many $n\leq n_*^3$, we can find $\delta \in (0,\delta_0]$ depending only on $n_3$ such that  
+\eqb \label{eqn-equicont1}
+\BB P\left(\wt G_n(2\zeta,\delta)     \,|\, J > n\right) \geq (1-\alpha)^2 ,\quad \forall n\in\BB N. 
+\eqe 
+
+Now fix $q\in (0,1)$.  
+For $j\in\BB N$, choose $\delta_j  > 0$ for which~\eqref{eqn-equicont1} holds with $\delta =\delta_j$, $\zeta = 2^{-j-1}$, and $\alpha$ chosen so that $(1-\alpha)^2 =1- q 2^{-j-1}$. Let 
+\eqbn
+\rho(\zeta) := C\BB 1_{[1, \infty)}(\zeta) +  \sum_{j=1}^\infty \delta_j \BB 1_{[2^{-j } , 2^{-j+1})}(\zeta). 
+\eqen
+%If $\zeta \in [2^{-j } , 2^{-j+1})$ and $|t_1 - t_2| \leq \rho(\zeta) = \delta_j$, then $|Z^n(t_1) - Z^n(t_2)| \leq 2^{-j} \leq \zeta$. 
+Then~\eqref{eqn-no-burger-tight} holds for this choice of $\rho$. 
+\end{proof}
+
+
+
+\subsection{Identifying the limiting law} 
+\label{sec-no-burger-proof}
+
+To identify the law of a subsequential limit of the laws of $Z^n|_{[-1,0]}$ given $\{J>n\}$, we need the following fact from elementary probability theory.
+
+\begin{lem} \label{prop-cond-law-conv}
+Let $(X_n,Y_n)$ be a sequence of pairs of random variables taking values in a product of separable metric spaces $\Omega_X\times\Omega_Y$ and let $(X,Y)$ be another such pair of random variables. Suppose $(X_n ,Y_n) \rta (X,Y)$ in law. Suppose further that there is a family of probability measures $\{\mu_y : y\in \Omega_Y\}$ on $\Omega_X$, indexed by $\Omega_Y$, and a family of $\sigma(Y_n)$-measurable events $E_n$ with $\lim_{n\rta\infty} \BB P(E_n) =1$ such that for each bounded continuous function $f : \Omega_X\rta\BB R $, we have
+\eqbn
+\BB E\left(f(X_n) \, |\, Y_n  \right) \BB 1_{E_n} \rta \BB E_{\mu_Y}(f)  \quad \text{in law}.
+\eqen
+Then $\mu_Y$ is the regular conditional law of $X$ given $Y$.
+\end{lem}
+\begin{proof}
+Let $g : \Omega_Y\rta \BB R$ be a bounded continuous function. Then for each bounded continuous function $f : \Omega_X\rta\BB R $,
+\alb
+\BB E\left(f(X) g(Y) \right) &= \lim_{n\rta \infty} \BB E\left(f(X_n) g(Y_n) \right) \\
+&= \lim_{n\rta \infty} \BB E\left(f(X_n) g(Y_n) \BB 1_{E_n} \right) \\
+&= \lim_{n\rta\infty} \BB E\left( \BB E\left(f(X_n) \, |\, Y_n \right) \BB 1_{E_n} g(Y_n)   \right)\\
+&=  \BB E\left( \BB E_{\mu_Y}(f) g(Y)\right) .
+\ale
+%By linearity, we have $\BB E\left(F(X,Y) \right) = \BB E\left( \BB E_{\mu_Y}(F(\cdot,Y) ) \right)$ for every function $F: \Omega_X\times\Omega_Y$ which is a finite linear combination of functions of the form $f(\cdot) g(\cdot)$ for $f :\Omega_X\rta \BB R$ and $Y : \Omega_Y\rta\BB R$ bounded and continuous.
+By the functional monotone class theorem, we have $\BB E\left(F(X,Y) \right) = \BB E\left( \BB E_{\mu_Y}(F(\cdot,Y) ) \right)$ for every bounded Borel-measurable function $F$ on $\Omega_X\times\Omega_Y$. This implies the statement of the lemma. 
+\end{proof}
+  
+
+
+\begin{proof}[Proof of Theorem~\ref{thm-no-burger-conv}]
+By Lemma~\ref{prop-no-burger-tight} and the Prokhorov theorem, from any sequence of integers tending to $\infty$, we can extract a subsequence along which the conditional laws of $Z^{n }$ given $ J > n $ converge to the law of some random continuous function $\wt Z  = (\wt U , \wt V): [-1,0]\rta \BB R^2$ as $n\rta\infty$, restricted to this subsequence. We must show that $\wt Z \eqD \wh Z(-\cdot)$, with $\wh Z$ as defined in the statement of the theorem. 
+
+By Lemma~\ref{prop-reverse-cond-regularity}, we a.s.\ have $\wt U(s) > 0$ and $\wt V(s) > 0$ for each $s  \in (0,1)$. 
+By Lemma~\ref{prop-bm-meander}, it therefore suffices to show that for each $\zeta \in (0,1)$, the conditional law of $\wt Z|_{[-1,-\zeta]}$ given $\wt Z|_{[-\zeta,0]}$ is that of a Brownian motion with covariances as in~\eqref{eqn-bm-cov}, starting from $\wt Z(-\zeta)$, parametrized by $[-1,-\zeta]$, and conditioned to stay in the first quadrant. 
+
+To lighten notation we henceforth consider only values of $n$ in our subsequence and implicitly assume that all statements involving $n$ are for $n$ restricted to this subsequence. 
+
+Fix $\zeta   \in (0,1)$. Also let $\wh D_\zeta$ be the path defined in the same manner as the path $D$ of~\eqref{eqn-discrete-paths} in Section~\ref{sec-burger-prelim} but with the following modification: if $j\in [-\zeta n,  -1]_{\BB Z}$, $X_j = \tb F$, and $-\phi (-j)  > \zeta n$, then $\wh D_\zeta(-j) - \wh D_\zeta(-j+1)$ is equal to zero rather than $( 1,0)$ or $(0, 1)$. Extend $\wh D_\zeta$ to $[-\zeta n ,0]$ by linear interpolation (we require it to be constant on $[-\zeta n , -\lfloor \zeta n \rfloor]$). For $t\in [-\zeta,0]$, let 
+$\ul Z^n_\zeta(t) := n^{-1/2} \wh D_\zeta(n t)$. It follows from Lemma~\ref{prop-few-F} that $\sup_{t\in [-\zeta ,0]} |\wh Z^n_\zeta(t) - Z^n(t)| \rta 0$ in law, even if we condition on $\{J > n\}$, whence $\ul Z^n_\zeta \rta \wt Z|_{[-\zeta , 0]}$ in law.   
+We note that $\ul Z^n_\zeta$ determines and is determined by $X_{-\lfloor \zeta n \rfloor} \dots X_{-1}$, so is independent from $\dots X_{-\lfloor \zeta n \rfloor-2} X_{-\lfloor \zeta n \rfloor-1}$ and hence also from $Z^n_{[-\zeta,0]}$ (Notation~\ref{def-Z-restrict}). 
+
+Let $(\wh X^n)$ be a sequence of random words distributed according to the conditional law of $X_{-n} \dots X_{-1}$ given $\{J>n\}$. 
+Let $(\wh{  Z}^n)$ be the corresponding paths, so that each $\wh{ Z}^n$ has the conditional law of $ Z^n$ given $\{J >n\}$. Let $\ul{\wh Z}^n_\zeta$ be the corresponding random paths $\ul Z_\zeta^n$. By the Skorokhod theorem, we can couple $(\wh{ X}^n )$ with $\wt Z$ (with $n$ restricted to our subsequence) in such a way that a.s.\ $\ul{\wh Z}_\zeta^n \rta \wt Z|_{[-\zeta,0]}$ uniformly. 
+
+For $\ep_1 , \ep_2 > 0$, define $\wt G^\zeta(\ep_1 , \ep_2)$ as in~\eqref{eqn-tilde-G^s-def} with $s=\zeta$. 
+By Lemma~\ref{prop-Z-cond-limit}, for each fixed $\ep > 0$, the Prokhorov distance between the conditional law of $Z^n_{[-1,-\zeta]}$ given $J  > n$ and any realization of $\wh Z_\zeta^n$ for which $E_{\lfloor \zeta n \rfloor}(\ep) \cap F_{\lfloor \zeta n \rfloor}$ (defined as in Section~\ref{sec-F-reg-setup}) occurs; and the conditional law of $Z_{[-1,-\zeta]}$ given the event $\wt G^\zeta \left( \wt U(-\zeta) ,  \wt V(-\zeta)   \right)$ converges to zero as $n\rta\infty$. By combining this with Lemma~\ref{prop-reverse-cond-regularity},  
+we obtain that for any bounded continuous function $f$ from the space of continuous functions on $[-1 , -\zeta]$ (in the uniform topology) to $\BB R$, we have
+\eqb \label{eqn-cond-conv}
+ \BB E\left( f\left(Z^n_{[-1,-\zeta]}\right)    \,|\, J > n,\,  \ul Z_\zeta^n    \right) \BB 1_{F_{\lfloor \zeta n \rfloor}} \rta  \BB E\left(f \left( Z_{[-1,-\zeta]}\right) \,|\,  \wt G^\zeta\left( \wt U(-\zeta) ,  \wt V(-\zeta)   \right)\right)  
+\eqe  
+in law.
+We now conclude by applying Lemma~\ref{prop-cond-law-conv} with $X_n = \wh Z^n_{[-1,-\zeta]}$, $Y_n = \ul{ Z}_\zeta^n$, $X = \wt Z|_{[-1,-\zeta ]}$, and $Y    = \wt Z|_{[-\zeta,0]}$.
+\end{proof} 
+
+
+
+
+
+
+
+
+
+
+
+

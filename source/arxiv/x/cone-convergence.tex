@@ -1,0 +1,316 @@
+In this section we will conclude the proof of Theorem~\ref{thm-cone-limit}. 
+We start in Section~\ref{sec-reg-var} by proving that the law of the random variable $J$ studied in Section~\ref{sec-F-reg} is regularly varying (Proposition~\ref{prop-J-reg-var}).
+This will be accomplished by means of Theorem~\ref{thm-no-burger-conv}. 
+We will deduce several consequences from this regular variation, including Proposition~\ref{prop-late-F}.
+In Section~\ref{sec-cone-conv}, we will deduce Theorem~\ref{thm-cone-limit} from Proposition~\ref{prop-late-F}.
+In Section~\ref{sec-cone-cond}, we record an analogue of Theorem~\ref{thm-cone-limit} in the setting of Theorem~\ref{thm-no-burger-conv}, i.e.\ when we condition on the event that the reduced word contains no burgers. 
+
+
+\subsection{Regular variation}
+\label{sec-reg-var}
+
+We say that the law of a random variable $A$ is \emph{regularly varying} with exponent $\alpha$ if for each $c>1$, 
+\eqbn
+\lim_{a\rta \infty} \frac{\BB P\left(A > c a\right)}{\BB P\left(A >a\right)} = c^{-\alpha} .
+\eqen
+In this subsection we will prove that the laws of several quantities associated with the word $X$ are regularly varying. In doing so, we will obtain Proposition~\ref{prop-late-F}. See Appendix~\ref{sec-no-order} for analogues of the results of this subsection when we read $X$ forward and condition on no orders.
+
+\begin{prop} \label{prop-J-reg-var}
+Let $J$ be the smallest $j\in\BB N$ for which $X(-j,-1)$ contains a burger. The law of $J$ is regularly varying with exponent $\mu$, as defined in~\eqref{eqn-cone-exponent}. 
+If $\wt J$ denotes the smallest $j\in \BB N$ for which $X(-j,-1)$ contains no $\tb F$-symbols, then $\wt J$ is also regularly varying with exponent $\mu$. 
+\end{prop} 
+
+We note that Proposition~\ref{prop-J-reg-var} can be viewed as an analogue for the random path $D = (d,d^*)$ studied in this paper of the tail asymptotics for the exit time from a cone of a random walk with independent increments obtained in~\cite[Theorem 1]{dw-cones}. However, unlike the estimate which is implicit in Proposition~\ref{prop-J-reg-var}, the estimate of~\cite{dw-cones} does not involve a slowly varying correction.
+
+\begin{proof}[Proof of Proposition~\ref{prop-J-reg-var}]
+Fix $c > 1$. For $z  \in (0,\infty)^2$, write $\Phi_c(z)$ for the probability that a two-dimensional Brownian motion with covariances~\eqref{eqn-bm-cov} started from $z$ stays in the first quadrant until time $c-1$. Note that $\Phi_c$ is a bounded continuous function of $z$.
+
+Let $\wt Z = (\wt U , \wt V)$ have the law of $Z|_{[-1,0]}$ conditioned to stay in the first quadrant. For $n\in\BB N$, let $\wh Z^n$ be defined in the same manner as the path $\wh Z^n_\zeta$ used in the proof of Theorem~\ref{thm-no-burger-conv}, but with 1 in place of $\zeta$, so that $\wh Z^n $ determines and is determined by $X_{-n} \dots X_{-1}$ and is independent from $\dots X_{- n-2} X_{- n-1}$ and hence also from $Z^n_{[-c,-1]}$.
+
+By the same argument used to obtain~\eqref{eqn-cond-conv} in the proof of Theorem~\ref{thm-no-burger-conv}, we have that 
+\eqb \label{eqn-J>cn-conv}
+ \BB P\left( J  >c n   \,|\, J > n,\,\wh Z^n \right) \BB 1_{F_n}  \rta \Phi_c(\wt Z(1)) 
+\eqe 
+in law, where here (as usual) $F_n$ is the event that $X(-n,-1)$ contains at most $n^\nu$ flexible orders for some $\nu \in (\mu',1/2)$. 
+
+
+Since the conditional law of $\wh Z^n$ given $J > n$ converges to the law of $\wt Z$ and $\lim_{n\rta\infty} \BB P(F_n) = 1$, we can take expectations to get
+\eqbn
+ \BB P\left( J  >c n   \,|\, J > n  \right) = \frac{\BB P\left( J  > c n \right)}{\BB P\left(J > n\right)} \rta f(c),   
+\eqen
+where $f(c) : = \BB E\left( \Phi_c(\wt Z(1)) \right)$. 
+
+We have $f(1) = 1$, $f(c) \in (0,1)$ for each $c > 1$, and
+\eqbn
+f(c) f(c') = \lim_{n\rta\infty} \frac{\BB P\left( J  > c n \right)}{\BB P\left(J > n\right)} \times \frac{\BB P\left( J  > c c' n \right)}{\BB P\left(J > c n\right)} = f(c c') .
+\eqen
+We infer that $f(c) = c^{-\alpha}$ for some $\alpha > 0$. 
+
+To identify $\alpha$, we need only consider the asymptotics of $\BB E\left( \Phi_c(\wt Z(1)) \right)$ as $c\rta\infty$. To this end, we apply \cite[Equation 4.3]{shimura-cone} (c.f.\ the proof of Lemma~\ref{prop-bm-cone-asymp}) to get that for fixed $z\in (0,\infty)^2$, we have 
+\[
+\lim_{c\rta\infty} c^{ \mu} \Phi_c(z) = \Psi(z)
+\]
+for some positive continuous function $\Psi$ on $(0,\infty)^2$ which is bounded in every neighborhood of the origin. By the formula \cite[Equation 3.2]{shimura-cone} for the density of the law of $\wt Z(1)$, it follows that $\BB P\left(|\wt Z(1)| > A\right)$ decays quadratic-exponentially in $A$. By Brownian scaling and \cite[Equation 4.2]{shimura-cone}, 
+\eqbn
+\sup_{z\in B_A(0) \cap (0,\infty)^2} |\Phi_c(z)| \preceq c^{-\mu} A^{2\mu} 
+\eqen
+with the implicit constant depending only on $p$. Hence
+\eqbn
+\BB E\left(|c^{ \mu} \Phi_c(\wt Z(1) ) | \BB 1_{\{|c^{ \mu} \Phi_c(\wt Z(1) ) |  \geq A \}} \right) 
+%=\int_A^\infty \BB P\left(|c^{ \mu} \Phi_c(\wt Z(1) )  \geq a \right) \, da \leq \int_A^\infty o_a^\infty(a) 
+\rta 0
+\eqen
+ as $A\rta \infty$, uniformly in $c$. By the Vitalli convergence theorem, $ c^\mu f(c) =  \BB E\left( c^{ \mu} \Phi_c(\wt Z(1) ) \right)$ converges to a finite constant as $c\rta\infty$, whence we must have $\alpha = \mu$.
+
+For the last statement, we note that with probability $1-p/2$ we have $\wt J = 1$, and with probability $p/2$, $\wt J$ is equal to the smallest $j\in\BB N$ for which $X(-j,-2)$ contains a burger. It follows that for $n \geq 2$ we have $\BB P\left(\wt J > n\right) = \frac{p}{2} \BB P\left(J > n-1\right)$. Hence
+\eqbn
+\lim_{n\rta\infty} \frac{\BB P\left( J  > c n \right)}{\BB P\left(J > n\right)} = \lim_{n\rta\infty} \frac{\BB P\left( \wt J  > c n \right)}{\BB P\left(\wt J > n\right)} .
+\eqen
+\end{proof}
+
+From Proposition~\ref{prop-J-reg-var}, we can deduce that there a.s.\ exist macroscopic $\tb F$-excursions, which is the key input in our proof of Theorem~\ref{thm-cone-limit} in the next section. 
+
+\begin{proof}[Proof of Proposition~\ref{prop-late-F}]
+For $m\in\BB N$, let $\wt J_m$ be the $m$th smallest $j\in\BB N$ for which $X(-j,-1)$ contains no $\tb F$ symbols. Then the words $X_{-\wt J_m} \dots X_{-\wt J_{m-1}-1}$ are iid. By Corollary~\ref{prop-J-reg-var}, $\wt J_1$ is regularly varying with exponent $ \mu \in (0,1)$. For $n\in\BB N$ let $M_n$ be the largest $m\in\BB N$ for which $\wt J_m \leq n$. By the Dynkin-Lamperti theorem~\cite{dynkin-limits,lamperti-limits}, $n^{-1}\left(n - J_{M_n}\right)$ converges in law to a generalized arcsine distribution with parameter $\mu$. Since this distribution does not have a point mass at the origin we obtain the statement of the proposition.
+\end{proof}
+ 
+
+We end by recording some consequences of Proposition~\ref{prop-J-reg-var} which are of independent interest, but are not needed for the proof of Theorem~\ref{thm-cone-limit}. 
+
+\begin{cor} \label{prop-few-F-optimal}
+The statement of Lemma~\ref{prop-few-F} holds, exactly as stated, with $1-\mu$ in place of $\mu'$. 
+\end{cor}
+\begin{proof}
+For $i\in\BB N$, let $E_i$ be the event that $X(1,i)$ contains no burgers. By Proposition~\ref{prop-J-reg-var} and translation invariance,
+\eqbn
+\BB P\left(E_i\right) = \BB P(J > i) = i^{-\mu+o_i(1)} .
+\eqen
+The corollary now follows from Lemma~\ref{prop-few-renewal} (c.f.\ the proof of Lemma~\ref{prop-few-F}). 
+\end{proof}
+
+
+\begin{cor} \label{prop-K-reg-var}
+Let $K^F$ be the smallest $i\in\BB N$ for which $X(1,i)$ contains a flexible order. The law of $ K^F$ is regularly varying with exponent $1-\mu$.  
+\end{cor}
+\begin{proof}
+For $m\in\BB N$, let $K^F_m$ be the smallest $i\in\BB N$ for which $X(1,i)$ contains at least $m$ flexible orders. The words $X_{K^F_{m-1}+1}\dots X_{K^F_m}$ are iid. For $n\in\BB N$, let $M_n^*$ be the largest $m\in\BB N$ for which $K^F_m \leq n$. Equivalently, $K^F_{M_n^*}$ is the greatest integer $i\in [1, n]_{\BB Z}$ such that $X_i =\tb F$ and $\phi(i) \leq 0$. By translation invariance, we have $K^F_{M_n^*} \eqD n - \wt J_{M_n}$, with the latter defined in the proof of Proposition~\ref{prop-late-F}. Hence the law of $n^{-1} K^F_{M_n^*}$ converges to the generalized arcsine distribution with parameter $\mu$. Therefore $n^{-1}\left( n - K^F_{M_n^*} \right)$ converges in law to a generalized arcsine distribution with parameter $1-\mu$. By the converse to the Dynkin-Lamperti theorem, $K^F_{M_n^*}$ is regularly varying with exponent $1-\mu$.
+\end{proof}
+
+\begin{remark}
+In the terminology of~\cite{blr-exponents}, Corollary~\ref{prop-K-reg-var} states that the law of the area of the part traced after time 0 of the ``envelope" of the smallest loop surrounding the root vertex in the infinite-volume model is regularly varying with exponent $1-\mu$. In \cite[Section 1.2]{blr-exponents}, the authors conjecture that the tail exponent for the law of the area of this loop itself is $1-\mu$. We expect that this conjecture (plus a regular variation statement for the tail) can be deduced from Proposition~\ref{prop-J-reg-var} and Corollary~\ref{prop-K-reg-var} via arguments which are very similar to some of those given in Sections~\ref{sec-F-reg} and~\ref{sec-no-burger} of the present paper, but we do not carry this out here.
+\end{remark}
+ 
+
+
+
+\subsection{Proof of Theorem~\ref{thm-cone-limit}}
+\label{sec-cone-proof}
+
+In this section, we will complete the proof of Theorem~\ref{thm-cone-limit}. 
+We first need a general deterministic statement about the convergence of $\pi/2$-cone times which in particular will allow us to deduce condition~\ref{item-cone-limit-times} in the theorem statement from the other conditions. 
+To state this result, we need to introduce the notion of a strict $\pi/2$-cone time, which is defined in the same manner as a weak $\pi/2$-cone time (Definition~\ref{def-cone-time}) but with weak inequalities replaced by strict inequalities. 
+
+\begin{defn}\label{def-strict-cone-time}
+A time $t$ is called a \emph{strict $\pi/2$-cone time} for a function $Z = (U,V) : \BB R \rta \BB R^2$ if there exists $t' < t$ such that $U_s > U_{t }$ and $V_s > V_{t }$ for $s\in (t'   , t )$. Equivalently, $Z((t'   , t  ))$ is contained in the open cone $Z_{t } + \{z\in \BB C : \op{arg} z \in [0,\pi]\}$. We write $\wt v_Z(t)$ for the infimum of the times $t'$ for which this condition is satisfied.  
+\end{defn} 
+ 
+If $t$ is a strict $\pi/2$-cone time for $Z$, then $t$ is also a weak $\pi/2$-cone time for $Z$ and we have $\wt v_Z(t) \leq v_Z(t)$. The reverse inequality need not hold. For example, $Z$ might enter the closed cone at time $\wt v_Z(t)$, hit the boundary of the closed cone at time $v_Z(t) \in (\wt v_Z(t) , t)$, then stay in the open cone until time $t$.  
+ 
+
+\begin{lem} \label{prop-cone-conv}
+Let $Z  = (U,V) : \BB R \rta \BB R^2$ be a continuous path with the following properties.
+\begin{enumerate}
+\item Each weak $\pi/2$-cone time $t$ for $Z$ is a strict $\pi/2$-cone time for $Z$ and satisfies $\wt v_Z(t) = v_Z(t)$. \label{item-Z-weak}
+\item $Z$ has no weak $\pi/2$-cone times $t$ with $Z_{v_Z(t)} = Z_t$.\label{item-Z-direction}
+\item $\liminf_{t\rta -\infty} U(t) = \liminf_{t\rta -\infty} V(t) = -\infty$. \label{item-Z-liminf}
+\end{enumerate}
+Let $Z^n = (U^n,V^n)$ be a sequence of continuous paths $\BB R \rta \BB R^2$ such that $Z^n\rta Z$ uniformly on compacts. Suppose that for each $n\in \BB N$, $t_n$ is a weak $\pi/2$-cone time for $Z^n$. Suppose further that almost surely $\liminf_{n\rta\infty}( t_n -  v_{Z^n}(t_n) ) > 0$. If $t_n \rta t $ for some $t\in \BB R$, then $t$ is a strict $\pi/2$-cone time for $Z$. Furthermore, $\lim_{n\rta\infty} v_{Z^n}(t_n)  = v_Z(t)$, $\lim_{n\rta\infty} u_{Z^n}(t_n) = u_Z(t)$, and the direction of the $\pi/2$-cone time $t_n$ for $Z^n$ is the same as the direction of the $\pi/2$-cone time $t$ for $Z$ for sufficiently large $n$. 
+\end{lem} 
+
+
+Note that the conditions on $Z$ of Proposition~\ref{prop-cone-conv} are a.s.\ satisfied for the correlated Brownian motion of~\eqref{eqn-bm-cov}. 
+
+\begin{proof}[Proof of Lemma~\ref{prop-cone-conv}]
+We can choose a compact interval $[a_0 ,b]\subset \BB R$ such that $t_n \in [a_0 ,b]$ for each $n\in\BB N$. By our assumption~\ref{item-Z-liminf} on $Z$, we can find $a_1 < a_0$ such that $\inf_{s\in [a_1 , a_0]} U(s) < \inf_{s\in [a_0,b]} U(s) $ and $\inf_{s\in [a_1,a_0]} V(s) < \inf_{s\in [a_0,b]} V(s)$. For sufficiently large $n$, the same is true with $(U^n ,V^n)$ in place of $(U,V)$. Therefore, we can find $a \in (-\infty , a_1]$ such that $t_n, v_{Z^n}(t_n)$, and $u_{Z^n}(t_n)$ belong to $[a,b]$ for each $n\in\BB N$. 
+
+By local uniform convergence of $Z^n$ to $Z$, we can find $\delta>0$ such that $U(s) \geq U(t) $ and $V(s) \geq V(t)$ for each $s\in [t-\delta, t]$, so $t$ is a weak $\pi/2$-cone time for $Z$. By assumption~\ref{item-Z-weak}, $t$ is in fact a strict $\pi/2$-cone time for $Z$. 
+
+Suppose without loss of generality that $t$ is a left $\pi/2$-cone time for $Z$, i.e.\ $V(v_Z(t)) = V(t)$. 
+Let $v$ be any subsequential limit of the times $  v_{Z^n}(t_n)$. Then with $n$ restricted to our subsequence we have $  \lim_{n\rta\infty} U^n( v_{Z^n}(t_n)) = U(v)   $ and $ \lim_{n\rta\infty} V^n(  v_{Z^n}(t_n)) = V(v) $. Furthermore, $U(s) \geq U(t)$ and $V(s) \geq V(t)$ for each $s\in [v , t]$. Therefore $v \geq v_Z(t)$. We clearly have $v < t$, so since $t$ is not a right $\pi/2$-cone time for $Z$ (assumption~\ref{item-Z-direction}) we have $U(v) > U(t)$. Hence $U^n(  v_{Z^n}(t_n)) > U(t)$ for sufficiently large $n$ in our subsequence. Since $U^n(t_n) \rta U(t)$, we have $U^n(  v_{Z^n}(t_n)) > U^n(t_n)$ for sufficiently large $n$ in our subsequence. Hence $V^n(  v_{Z^n}(t_n)) = V^n(t_n)$ for sufficiently large $n$ in our subsequence. Since this holds for every choice of subsequence we infer $V^n( v_{Z^n}(t_n)) = V^n(t_n)$ for sufficiently large $n$. Moreover, for every  choice of subsequence we have $V(v) = \lim_{n\rta\infty} V^n(t_n) = V(t)$, whence $v = v_Z(t)$ and $  v_{Z^n}(t_n) \rta v_Z(t)$. 
+ 
+Finally, let $u$ be any subsequential limit of the times $u_{Z^n}(t_n)$. Then along our subsequence we have $U(u) = \lim_{n\rta\infty} U^n(u_{Z^n}(t_n))  =\lim_{n\rta\infty} U^n(t_n) = U(t) $. Furthermore, $U(s) \geq U(t)$ for each $s\in [u , t]$. Therefore $u = u_Z(t)$. Since this holds for every such subsequential limit we obtain $\lim_{n\rta\infty}  u_{Z^n}(t_n)  = u_Z(t)$. 
+\end{proof}
+ 
+ 
+The following lemma is the main ingredient in the proof of Theorem~\ref{thm-cone-limit}.
+
+
+\begin{figure}[ht!]
+ \begin{center}
+\includegraphics{drawing-cone-converge.pdf} 
+\caption{An illustration of the proof of Lemma~\ref{prop-F-conv}. By uniform convergence, we can find an ``approximate" $\pi/2$ cone time $\wt\tau_n$ for $Z^n$ which is close to $\tau$, and which is defined in such a way that $\wt\tau_n$ is a stopping time for the filtration generated by the word $X$. By the Markov property and Proposition~\ref{prop-late-F}, it holds with high probability that when we grow a little bit more of the path $Z^n$ (shown in green), then we arrive at a true $\pi/2$-cone time $\tau_n'$ for $Z^n$ shortly after time $\wt\tau_n$ which corresponds to a flexible order. This $\pi/2$-cone time $\tau_n'$ is close to the time $\tau_n = n^{-1}\iota_n$ which we are trying to show converges to $\tau$.} \label{fig-cone-conv}
+\end{center}
+\end{figure}
+
+\begin{lem} \label{prop-F-conv}
+Fix $a \in\BB R$ and $r>0$. Define the times $\tau^{a,r}$, $\iota_n^{a,r}$, and $\tau_n^{a,r}$ as in the statement of Theorem~\ref{thm-cone-limit}. 
+Suppose we have (using \cite[Theorem 2.5]{shef-burger} and the Skorokhod representation theorem) coupled countably many instances $X^n$ of the infinite word $X$ with the Brownian motion $Z$ in such a way that $Z^n\rta Z$ uniformly on compacts a.s., with $Z^n$ constructed from the word $X^n$. Then $\tau_n^{a,r} \rta \tau^{a,r}$ in probability. 
+\end{lem}
+\begin{proof}
+By translation invariance we can assume without loss of generality that $a=0$. To lighten notation, in what follows we fix $r$ and omit both $a$ and $r$ from the notation. To prove the lemma, we will define random times $\wt\iota_n , \iota_n'\ in \BB N$ and an event $G_n$ (depending on $X^n$ and $Z$) such that $\BB P(G_n) \rta 1$ and on $G_n$, $\wt\iota_n \leq \iota_n \leq \iota_n'$ and $n^{-1} \wt\iota_n$ and $n^{-1} \iota_n'$ are each close to $\tau$. 
+See Figure~\ref{fig-cone-conv} for an illustration of the proof.
+
+Let $\ep > 0$ be arbitrary.  
+We observe the following.
+\begin{enumerate}
+\item By Proposition~\ref{prop-late-F}, we can find $\zeta_1 \in (0,\ep)$ (depending only on $\ep$) and an $\wt N \in \BB N$ such that for each $n\geq \wt N$, it holds with probability at least $1-   \ep/2$ that there is an $i\in [ \zeta_1 n    ,   \ep n ]_{\BB Z}$ such that $X_i = \tb F$ and $\phi(i) \leq 0$. Note that for such an $i$, $X(1,i)$ has no burgers. By \cite[Theorem 2.5]{shef-burger}, after possibly increasing $\wt N$ we can find $\delta_1 > 0$ (depending only on $\zeta_1)$ such that for $n\geq \wt N$, it holds with probability at least $1-  \ep$ that $X(1  ,  \zeta_1 n  )$ contains at least $\delta_1 n^{1/2}$ hamburger orders and at least $\delta_1 n^{1/2}$ cheeseburger orders. Hence with probability at least $1- \ep$, there is an $i\in [\zeta_1 n   ,   \ep n ]_{\BB Z}$ such that $X_i = \tb F$, $\phi(i) \leq 0$, and $X(1  ,i)$ contains at least $ \delta_1 n^{1/2}$ hamburger orders and at least $ \delta_1 n^{1/2}$ cheeseburger orders. \label{item-cones-late-F}
+ 
+\item Since $\tau$ is a.s.\ finite, there is some deterministic $b > 1$ such that $\BB P(\tau < b -1) \geq 1-\ep$. \label{item-cones-b} 
+
+\item  
+For $t\geq 0$ let
+\eqb \label{eqn-hat-Z-def}
+\ol V(t) := V(t) - \inf_{s\in [t-r,t]} V(s) ,\quad \ol U(t) := U(t)- \inf_{s\in [t-r , t]} U(s), \quad \ol Z(t) = (\ol U(t),\ol V(t)) .
+\eqe 
+Note that zeros of $\ol Z$ are precisely the $\pi/2$-cone times of $Z$ in $[0,\infty)$ with $t-v_Z(t) \geq r$. 
+For $\delta_2 > 0$, the sets $\ol Z^{-1}(\ol{B_{\delta_2}(0)}) \cap [0,b]$ are compact, and their intersection is $\ol Z^{-1}(0) \cap [0,b ]$. Therefore there a.s.\ exists a random $\delta_2 \in (0,1)$ such that $\ol Z^{-1}(\ol{B_{\delta_2}(0)}) \cap [0,b ] \subset B_{\zeta_1}(\ol Z^{-1}(0)) \cap [0,b ]$, i.e.\ whenever $t\in [0,b ]$ with $|\ol Z(t)| \leq \delta_2$, we have $\ol Z(s) = 0$ for some $s\in [0,b]$ with $|s-t| \leq \zeta$. We can find a deterministic $\delta_2 \in (0,1)$ such that this condition holds with probability at least $1-\ep$. \label{item-cones-excursions}
+
+\item Set $\delta = \frac14 (\delta_1\wedge \delta_2)$. By equicontinuity we can find a deterministic $\zeta_2  \in (0,\zeta_1]$ such that with probability at least $1-\ep$, we have $|Z^n(t) - Z^n(s)| \leq \delta/2$ and $|Z(t) - Z(s)| \leq \delta/2$ whenever $t,s\in [-v_Z(\tau)-1,\tau+1]$ and $|t-s| \leq \zeta_2$. \label{item-cones-0-cont}
+
+\item By uniform convergence, we can find a deterministic $N \in\BB N$ such that $N\geq \zeta_2^{-1} \vee \wt N$ and with probability at least $1-\ep $, we have for each $n\geq N$ that $\sup_{t\in[-r-1, b]} |Z(t) - Z^n(t)| \leq \delta/4$. \label{item-cones-conv}
+\end{enumerate}
+Let $E $ be the event that the events described in observations~\ref{item-cones-b} through~\ref{item-cones-conv} above hold simultaneously. Then $\BB P(E ) \geq 1-4\ep$. 
+
+For $n\in\BB N$ let $\wt \iota_n$ be the smallest $i \in\BB N$ such that $V^n(n^{-1} i) \leq V^n(s) +  \delta$ and $U^n(n^{-1} i) \leq U^n(s) +  \delta$ for each $s\in  [n^{-1} i - r   ,n^{-1} i ] $ and let $\wt\tau_n = n^{-1} \wt\iota_n$. 
+Since $\delta$ is deterministic, $\wt\iota_n$ is a stopping time for $X^n$, read forward.
+We note that the defining condition for $\wt\iota_n$ is satisfied with $i = \iota_n$, so we necessarily have $\iota_n \geq \wt\iota_n$. 
+
+We claim that if $n\geq N$, then on $E$ we have 
+\eqb \label{eqn-tau-close}
+\tau  - \zeta_1 \leq \wt \tau_n   \leq \tau .
+\eqe 
+Since $\tau$ is a $\pi/2$-cone time for $Z$ with $\tau-v_Z(\tau) \geq r$, it follows from our choice of $\zeta_2$ in observation~\ref{item-cones-0-cont} and our choice of $N$ in observation~\ref{item-cones-conv} that the condition in the definition of $\wt\iota_n$ is satisfied provided $i$ is chosen such that $n^{-1}i \in  [\tau- \zeta_2 , \tau]$ (such an $i$ must exist since $N \geq \zeta_2^{-1}$). Therefore $\wt\tau_n \leq \tau$. By our choice of $\delta$ in observation~\ref{item-cones-0-cont} and our choice of $N$ in observation~\ref{item-cones-conv} we have on $E$ (in the notation of~\eqref{eqn-hat-Z-def}) 
+\eqbn
+\ol V(\wt\tau_n) \leq V^n(\wt\tau_n) - \inf_{s\in [\wt \tau_n - r , \wt \tau_n]} V^n(s)  +2 \delta  \leq  \delta_2  ,
+\eqen
+and similarly with $\ol U$ in place of $\ol V$. 
+By observation~\ref{item-cones-excursions} there exists $s \in [0,\tau+1]$ such that $|s-\wt\tau_n| \leq \zeta_1$ and $\ol Z(s) = 0$. This $s$ is a $\pi/2$-cone time for $Z$ with $s - v_Z(s) \geq r$.  
+By definition, $s \geq \tau$, so $\wt \tau_n \geq s - \zeta_1 \geq \tau-\zeta_1$. This proves~\eqref{eqn-tau-close}.
+
+Since $\wt \iota_n$ is a stopping time for $X^n$, the strong Markov property and observation~\ref{item-cones-late-F} together imply that it holds with probability at least $1-\ep$ that there exists $i\in [\wt \iota_n  +   \zeta_1 n    , \wt \iota_n  +  \ep n  ]_{\BB Z}$ such that $X_i = \tb F$, $\phi(i) \leq  \wt \iota_n  $, and $X(\wt \iota_n  + 1, i )$ contains at least $\delta_1 n^{1/2}$ hamburger orders and at least $\delta_1 n^{1/2}$ cheeseburger orders. Let $  \iota_n'$ denote the smallest such $i$ (if such an $i$ exists) and otherwise let $\iota_n' = \wt\iota_n$. For $n\in\BB N$ let $G_n$ be the event that $\iota_n' > \wt\iota_n$. Then for $n\geq N$ we have $\BB P(G_n \cap E) \geq 1- 5\ep$. 
+
+Let $\tau_n' = n^{-1} \iota_n'$. 
+By~\eqref{eqn-tau-close}, on the event $G_n \cap E$ we have $\tau_n' \geq \wt \tau_n + \zeta_1 \geq \tau  $ and $0\leq \tau_n' - \tau \leq |\wt \tau_n  -\tau| + \ep \leq 2\ep$. By combining this with~\eqref{eqn-tau-close} we obtain that if $E$ occurs (even if $G_n$ does not occur) then
+\eqb \label{eqn-tau'-close}
+|\tau_n' - \tau| \leq 2\ep \quad \op{and} \quad |\wt\tau_n - \tau| \leq \ep .
+\eqe
+Since $V^n(\wt \tau_n ) \leq V^n(s) +  \delta$ and $U^n(\wt \tau_n ) \leq U^n(s) +  \delta$ for each $s\in  [\wt \tau_n - r   , \wt \tau_n ] $ on the event $E\cap G_n$, the word $X(\wt \iota_n - r n , \wt \iota_n) $ contains at most $ \delta n^{1/2} \leq \delta_1 n^{1/2}$ burgers of each type. On $G_n$, the word $X(\wt\iota_n+1 , \iota_n' )$ contains at least $\delta_1 n^{1/2}$ hamburger orders and at least $\delta_1 n^{1/2}$ cheeseburger orders, so on $G_n \cap E$ we necessarily have $\phi(\iota_n') \leq \wt \iota_n - r n\leq \iota_n' - r n$. 
+We showed above that $\iota_n \leq \iota_n$ on $E$, so on $G_n \cap E$,  
+\eqb \label{eqn-iotas-compare}
+\wt\iota_n \leq \iota_n \leq \iota_n '  . 
+\eqe 
+By~\eqref{eqn-tau'-close}, on $G_n\cap E$ we have $|\tau_n - \tau| \leq 2\ep$. Since $\BB P(G_n\cap E) \geq 1-5\ep$, we obtain the desired convergence in probability. 
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm-cone-limit}]
+By \cite[Theorem 2.5]{shef-burger} and the Skorokhod representation theorem we can couple countably many instances of $X$ with $Z$ in such a way that a.s.\ $Z^n\rta Z$ uniformly on compacts. 
+%Use Skorokhod theorem to couple $(Z^n)$ with $Z$, then independently re-sample $X$ for each $n$ from its conditional law given $Z^n$. 
+Define the times $\iota_n^{a,r}$ and $\tau_n^{a,r}$ as in condition~\ref{item-cone-limit-stopping} and the times $\wh\iota_n^{a,r}$, and $\wh\tau_n^{a,r}$ as in Lemma~\ref{prop-F-conv}. 
+Then a.s.\  $ \tau_n^{a,r} \rta \tau^{a,r}$ as $n\rta\infty$ for each $(a,r) \in \mcl Q\times (\mcl Q\cap (0,\infty))$. It follows that the finite-dimensional marginals of the law of 
+\[
+\{Z^n\} \cup \left\{ \tau_n^{a,r} \,:\, (a,r) \in \mcl Q\times( \mcl Q \cap (0,\infty) )\right\}
+\]
+converge to those of 
+\[
+\{Z\} \cup \left\{ \tau^{a,r} \,:\, (a,r) \in \mcl Q\times( \mcl Q \cap (0,\infty) )\right\}
+\]
+as $n\rta\infty$. By the Skorokhod representation theorem, we can re-couple in such a way that $Z^n\rta Z$ uniformly on compacts and $ \tau_n^{a,r} \rta \tau^{a,r}$ a.s.\  as $n\rta\infty$ for each $a,r \in \mcl Q\times( \mcl Q \cap (0,\infty) )$. Henceforth fix such a coupling. By definition, in any such coupling conditions~\ref{item-cone-limit-Z} and~\ref{item-cone-limit-stopping} in the theorem statement are satisfied. We must verify conditions~\ref{item-cone-limit-maximal} and~\ref{item-cone-limit-times} for this coupling. 
+
+We start with condition~\ref{item-cone-limit-times}. Suppose given sequences $n_k\rta\infty$ and $\{i_{n_k}\}_{k\in\BB N}$ with $n_k^{-1} i_{n_k} \rta t$ as in condition~\ref{item-cone-limit-times}. By Lemma~\ref{prop-cone-conv}, it is a.s.\ the case that $t$ is a $\pi/2$-cone time for $Z$ and we a.s.\ have $v_{Z^{n_k}}(n_k^{-1} i_{n_k}) \rta v_Z(t)$ and $u_{Z^{n_k}}(n_k^{-1} i_{n_k}) \rta u_Z(t)$. Since also $n_k^{-1}( i_{n_k} - 1) \rta t$ and $v_{Z^n}(n_k^{-1}(i_{n_k} -1)) = n_k^{-1} \phi^{n_k} (i_{n_k})$ (recall the discussion just after Definition~\ref{def-cone-time}), we infer that $n_k^{-1} \phi^{n_k}(i_{n_k}) \rta v_Z(t)$. 
+The time $n_k u_{Z^{n_k}}(n_k^{-1}( i_{n_k} - 1))$ coincides with the largest $j < \phi^{n_k}_* (i_{n_k})$ for which the reduced word $X^{n_k}(j ,  \phi^{n_k}_*(i_{n_k}))$ contains a burger of the type opposite $X^{n_k}_{\phi^{n_k} (i_{n_k})}$. 
+For each $\ep > 0$, if $t$ is a right $\pi/2$-cone time then there exists $\delta > 0 $ for which $V(s) \geq V(u_Z(t)) + \delta$ for each $s\in [u_Z(t) + \ep , t-\ep]$ and if $t$ is a left $\pi/2$-cone time the same holds with $U$ in place of $V$. Since $Z^{n_k} \rta Z$ uniformly on compacts, we infer that $\lim_{k\rta\infty} n_k^{-1} (u_{Z^{n_k}}(n_k^{-1}( i_{n_k} - 1)) - \phi_*^{n_k}(i_{n_k})) = 0$ so $n_k^{-1} \phi_*^{n_k}(i_{n_k}) \rta u_Z(t)$. 
+
+Now we turn our attention to condition~\ref{item-cone-limit-maximal}. 
+Fix a bounded open interval $I\subset \BB R$ with endpoints in $\mcl Q$, $a\in I\cap \mcl Q$, and $\ep > 0$. Let $t$, $i_n$, and $t_n$ be as in condition~\ref{item-cone-limit-maximal}. Since $t \not= a$ a.s., we can a.s.\ find $r \in \mcl Q \cap (0,\infty)$ (random and depending on $\ep$) such that 
+$t \in [\tau^{a,r}   , \tau^{a,r} + \ep]$ and $v_Z(t) \in [v_Z(\tau^{a,r}) - \ep, v_Z(\tau^{a,r})]$ (in particular, we choose $r$ slightly smaller than $t-v_Z(t)$).
+By condition~\ref{item-cone-limit-stopping}, we a.s.\ have $n^{-1} \iota_n^{a,r} \rta \tau^{a,r}$ as $n\rta\infty$. By condition~\ref{item-cone-limit-times}, we a.s.\ have $n^{-1}\phi( \iota_n^{a,r} ) \rta v_Z(\tau^{a,r})$ as $n\rta\infty$. Since $I$ is open and a.s.\ neither $t $ nor $v_Z(t)$ is equal to $a$, if we choose $\ep$ sufficiently small (random and depending on $a$ and $I$) then it is a.s.\ the case that for sufficiently large $n\in\BB N$, $a n \in [\phi( \iota_n^{a,r}  ),  \iota_n^{a,r}] \subset n I$. Hence for sufficiently large $n\in\BB N$, we have $t_n \geq n^{-1} \iota_n^{a,r} \geq t- 2\ep$. Since $\ep$ is arbitrary, a.s.\ $\liminf_{n\rta\infty} t_n \geq t$. Similarly $\limsup_{n\rta\infty } v_{Z^n}(t_n) \leq v_Z(t)$. 
+
+To show that $\lim_{n\rta\infty} t_n= t$, we observe that from any sequence of integers tending to $\infty$, we can extract a subsequence $n_j\rta\infty$ and a $t' \in \ol I$ such that $t_{n_j} \rta t'$. Our result above implies that $[v_Z(t) , t]\subset [v_Z(t') , t']$. 
+Since $\liminf_{j \rta\infty}( t_{n_j} - v_{Z^{n_j}}(t_{n_j}) )\geq t - v_Z(t)$, condition~\ref{item-cone-limit-times} implies that $ t'$ is a $\pi/2$-cone time for $Z$ with $[v_Z(t') ,t'] \subset \ol I$. Since $I$ has endpoints in $\mcl Q$ it is a.s.\ the case that neither of these endpoints is a $\pi/2$-cone time for $Z$ or $v_Z$ of a $\pi/2$-cone time for $Z$, simultaneously for all choices of $I$. Hence in fact $[v_Z(t' ) , t'] \subset I$ for every such choice of subsequence. By maximality $t' = t$. Thus $t_n \rta t$.
+\end{proof}
+
+\subsection{Convergence of the cone times conditioned on no burgers}
+\label{sec-cone-cond}
+
+For the sake of completeness, in this subsection we will state and prove a corollary to the effect that Theorem~\ref{thm-cone-limit} remains true if we condition on $\{J>n\}$, where as per usual $J$ is the smallest $j\in\BB N$ for which $X(-j,-1)$ contains a burger. This corollary will be used in the subsequent paper~\cite{gms-burger-finite}.
+
+\begin{cor} \label{prop-cone-limit-no-burger}
+Let $\wh Z = (\wh U , \wh V)$ be a correlated two-dimensional Brownian motion as in~\eqref{eqn-bm-cov}, defined on $(-\infty,0]$ and conditioned to stay in the first quadrant until time $-1$ when run backward. For $n \in\BB N$, let $\wh X^n $ be sampled according to the conditional law of the word $\dots X_{-1} X_0$ given $\{ J  >n\}$ and let $\wh Z^n : (-\infty , 0]$ be the path~\eqref{eqn-Z^n-def} corresponding to $\wh X^n$. Fix a countable dense set $\mcl Q\subset \BB R$. Fix a countable dense set $\mcl Q\subset \BB R$. There is a coupling of $\{\wh X^n\}_{n\in\BB N}$ with $Z$ such that when $Z^n$, $\phi^n$, and $\phi_*^n$ are defined as in~\eqref{eqn-Z^n-def} and Notation~\ref{def-match-function}, respectively, with $\wh X^n$ in place of $X$, the following holds a.s.  
+\begin{enumerate}
+\item $\wh Z^n \rta \wh Z$ uniformly on compact subsets of $(-\infty,0]$. \label{item-cone-limit-Z'} 
+\item Suppose given a bounded open interval $I \subset (-\infty, 0)$ with endpoints in $\mcl Q$ and $a \in I \cap \mcl Q$. Let $t$ be the maximal (Definition~\ref{def-maximal}) $\pi/2$-cone time for $\wh Z$ in $I$ with $a\in [ v_{\wh Z}(t),t]$. For $n\in\BB N$, let $i_n$ be the maximal flexible order time (with respect to $X^n$) $i$ in $n I$ with $a n \in [\phi^n(i)   , i ]$ (or $i_n = \lfloor a n \rfloor$ if no such $i$ exists); and let $t_n := n^{-1} i_n$. Then $t_n \rta t$.  
+\label{item-cone-limit-maximal'}  
+\item For $r  > 0$ and $a\in (-\infty, 0)$, let $\wh \tau^{a,r}$ be the minimum of 0 and the smallest $\pi/2$-cone time $t$ for $\wh Z$ such that $t\geq a$ and $t - v_{\wh Z}(t) \geq r$. For $n\in\BB N$, let $\wh \iota_n^{a,r}$ be the minimum of 0 and the smallest $i\in\BB Z$ such that $\wh X^n_i = \tb F$, $i \geq a n$, and $i - \phi^n(i) \geq r n - 1$; and let $\tau_n^{a,r} := n^{-1} \iota_n^{a,r}$. Then $\tau_n^{a,r} \rta \iota_n^{a,r}$ 
+for each $(a,r) \in (\mcl Q\cap (-\infty,0)   ) \times  (\mcl Q\cap(0,\infty) )$. \label{item-cone-limit-stopping'}
+\item For each sequence of positive integers $n_k \rta \infty$ and each sequence $\{i_{n_k} \}_{k\in\BB N}$ such that $\wh X^{n_k}_{i_{n_k}} = \tb F$ for each $k\in\BB N$, $n_k^{-1} i_{n_k} \rta t \in \BB R$, and $\liminf_{k\rta\infty} (i_{n_k} - \phi^{n_k}(i_{n_k}) ) > 0$, it holds that $t$ is a $\pi/2$-cone time for $Z$ which is in the same direction as the $\pi/2$-cone time $n_k^{-1} i_{n_k}$ for $Z^{n_k}$ for large enough $k$ and in the notation of Definition~\ref{def-cone-time}, we have
+\eqbn
+\left(n_k^{-1} i_{n_k} , \, n_k^{-1} \phi^{n_k}(i_{n_k}) , \, n_k^{-1} \phi^{n_k}_*(i_{n_k}) \right) \rta \left( t , v_Z(t) , u_Z(t) \right) .
+\eqen 
+\label{item-cone-limit-times'}
+\end{enumerate}
+\end{cor}
+\begin{proof}
+We will prove that we can choose a coupling such that a.s.\ $\wh Z^n \rta \wh Z$ and $n^{-1} \iota_n^{a,r}  \rta  \tau^{a,r}$ for each  $(a,r) \in (\mcl Q\cap (-\infty,0)   ) \times  (\mcl Q\cap(0,\infty) )$. It follows as in the proof of Theorem~\ref{thm-cone-limit} that such a coupling also satisfies the other conditions in the statement of the corollary. 
+
+Fix $\zeta \in (0,1)$. For $n\in \BB N$, define
+\alb
+&\ol X^{n,\zeta} :=  \dots \wh X^n_{-2-\lfloor \zeta n \rfloor} \wh X^n_{-1-\lfloor \zeta n \rfloor}    ,\quad   \ul X^{n,\zeta} := \wh X^n_{-\lfloor \zeta n \rfloor} \dots \wh X^n_{0} , \\
+ &\ol Z^\zeta = (\ol U^\zeta , \ol V^\zeta) := (\wh Z - \wh Z(-\zeta))|_{(-\infty,-\zeta]} ,\quad \ul Z^\zeta  = (\ul U^\zeta , \ul V^\zeta)  := \wh Z|_{[-\zeta,0]} , \quad \op{and} \\
+&\ol Z^{n,\zeta} = (\ol U^{n,\zeta}, \ol V^{n,\zeta}) := \left(\wh Z^n - \wh Z^n\left(-\zeta \right) \right)|_{\left(-\infty ,  -\zeta \right]} .
+\ale
+Also let $\wh D_\zeta^n$ be as in the proof of Theorem~\ref{thm-no-burger-conv}, i.e.\ $\wh D_\zeta^n$ is the path defined in the same manner as the path $D$ of~\eqref{eqn-discrete-paths} in Section~\ref{sec-burger-prelim} but with the following modification: if $j\in [-\zeta n,  -1]_{\BB Z}$, $\wh X^n_j = \tb F$, and $-j$ does not have a match in $\mcl R\left(\ul X^{n,\zeta} \right)$, then $\wh D_\zeta^n(-j) - \wh D_\zeta^n(-j+1)$ is equal to zero rather than $( 1,0)$ or $(0, 1)$. Extend $\wh D_\zeta^n$ to $[-\zeta n ,0]$ by linear interpolation. For $t\in [-\zeta,0]$, let 
+$\ul Z^{n,\zeta}(t) = ( \ul U^{n,\zeta}(t) , \ul V^{n,\zeta}(t))  := n^{-1/2} \wh D_\zeta(n t)$. Then $\ul Z^{n,\zeta}$ is determined by $\ul X^{n,\zeta} $.
+
+By Theorem~\ref{thm-no-burger-conv} and the Skorokhod representation theorem, we can find a coupling of the sequence of words $\{ \ul X^{n,\zeta} \}_{n\in\BB N}$ with $\ul Z^\zeta$ such that $\ul Z^{n,\zeta} \rta \ul Z^\zeta$ a.s. 
+For each $n\in\BB N$ and each realization $x$ of $\ul X^{n,\zeta}$, the conditional law of $\ol Z^{\zeta, n}$ given $\{ \ul X^{n,\zeta} =x \}$ is the same as the conditional law of $\dots  X_{-2} X_{-1} $ given the event
+\eqbn
+G_n(x) := \left\{ \text{$\mcl R\left(X(-n +\lfloor \zeta n \rfloor , -1) x   \right)$ contains no burgers}   \right\} .
+\eqen
+By \cite[Theorem 2.5]{shef-burger}, Lemma~\ref{prop-few-F}, and our choice of coupling (see also the proof of Lemma~\ref{prop-Z-cond-limit}), the conditional law of $\ol Z^{n,\zeta}$ given $\ul X^{n,\zeta}$ converges a.s.\ to the conditional law of $\ol Z^\zeta$ given $ \wt G^\zeta(\ul U^\zeta(-\zeta), \ul V^\zeta(-\zeta) )$, with $\wt G^\zeta(\cdot,\cdot)$ as in~\eqref{eqn-tilde-G^s-def}. We note that $\wh\tau_n^{a,r} \wedge (-\zeta)$ (resp. $\wh\tau^{a,r}\wedge (-\zeta)$) is determined by $\ol X^{n,\zeta}$ (resp. $\ol Z^\zeta$), so it follows from Theorem~\ref{thm-cone-limit} and the argument of Lemma~\ref{prop-Z-cond-limit} that in fact the finite dimensional marginals of the joint conditional law given $\ul X^{n,\zeta}$ of 
+\eqbn
+\{\ol Z^{n,\zeta}\} \cup \left\{ \wh\tau_n^{a,r} \wedge (-\zeta) \,:\, (a,r) \in   (\mcl Q\cap (-\infty,0)   ) \times  (\mcl Q\cap(0,\infty) )  \right\}
+\eqen
+converge a.s.\ to the finite dimensional marginals of the joint conditional law given $\wt G^\zeta(\ul U^\zeta(-\zeta), \ul V^\zeta(-\zeta) )$ of 
+\eqbn
+\{\ol Z^{ \zeta}\} \cup \left\{ \wh\tau^{a,r} \wedge (-\zeta) \,:\, (a,r) \in  (\mcl Q\cap (-\infty,0)   ) \times  (\mcl Q\cap(0,\infty) )   \right\} .
+\eqen
+Therefore, finite dimensional marginals of the the joint law of 
+\eqbn
+\{ \wh Z^n\} \cup \left\{ \wh\tau_n^{a,r} \wedge (-\zeta) \,:\, (a,r) \in  (\mcl Q\cap (-\infty,0)   ) \times  (\mcl Q\cap(0,\infty) )   \right\}
+\eqen
+converge to finite dimensional marginals of the the joint law of
+\eqbn
+\{  \wh Z \} \cup \left\{ \wh\tau^{a,r} \wedge (-\zeta) \,:\, (a,r) \in  (\mcl Q\cap (-\infty,0)   ) \times  (\mcl Q\cap(0,\infty) )    \right\} .
+\eqen
+Since $\zeta$ is arbitrary and $|\wh\tau_n^{a,r} \wedge (-\zeta) - \wh\tau_n^{a,r}|  $ and $\wh\tau^{a,r} \wedge (-\zeta) - \wh\tau^{a,r}|$ are each at most $\zeta$, the same holds if we don't truncate at $-\zeta$. 
+
+We now obtain a coupling such that a.s.\ $\wh Z^n \rta \wh Z$ and $n^{-1} \iota_n^{a,r}  \rta  \tau^{a,r}$ for each  $(a,r) \in (\mcl Q\cap (-\infty,0)   ) \times  (\mcl Q\cap(0,\infty) )$ by means of the Skorokhod theorem, and conclude as in the proof of Theorem~\ref{thm-cone-limit}.
+\end{proof}
+
+
+
+
+
+
+
+
+

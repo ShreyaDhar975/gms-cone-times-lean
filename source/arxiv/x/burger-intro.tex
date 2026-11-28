@@ -1,0 +1,326 @@
+\subsection{Overview}
+\label{sec-overview}
+
+A \emph{(critical) Fortuin-Kasteleyn (FK) planar map of size $n\in\BB N$ and parameter $q > 0$} is a pair $(M,S)$ consisting of a planar map $M$ with $n$ edges and a subset $S$ of the set of edges of $M$, sampled with weight $q^{K(S)/2}$ where $K(S)$ is the number of connected components of $S$ plus the number of complementary connected components of $S$. 
+This model is critical in the sense that its partition function has power law decay as $n\rta\infty$ (this is established in the sequel~\cite{gms-burger-local} to the present paper). 
+If $(M,S)$ is a critical FK planar map of size $n$ and parameter $q$, then the conditional law of $S$ given $M$ is that of the uniform measure on edge sets of $M$ weighted by $q^{K(S)/2}$. This law is a special case of the FK cluster model on $M$~\cite{fk-cluster}. The FK model is closely related to the critical $q$-state Potts model~\cite{baxter-potts} for general integer values of $q$; to critical percolation for $q=1$; and to the Ising model for $q = 2$. See e.g.\ \cite{kager-nienhuis-guide, grimmett-fk} for more on the FK model and its relationship to other statistical physics models. 
+  
+The edge set $S$ on $M$ gives rise to a dual edge set $S^*$, consisting of those edges of the dual map $M^*$ which do not cross edges of $S$; and a collection $\mcl L$ of loops on $M$ which form the interfaces between edges of $S$ and $S^*$. Note that $\#\mcl L = K(S)$. 
+The collection of loops $\mcl L$ determines the same information as $S$, so one can equivalently view a critical FK planar map as a random planar map decorated by a collection of loops. 
+
+The critical FK planar map is conjectured to converge in the scaling limit to a \emph{conformal loop ensemble ($\op{CLE}_\kappa$)} with $\kappa \in (4,8)$ satisfying $q = 2 + 2\cos(8\pi/\kappa)$ on top of an independent \emph{Liouville quantum gravity (LQG) surface} with parameter $\gamma = 4/\sqrt{\kappa}$. 
+See~\cite{kager-nienhuis-guide,shef-burger} and the references therein for more details regarding this conjecture. 
+We will not make explicit use of CLE or LQG in this paper, but we briefly recall their definitions (with references) for the interested reader. 
+A $\op{CLE}_\kappa$ is a countable collection of random fractal loops which locally look like Schramm's SLE$_\kappa$ curves~\cite{schramm0,schramm-sle}, which was first introduced in~\cite{shef-cle}. Many of the basic properties of $\op{CLE}_{\kappa}$ for $\kappa \in (4,8)$ are proven in~\cite{ig1,ig2,ig3,ig4} by encoding CLE$_{\kappa}$ by means of a space-filling variant of SLE$_\kappa$ which traces all of the loops. For $\gamma \in (0,2)$, a $\gamma$-LQG surface is, heuristically speaking, the random surface parametrized by a domain $D\subset \BB C$ whose Riemannian metric tensor is $e^{\gamma h} \, dx\otimes dy$, where $h$ is some variant of the Gaussian free field (GFF) on $D$ and $dx\otimes dy$ is the Euclidean metric tensor. This object is not defined rigorously since $h$ is a distribution, not a function. However, one can make rigorous sense of an LQG surface as a random measure space (equipped with the volume form induced by $e^{\gamma h} \, dx\otimes dy$), as is done in~\cite{shef-kpz}. See also~\cite{shef-zipper,wedges,sphere-constructions} for more on this interpretation of LQG surfaces. 
+
+In \cite{shef-burger}, Sheffield introduces a simple inventory accumulation model described by a word $X$ consisting of five different symbols which represent two types of ``burgers" and three types of ``orders"; and constructs a bijection between certain realizations of this model and triples $(M , e_0 , S)$ consisting of a planar map with $n$ edges, an oriented root edge $e_0$, and a set $S$ of edges of $M$. This bijection generalizes a bijection due to Mullin~\cite{mullin-maps} (which is explained in more detail in~\cite{bernardi-maps}) and is equivalent to the construction of~\cite[Section 4]{bernardi-sandpile} if one treats the planar map $M$ as fixed, although the latter is phrased in a different way (see~\cite[Footnote 1]{shef-burger} for an explanation of this equivalence).  
+
+There is a family of probability measures for the inventory accumulation model, indexed by a parameter $p \in (0,1/2)$, with the property that the law of the triple $(M ,e_0, S)$ when the inventory accumulation model is sampled according to the probability measure with parameter $p$ is given by the uniform measure on such triples weighted by $q^{K(S)/2}$, where $q = 4p^2/(1-p)^2$. That is, the law of $(M,e_0,S)$ is that of an FK planar map with a uniformly chosen oriented root edge. As alluded to in \cite[Section 4.2]{shef-burger} and explained in more detail in~\cite{blr-exponents,chen-fk}, there is also an infinite-volume version of the bijection of~\cite{shef-burger} which encodes an infinite-volume limit (in the sense of~\cite{benjamini-schramm-topology}) of finite-volume FK planar maps, which we henceforth refer to as an infinite-volume FK planar map. 
+
+The inventory accumulation model of~\cite{shef-burger} is equivalent to a model on non-Markovian random walks on $\BB Z^2$ with certain marked steps. 
+In \cite[Theorem 2.5]{shef-burger}, it is shown that a random walk which describes the infinite-volume version of the inventory accumulation model converges in the scaling limit to a pair of Brownian motions with correlation depending on $p$. 
+
+In \cite{wedges} (see also \cite{ig4}), it is shown that for $\kappa \in (4,8)$, a whole-plane $\op{CLE}_\kappa$ on top of an independent $4/\sqrt\kappa$-LQG cone (a type of infinite-volume quantum surface) can be encoded by a pair of correlated Brownian motions via a procedure which is directly analogous to the bijection of \cite{shef-burger}. This procedure is called the \emph{peanosphere} (or \emph{mating of trees}) construction. The correlation between this pair of Brownian motions is the same as the correlation between the pair of limiting Brownian motions in \cite[Theorem 2.5]{shef-burger} provided
+\eqb \label{eqn-p-kappa}
+p = \frac{\sqrt{2 + 2\cos (8\pi/\kappa)}}{2 + \sqrt{2 + 2\cos (8\pi/\kappa)}}  , 
+\eqe  
+which is consistent with the conjectured relationship between the FK model and CLE described above. Thus \cite[Theorem 2.5]{shef-burger} can be viewed as a scaling limit result for FK planar maps toward $\op{CLE}_\kappa$ on a quantum cone in a certain topology, namely the one in which two loop-decorated surfaces are close if their corresponding encoding functions are close. However, this topology does not encode all of the information about the FK planar map. Indeed, the non-Markovian walk on $\BB Z^2$ does not encode the FK loops themselves but rather a pair of trees constructed from the loops. 
+
+
+
+In this paper, we will improve on the scaling limit result of \cite{shef-burger} by showing that the times corresponding to FK loops (or ``flexible orders") in the infinite-volume inventory accumulation model converge in the scaling limit to the $\pi/2$-cone times of the correlated Brownian motion (see Theorem~\ref{thm-cone-limit} below for a precise statement). We thus obtain a scaling limit in a topology which encodes all of the information about the FK planar map. The $\pi/2$-cone times of the correlated Brownian motion in the setting of \cite{wedges} encode the $\op{CLE}_\kappa$ loops in a manner which is directly analogous to the encoding of the FK loops in Sheffield's bijection. Hence our results imply the convergence of many interesting functionals of the FK loops to the corresponding functionals of $\op{CLE}_\kappa$ loops on an independent quantum cone. As a particular application, we will obtain the joint scaling limit of the boundary lengths and areas of all of the macroscopic bounded complementary connected components of the FK loops surrounding a fixed edge in an infinite-volume FK planar map (see Theorem~\ref{thm-loop-limit} below). This statement partially answers \cite[Question 13.3]{wedges} in the infinite-volume setting. 
+  
+\begin{figure}[ht!]
+ \begin{center}
+\includegraphics{drawing-models.pdf} 
+\caption{A schematic illustration of the bijections and scaling limit results involved in this paper. The top blue arrow corresponds to Sheffield's~\cite{shef-burger} encoding of critical FK planar maps via the inventory accumulation model. The bottom blue arrow corresponds to the encoding of a CLE-decorated LQG cone via correlated two-dimensional Brownian motion in~\cite{wedges}. The right red arrow corresponds to the scaling limit result for the non-Markovian random walk in~\cite{shef-burger} and our Theorem~\ref{thm-cone-limit}, which gives convergence of the flexible order times in the discrete model to the $\pi/2$-cone times of the correlated Brownian motion. The left arrow corresponds to our Theorem~\ref{thm-loop-limit}, which is deduced from the right arrow and the bijections in the figure. } \label{fig-models}
+\end{center}
+\end{figure} 
+ 
+In the course of proving our main results, we will also prove several other results regarding the model of~\cite{shef-burger} which are of independent interest. We prove tail estimates for the laws of various quantities associated with this model, and in particular show that several such laws have regularly varying tails (see Sections~\ref{sec-reg-var} and~\ref{sec-no-order-reg-var}). We also obtain the scaling limit of the discrete path conditioned on the event that the reduced word contains no burgers, or equivalently the event that this path stays in the first quadrant until a certain time when run backward (Theorem~\ref{thm-no-burger-conv}) and the analogous statement when we instead condition on no orders (Theorem~\ref{thm-no-order-conv}). Scaling limit results for random walks with independent increments conditioned to stay in a cone are obtained in several places in the literature (see \cite{shimura-cone-walk,garbit-cone-walk,dw-cones} and the references therein). Our Theorems~\ref{thm-no-burger-conv} and~\ref{thm-no-order-conv} are analogues of these results for a certain random walk with non-independent increments. 
+
+Although this paper is motivated by the relationship between the inventory accumulation model of~\cite{shef-burger}, FK planar maps, and $\op{CLE}_\kappa$ on a Liouville quantum gravity surface, our proofs use only basic properties of the inventory accumulation model and elementary facts from probability theory, so can be read without any background on SLE or LQG. 
+
+This paper strengthens the topology of the scaling limit result of \cite[Theorem 2.5]{shef-burger}. Ideally, one would like to further strengthen this topology by embedding an FK planar map into the Riemann sphere and showing that the conformal structure of the loops converges in an appropriate sense to that of CLE loops on an independent quantum cone. We expect that proving this convergence is a substantially more difficult problem than proving the convergence statements of this paper. However, our result might serve as an intermediate step in proving such a stronger convergence statement.  See~\cite[Section 10.5]{wedges} for some (largely speculative) ideas regarding the relationship between convergence of the conformal structure of FK loops and the convergence statements proven in \cite{shef-burger} and the present paper. 
+
+Stronger scaling limit results are known in the case of a uniformly chosen random planar map (which corresponds to the special case $p=1/3$ in the framework of~\cite{shef-burger}), without a collection of loops.
+In particular, it is proven in~\cite{legall-uniqueness,miermont-brownian-map} that a uniformly chosen random quadrangulation with $2n$ edges converges in law in the Gromov-Hausdorff topology to a continuum random metric space called the \emph{Brownian map} (see also~\cite{bjm-uniform} for a proof of this result for a uniform planar map). 
+This and similar scaling limit results are proven using a bijective encoding of planar quadrangulations in terms of labelled trees due to Schaefer~\cite{schaeffer-bijection}. Note that the bijection of~\cite{schaeffer-bijection} differs significantly from the bijection of~\cite{shef-burger}, in that the former encodes only a planar map (not a planar map decorated by a collection of edges) and more explicitly describes distances in the map. We refer the reader to the survey articles~\cite{miermont-survey,legall-sphere-survey} and the references therein for more details on uniform random planar maps and their scaling limits. It is shown in~\cite{qle,sphere-constructions,tbm-characterization,lqg-tbm1,lqg-tbm2,lqg-tbm3} that a $\sqrt{8/3}$-LQG cone can be equipped with a metric under which it is isometric to the Brownian plane~\cite{curien-legall-plane}. Hence the above scaling limit results can also be phrased in terms of LQG.
+ 
+We end this subsection by pointing out some related works. 
+This paper is the first of a series of three papers; the other two are~\cite{gms-burger-local,gms-burger-finite}. In~\cite{gms-burger-local}, the authors prove estimates for the probability that a reduced word in the inventory accumulation model of~\cite{shef-burger} contains a \emph{particular} number of symbols of a certain type, prove a related scaling limit result, and compute the exponent for the probability that a word sampled from this model reduces to the empty word. The work~\cite{gms-burger-finite} proves analogues of the scaling limit results of \cite{shef-burger} and of the present paper for the finite-volume version of the model of~\cite{shef-burger} (which encodes a finite-volume FK planar map). 
+
+Shortly before this paper was first posted to the ArXiv, we learned of an independent work~\cite{blr-exponents} which calculates tail exponents for several quantities related to a generic loop on an FK planar map, and which was posted to the ArXiv at the same time as this work. In~\cite{sun-wilson-unicycle}, the third author and D. B. Wilson study unicycle-decorated random planar maps via the bijection of~\cite{shef-burger} and obtain the joint distribution of the length and area of the unicycle in the infinite volume limit. The work~\cite{chen-fk} studies some properties of the infinite-volume FK planar map at the discrete level. The recent work~\cite{gkmw-burger} uses a generalized version of Sheffield's inventory accumulation model to prove a scaling limit result analogous to that of~\cite{shef-burger} for a class of random planar map models which correspond to SLE$_\kappa$-decorated $\gamma$-Liouville quantum gravity surfaces for $\kappa >8$ and $\gamma =4/\sqrt\kappa < \sqrt 2$. 
+ 
+The first author and J. Miller are currently preparing two papers which apply the results of the present paper and its sequels. The paper~\cite{gwynne-miller-cle} will use the scaling limit results of~\cite{shef-burger,gms-burger-local,gms-burger-finite} and the present paper to prove a scaling limit result which can be interpreted as the statement that FK planar maps converge to $\op{CLE}_{\kappa}$ on a Liouville quantum surface viewed modulo an ambient homeomorphism of $\BB C$. The paper~\cite{gwynne-miller-inversion} will use said scaling limit result to prove conformal invariance of whole-plane $\op{CLE}_{\kappa}$ for $\kappa \in (4,8)$ (see~\cite{werner-sphere-cle} for a proof of this statement in the case $\kappa \in (8/3,4]$).
+
+
+\bigskip
+
+\noindent{\bf Acknowledgments}
+We thank Ga\"etan Borot, Jason Miller, and Scott Sheffield for helpful discussions, and Jason Miller for comments on an earlier version of this paper. We thank Nathana\"el Berestycki, Beno\^it Laslier, and Gourab Ray for sharing and discussing their work~\cite{blr-exponents} with us. We thank several anonymous referees for comments on an earlier version of this paper. We thank the Isaac Newton Institute for Mathematical Sciences, Cambridge, for support and hospitality during the Random Geometry programme, where part of this work was completed. The first author was supported by the U.S. Department of Defense via an NDSEG fellowship. The third author was partially supported by NSF grant DMS-1209044. 
+ 
+\subsection{Inventory accumulation model}
+\label{sec-burger-prelim}
+
+
+The main focus of this paper will be the inventory accumulation model first introduced by Sheffield~\cite{shef-burger}, which we describe in this section. The notation introduced in this section will remain fixed throughout the remainder of the paper. 
+
+Let $\Theta$ be the collection of symbols $\{\tc{H} , \tc{C} , \tb{H} , \tb{C} , \tb{F}\}$. We can think of these symbols as representing, respectively, a hamburger, a cheeseburger, a hamburger order, a cheeseburger order, and a flexible order. We view $\Theta$ as the generating set of a semigroup, which consists of the set of all finite words consisting of elements of $\Theta$, modulo the relations
+\eqb \label{eqn-theta-ful}
+\tc C \tb C = \tc H \tb H = \tc C \tb F = \tc H \tb F = \emptyset \qquad \text{(order fulfilment)}
+\eqe
+and
+\eqb\label{eqn-theta-com}
+\tc C \tb H = \tb H \tc C ,\qquad \tc H \tb C = \tb C \tc H \qquad \text{(commutativity).}
+\eqe 
+Given a word $x$ consisting of elements of $\Theta$, we denote by $\mathcal R(x)$ the word reduced modulo the above relations, with all burgers to the right of all orders. For example,
+\eqbn
+\mcl R\left( \tc H \tc C \tb H \tb F \tc H  \tb C  \right)  = \tb C \tc H .
+\eqen
+ In the burger interpretation, $\mcl R(x)$ represents the burgers which remain after all orders have been fulfilled along with the unfulfilled orders. We also write $|x|$ for the number of symbols in $x$ (regardless of whether or not $x$ is reduced). 
+
+For $p\in [0,1]$ (in this paper we will in fact typically take $p\in (0,1/2)$, for reasons which will become apparent just below), we define a probability measure on $\Theta$ by 
+\eqb \label{eqn-theta-prob}
+\BB P\left(\tc{H}\right) = \BB P\left(     \tc{C} \right) = \frac14 ,\quad  \BB P\left( \tb{H} \right) = \BB P\left( \tb{C} \right) = \frac{1-p}{4} ,\quad \BB P\left(\tb{F} \right) =  \frac{p}{2} .
+\eqe 
+Let $X = \dots X_{-1} X_0 X_1 \dots$ be an infinite word with each symbol sampled independently according to the probabilities~\eqref{eqn-theta-prob}. For $a \leq b\in \BB R$, we set 
+\eqb \label{eqn-X(a,b)}
+X(a,b) := \mcl R\left(X_{\lfloor a\rfloor} \dots X_{\lfloor b\rfloor} \right) .
+\eqe 
+
+
+\begin{remark}
+There is an explicit bijection between words $x$ consisting of elements of $\Theta$ with $|x| = 2n$ and $\mcl R(x) = \emptyset$; and triples $(M,e_0,S)$, where $M$ is a planar map with $n$ edges, $e_0$ is an oriented root edge, and $S$ is a set of edges of $M$ \cite[Section~4.1]{shef-burger}. 
+If $\dot X$ is a random word sampled according to the law of $X_1\dots X_{2n}$ (as above) with $p\in (0,1/2)$, conditioned on the event that $X(1,2n) =\emptyset$, then the law of the corresponding triple $(M,e_0, S)$ is that of a rooted FK planar map, as defined in Section~\ref{sec-overview}, with parameter $q = \frac{4p^2}{(1-p)^2}$. 
+
+As alluded to in \cite[Section~4.2]{shef-burger} and explained more explicitly in~\cite{blr-exponents,chen-fk}, the unconditioned word $X$ corresponds to an infinite-volume limit of FK planar maps decorated by FK loops via an infinite-volume version of Sheffield's bijection. In this paper we focus on the infinite-volume case, and we will review the bijection in this case in Section~\ref{sec-burger-bijection}.   
+\end{remark}
+ 
+By \cite[Proposition 2.2]{shef-burger}, it is a.s.\ the case that each symbol $X_i$ in the word $X$ has a unique match which cancels it out in the reduced word (i.e.\ burgers are matched to orders and orders matched to burgers). Heuristically, the reduced word $X(-\infty,\infty)$ is a.s.\ empty. 
+
+\begin{notation}\label{def-match-function}
+For $i \in \BB Z$ we write $\phi(i)$ for the index of the match of $X_i$. 
+We also write $\phi_*(i)$ for the index of the match of the rightmost order in $X(\phi(i) , i)$, or $\phi_*(i) = \phi(i)$ if $X(\phi(i) , i)$ contains no orders. 
+\end{notation}
+  
+
+\begin{notation} \label{def-theta-count}
+For $\theta\in \Theta$ and a word $x$ consisting of elements of $\Theta$, we write $\mcl N_{\theta}(x)$ for the number of $\theta$-symbols in $x$. We also let
+\alb 
+&d(x)  := \mcl N_{\tc H}(x) - \mcl N_{\tb H}(x ) ,\quad
+d^*(x)  := \mcl N_{\tc C}(x) - \mcl N_{\tb C}(x)  ,\quad 
+ D(x)  := \left(d(W) , d^*(x)\right) .
+\ale
+\end{notation}
+
+The reason for the notation $d$ and $d^*$ is that these functions (applied to segments of the word $Y$ defined just below) give the distances to the root edge in the tree and dual tree obtained from the primal and dual edge sets in Sheffield's bijection; see Section~\ref{sec-burger-bijection}. 
+
+For $i\in\BB Z$, we define $Y_i = X_i$ if $X_i \in \{\tc{H} , \tc{C} , \tb{H} ,  \tb{C}\}$; $Y_i = \tb{H}$ if $X_i = \tb F$ and $X_{\phi(i)} = \tc{H}$; and $Y_i = \tb{C}$ if $X_i = \tb F$ and $X_{\phi(i)} = \tc{C}$. For $a\leq b \in \BB R$, define $Y(a,b)$ as in~\eqref{eqn-X(a,b)} with $Y$ in place of $X$.  
+ 
+Let $d(0) = 0$. For $n \in \BB N$, define $d(n) = d(Y(1,n))$ and $d(-n) = -d(Y( -n+1 , 0))$. Define $d^*(n)$ for $n\in\BB Z$ similarly and extend each of these functions from $\BB Z$ to $\BB R$ by linear interpolation. 
+
+\begin{remark} \label{remark-minus-sign}
+Note that we have inserted a minus sign in the definition of $d(n)$ and $d^*(n)$ when $n < 0$. This is done so that $d(\cdot) \eqD d(\cdot + n) - d(n)$ for each $n\in\BB Z$ and similarly for $d^*$. 
+\end{remark}
+
+For $t\in\BB R$, let
+\eqb \label{eqn-discrete-paths}
+  D(t) := (d(t) , d^*(t)) .
+\eqe  
+For $n\in\BB N$ and $t\in \BB R$, let 
+\eqb \label{eqn-Z^n-def}
+U^n(t) := n^{-1/2} d (n t) ,\quad V^n(t) := n^{-1/2} d^*(n  t) , \quad Z^n(t) := (U^n(t) , V^n(t)) .
+\eqe 
+For $p \in [0,1/2)$, we also let $Z= (U,V)$ be a two-sided two-dimensional Brownian motion with $Z(0) = 0$ and variances and covariances at each time $t\in \BB R$ given by 
+\eqb \label{eqn-bm-cov}
+\op{Var}(U(t) ) = \frac{1-p}{2} |t| \quad \op{Var}(V(t)) = \frac{1-p}{2} |t| \quad \op{Cov}(U(t) , V(t) ) = \frac{p}{2} |t| .
+\eqe
+It is shown in \cite[Theorem 2.5]{shef-burger} that as $n\rta \infty$, the random paths $U^n + V^n$ and $U^n - V^n$ converge in law in the topology of uniform convergence on compacts to a pair of independent Brownian motions, with respective variances 1 and $(1-2p)\vee 0$. The following result is an immediate consequence. 
+
+\begin{thm}[Sheffield] \label{prop-burger-limit}
+For $p \in (0,1/2)$, the random paths $Z^n$ defined in~\eqref{eqn-Z^n-def} converge in law in the topology of uniform convergence on compacts to the random path $Z$ of~\eqref{eqn-bm-cov}. 
+\end{thm}
+  
+ 
+Throughout the remainder of this paper, we fix $p \in (0,1/2)$ and do not make dependence on $p$ explicit.  
+ 
+\subsection{Cone times}
+\label{sec-cone-times}
+ 
+The first main result of this paper is Theorem~\ref{thm-cone-limit} below, which says that the times for which $X_i = \tb F$ converge under a suitable scaling limit to the \emph{$\pi/2$-cone times} of $Z$, defined as follows.
+
+\begin{defn}\label{def-cone-time}
+A time $t$ is called a \emph{(weak) $\pi/2$-cone time} for a function $Z = (U,V) : \BB R \rta \BB R^2$ if there exists $t'< t$ such that $U(s) \geq U(t)$ and $V(s) \geq V(t)$ for $s\in [t'   , t ]$. Equivalently, $Z([t'   , t ])$ is contained in the cone $Z_{t } + \{z\in \BB C : \op{arg} z \in [0,\pi/2]\}$. We write $  v_Z(t)$ for the infimum of the times $t'$ for which this condition is satisfied, i.e. $  v_Z(t)$ is the last entrance time of the cone before $t$. We say that $t$ is a \emph{left (resp. right) $\pi/2$-cone time} if $V_t = V(v_Z(t))$ (resp. $U(t) = U(v_Z(t))$). Two $\pi/2$-cone times for $Z$ are said to be in the \emph{same direction} if they are both left or both right $\pi/2$-cone times, and in the \emph{opposite direction} otherwise. For a $\pi/2$-cone time $t$, we write $ u_Z(t)$ for the supremum of the times $t^* < t$ such that
+\eqbn
+\inf_{s\in [t^* , t]} U(s)  < U(t ) \quad \op{and} \quad \inf_{s\in [t^* , t]} V(s)  < V(t)  .
+\eqen
+That is, $ u_Z(t)$ is the last time before $t$ that $Z$ crosses the boundary line of the cone which it does not cross at time $ v_Z(t)$.  
+\end{defn} 
+
+\begin{figure}[ht!]
+ \begin{center}
+\includegraphics{drawing-cone-time-burger.pdf} 
+\caption{An illustration of a left $\pi/2$-cone time $t$ for a path $Z = (U,V)$. The set $Z([  u_Z(t) , v_Z (t)])$ is shown in red. The set $Z([  v_Z(t) , t])$ is shown in green. We note that we may have $V(u_Z(t)) < V(t)$ (as shown in the figure) or $V(u_Z(t)) \geq V(t)$. } \label{fig-cone-time}
+\end{center}
+\end{figure}
+   
+
+See Figure~\ref{fig-cone-time} for an illustration of Definition~\ref{def-cone-time}. The reader may easily check that if $i \in \BB Z$ is such that $X_i = \tb F$ and $i-\phi(i) \geq 2$, then $i/n$ and $(i-1)/n$ are both (weak) $\pi/2$-cone times for $Z^n$. Using Notation~\ref{def-match-function}, $v_{Z^n}((i-1)/n) = \phi(i)/n$ and $u_{Z^n}((i-1)/n)$ is equal to $n^{-1}$ times the largest $j < i$ for which $X(j , i)$ contains a burger of the type opposite $X_{\phi(i)}$. 
+Equivalently, $u_{Z^n}((i-1)/n)$ is $n^{-1}$ times the largest $j < \phi_*(i)$ for which $X(j , \phi_*(i))$ contains a burger of the type opposite $X_{\phi(i)}$.
+If $|X(\phi(i) , i) | \geq 1$, the direction of these $\pi/2$-cone times are determined by what type of burger $X_{\phi(i)}$ is. 
+ 
+
+A positively correlated Brownian motion a.s.\ has an uncountable fractal set of $\pi/2$-cone times~\cite{shimura-cone, evans-cone}. There is a substantial literature concerning cone times of Brownian motion; we refer the reader to~\cite[Sections 3 and 4]{legall-bm-notes}, \cite[Section 10.4]{peres-bm}, and the references therein for more on this topic. 
+ 
+Our first main result states that the $\tb F$-times for $X$, re-scaled by $n^{-1}$, converge to the $\pi/2$-cone times of $Z$. One needs to be careful about the precise sense in which this convergence occurs. Indeed, there are uncountably many $\pi/2$-cone times for $Z$, but only countably many times for which $X_i = \tb F$. To get around this issue, we prove convergence of several large but countable sets of distinguished $\pi/2$-cone times which are dense enough to approximate most interesting functionals of the set of $\pi/2$-cone times for $Z$. One such set is defined as follows. 
+
+\begin{defn}\label{def-maximal}
+A $\pi/2$-cone time for a path $Z$ is called a \emph{maximal $\pi/2$-cone time} in an (open or closed) interval $I\subset \BB R$ if $[ v_Z(t) , t] \subset I$ and there is no $\pi/2$-cone time $t'$ for $Z$ such that $[v_Z(t') , t']\subset I$ and $[ v_Z(t) , t] \subset (v_Z(t') , t')$. An integer $i\in \BB Z$ is called a \emph{maximal flexible order time} in an interval $I\subset \BB R$ if $X_i = \tb F$, $[\phi(i) ,  i]_{\BB Z} \subset I$, and there is no $i' \in \BB Z$ with $X_{i'} = \tb F$, $[\phi(i) ,   i]_{\BB Z} \subset ( \phi(i')  , i')_{\BB Z}$, and $[\phi(i') , i']_{\BB Z} \subset I$. 
+\end{defn}
+
+
+\begin{thm} \label{thm-cone-limit}
+Let $Z$ be a correlated Brownian motion as in~\eqref{eqn-bm-cov}. Fix a countable dense set $\mcl Q\subset \BB R$. There is a coupling of countably many instances $\{ X^n \}_{n\in\BB N}$ of the infinite word $X$ described in Section~\ref{sec-burger-prelim} with $Z$ such that when $Z^n$, $\phi^n$, and $\phi_*^n$ are defined as in~\eqref{eqn-Z^n-def} and Notation~\ref{def-match-function}, respectively, with $X^n$ in place of $X$, the following holds a.s.  
+\begin{enumerate}
+\item $Z^n \rta Z$ uniformly on compacts. \label{item-cone-limit-Z} 
+\item Suppose given a bounded open interval $I \subset \BB R$ with endpoints in $\mcl Q$ and $a \in I \cap \mcl Q$. Let $t$ be the maximal (Definition~\ref{def-maximal}) $\pi/2$-cone time for $Z$ in $I$ with $a\in [ v_Z(t),t]$. For $n\in\BB N$, let $i_n$ be the maximal flexible order time (with respect to $X^n$) $i$ in $n I$ with $a n \in [\phi^n(i)   , i ]$ (or $i_n = \lfloor a n \rfloor$ if no such $i$ exists); and let $t_n := n^{-1} i_n$. Then $t_n \rta t$. \label{item-cone-limit-maximal}
+\item For $r  > 0$ and $a\in \BB R$, let $\tau^{a,r}$ be the smallest $\pi/2$-cone time $t$ for $Z$ such that $t\geq a$ and $t - v_Z(t) \geq r$. For $n\in\BB N$, let $\iota_n^{a,r}$ be the smallest $i\in\BB Z$ such that $X^n_i = \tb F$, $i \geq a n$, and $i - \phi^n(i) \geq r n - 1$ (or $\iota_n^{a,r} =\infty$ if no such $i$ exists); and let $\tau_n^{a,r} := n^{-1} \iota_n^{a,r}$. Then $\tau_n^{a,r} \rta \tau^{a,r}$ for each $(a,r) \in \mcl Q\times (\mcl Q\cap (0,\infty))$. \label{item-cone-limit-stopping}
+\item For each sequence of positive integers $n_k \rta \infty$ and each sequence $\{i_{n_k} \}_{k\in\BB N}$ such that $X^{n_k}_{i_{n_k}} = \tb F$ for each $k\in\BB N$, $n_k^{-1} i_{n_k} \rta t \in \BB R$, and $\liminf_{k\rta\infty} (i_{n_k} - \phi^{n_k}(i_{n_k}) ) > 0$, it holds that $t$ is a $\pi/2$-cone time for $Z$ which is in the same direction as the $\pi/2$-cone time $n_k^{-1} i_{n_k}$ for $Z^{n_k}$ for large enough $k$ and in the notation of Definition~\ref{def-cone-time}, 
+\eqbn
+\left(n_k^{-1} i_{n_k} , \, n_k^{-1} \phi^{n_k}(i_{n_k}) , \, n_k^{-1} \phi^{n_k}_*(i_{n_k}) \right) \rta \left( t , v_Z(t) , u_Z(t) \right) .
+\eqen
+\label{item-cone-limit-times}
+\end{enumerate}
+\end{thm}
+
+We also prove a variant of Theorem~\ref{thm-cone-limit} in which we condition on the event that $X(-n,-1)$ contains no burgers; see Corollary~\ref{prop-cone-limit-no-burger} below. Furthermore, we can choose the coupling of Theorem~\ref{thm-cone-limit} in such a way that the statements of the theorem also hold with a certain class of times $i$ in place of $\tb F$-times; and $\pi/2$-cone times for the time reversal of $Z$ in place of $\pi/2$-cone times for $Z$. See Theorem~\ref{thm-cone-limit-forward} in Appendix~\ref{sec-no-order}. In the setting of \cite[Theorem 1.13]{wedges}, $\pi/2$-cone times for the time reversal of $Z$ correspond to ``local cut times" of the space-filling $\op{SLE}_\kappa$ curve (see the proof of \cite[Lemma 12.4]{wedges}). 
+ 
+The main difficulty in the proof of Theorem~\ref{thm-cone-limit} is showing that there in fact exist ``macroscopic $\tb F$-excursions" in the discrete model with high probability when $n$ is large. More precisely, 
+ 
+\begin{prop} \label{prop-late-F}
+For $\delta >0$ and $n\in\BB N$, let $\mcl E_n(\delta)$ be the event that there is an $i\in \{\lfloor \delta n \rfloor ,\dots,n\}$ such that $X_i = \tb F$ and $\phi(i) \leq 0$. Then 
+\eqbn
+\lim_{\delta\rta 0} \liminf_{n\rta\infty} \BB P\left(\mcl E_n(\delta)\right) = 1. 
+\eqen
+\end{prop}
+
+We will prove Proposition~\ref{prop-late-F} in Section~\ref{sec-reg-var}, via an argument which requires most of the results of Sections~\ref{sec-prob-estimates},~\ref{sec-F-reg}, and~\ref{sec-no-burger}.
+Proposition~\ref{prop-late-F} is not obvious from the results of \cite{shef-burger}. At first glance, it may appear that one should be able to obtain large $\tb F$-excursions in the discrete model by applying \cite[Theorem 2.5]{shef-burger} and considering times $t$ which are ``close" to being $\pi/2$-cone times for $Z^n$. However, this line of reasoning only yields times $t$ at which $U^n(t) \leq U^n(s) + \ep$ and $V^n(t) \leq V^n(s) + \ep$ for each $s \in [t',t]$ for some $t' < t$. One still needs Proposition~\ref{prop-late-F} or something similar to clear out the remaining $\ep n^{1/2}$ burgers on the stack at time $\lfloor t n \rfloor$ and produce an actual $\tb F$-excursion. Said differently, the $\pi/2$-cone times of a path do not depend continuously on the path in the uniform topology.  
+
+
+\subsection{Implications for critical FK planar maps}
+\label{sec-loop-result}
+
+
+\subsubsection{Area, boundary length, and complementary connected components}
+\label{sec-quasi}
+
+
+Let $(M , e_0 , S)$ be an infinite-volume critical FK planar map, i.e.\ the object encoded by the bi-infinite word $X$ of Section~\ref{sec-burger-prelim} via Sheffield's bijection, and let $\mcl L$ be the set of FK loops on $M$. 
+Theorem~\ref{thm-cone-limit} implies scaling limit statements for various quantities associated with $\mcl L$. The reason for this is that one can explicitly describe many such quantities in terms of the $\tb F$-times for the corresponding word $X$. To illustrate this idea, in this paper we will obtain the scaling limit of the areas and boundary lengths of the bounded complementary connected components of macroscopic FK loops. Scaling limit statements for other functionals of the FK loops, such as the intersections and self intersections of loops, will be proven in both the infinite-volume and finite-volume settings in the subsequent works~\cite{gms-burger-local,gms-burger-finite,gwynne-miller-cle}. 
+
+To state our result formally, we first need to introduce some terminology. 
+Let $M^*$ be the dual map of $M$ and let $Q = Q(M)$ be the graph whose vertex set is the union of the vertex sets of $M$ and $M^*$ (i.e.\ the set of vertices and faces of $M$), with two such vertices joined by an edge if and only if they correspond to a face of $M$ and a vertex incident to that face. Note that $Q$ is a quadrangulation and that each face of $Q$ is bisected by an edge of $M$ and an edge of $M^*$. We define the \emph{root edge} of $Q$ to be the edge $\BB e_0$ of $Q$ with the same initial vertex as $e_0$ and which is the next edge clockwise (among all edges of $M$ and $Q$ that start at that endpoint) from $e_0$.  
+Let $S^*$ be the set of edges of $M^*$ which do not cross edges of $S$, so that each face of $Q$ is bisected by either an edge of $S$ or an edge of $S^*$, but not both. 
+We view loops in $\mcl L$ as cyclically ordered sets of edges of $Q$ which separate connected components of $S$ and $S^*$. 
+ 
+ 
+\begin{defn} \label{def-discrete-length}
+For a set of edges $U\subset Q$, the \emph{discrete area} of $U$, denoted by $\op{Area}(U)$, is the number of edges in $U$. For a set of edges $A\subset S\cup S^*$, the \emph{discrete length} of $A$, denoted by $\op{Len}(A)$, is the number of edges in $A$. 
+\end{defn}
+
+
+\begin{defn} \label{def-discrete-bdy}
+Suppose $C $ is a simple cycle in $S$ (resp. $S^*$) and $U$ is the set of edges of $Q$ disconnected from $\infty$ by $C$. We write $C:= \partial U$.
+\end{defn}
+ 
+\begin{defn} \label{def-fk-component}
+Let $\ell \in \mcl L$ be an FK loop. Let $A$ and $A^*$ be the clusters of edges in $S$ and $S^*$ which are separated by $\ell$ (so that $A$ and $A^*$ are connected). A \emph{primal (resp. dual) complementary connected component} of $\ell$ is a set of edges $U\subset Q$ such that the following is true. There exists a simple cycle $C$ of $S$ (resp. $S^*$) which is contained in $A$ (resp. $A^*$) such that $U$ is the set of edges of $Q$ disconnected from $\ell$ by $C$; and there is no set $U'$ of edges of $Q$ satisfying the above property which properly contains $U$.  
+\end{defn}
+
+See Figure~\ref{fig-loop-component} for an illustration of Definition~\ref{def-fk-component}. 
+
+
+\begin{figure}[ht!]
+ \begin{center}
+\includegraphics[scale=1.1]{drawing-loop-component.pdf} 
+\caption{A subset of the quadrangulation $Q$ (black) and the edge sets $S$ and $S^*$ (red and blue) together with an FK loop (green) separating a primal cluster and a dual cluster. Primal (resp. dual) complementary connected components of the loop are shown in pink (resp. light blue). Other FK loops are not shown. } \label{fig-loop-component}
+\end{center}
+\end{figure}
+
+   
+
+\subsubsection{Statement of the scaling limit result} 
+\label{sec-loop-limit}
+
+Suppose we have coupled the sequence of words $\{X^n\}_{n\in\BB N}$ with the correlated two-dimensional Brownian motion $Z$ of~\eqref{eqn-bm-cov} in such a way that the conclusion of Theorem~\ref{thm-cone-limit} holds. 
+For $n\in\BB N$, let $(M^n , e_0^n , S^n)$ be the infinite-volume critical FK planar map corresponding to $X^n$ under Sheffield's bijection. Also let $\mcl L^n$ be the corresponding set of FK loops. Let $\{\ell_j^n\}_{j\in\BB N}$ be the sequence of loops in $\mcl L^n$ which surround the root edge $e_0^n$. For $j\in\BB N$, let $U_{j,1}^n , \dots , U_{j,N_j}^n$ be the bounded complementary connected components of $\ell_j^n$, in order of decreasing area (with ties broken in some arbitrary manner). Let $M_j^{n,\infty}$ be the set of edges of $Q$ which are disconnected from $\infty$ by $\ell_j^n$ (including the edges on $\ell_j^n$). Also let $M_j^{n,\op{in}}$ be the set of edges of the quadrangulation $Q^n$ corresponding to $M^n$ which are surrounded by $\ell_j^n$ (including the edges on $\ell_j^n$). In other words, if $\ell_j^n$ surrounds a primal (resp. dual) cluster, then $M_j^{n,\op{in}}$ is obtained from $M_j^{n,\infty}$ by removing the dual (resp. primal) complementary connected components of $\ell_j^n$. 
+ 
+Let $\{\sigma_j\}_{j\in\BB Z}$ be the ordered sequence of $\pi/2$-cone times (Definition~\ref{def-cone-time}) for $Z$ such that the following is true. We have $v_Z(\sigma_j) < 0 < \sigma_j$ and the largest $\pi/2$-cone time $t$ for $Z$ with $t < \sigma_j$ is in the opposite direction from $\sigma_j$. Also let $\Sigma_j$ be the set of maximal (Definition~\ref{def-maximal}) $\pi/2$-cone times $t$ for $Z$ in the interval $[v_Z(\sigma_j) ,\sigma_j]$ for which $u_Z(t) \geq v_Z(\sigma_j)$. Let $\Sigma_j^{\op{in}}$ be the set of $t\in \Sigma_j$ which are in the same direction as $\sigma_j$. Let $\{s_{j,k}\}_{k\in\BB N}$ be the elements of $\Sigma_j$, ordered so that $s_{j,k} - v_Z(s_{j,k})  > s_{j,k+1} - v_Z(s_{j,k+1})$ for each $k\in\BB N$. 
+
+\begin{thm} \label{thm-loop-limit}
+In the setting described just above (for any choice of coupling as in Theorem~\ref{thm-cone-limit}), the following is true almost surely. There is a random sequence of integers $\{b^n\}_{n \in \BB N}$ (the \emph{index shift}) such that for each $j,k\in\BB N$, we have (in the notation of Definitions~\ref{def-discrete-length} and~\ref{def-discrete-bdy}) 
+\eqb \label{eqn-component-conv}
+n^{-1} \op{Area} \left( U_{j + b^n , k}^n \right) \rta s_{j,k} - v_Z(s_{j,k}) \quad \op{and} \quad n^{-1/2} \op{Len} \left( \bdy U_{j + b^n , k}^n \right) \rta |Z_{v_Z(s_{j,k})} - Z_{s_{j,k}}|  .
+\eqe 
+Furthermore, for each $j\in\BB N$ we have
+\eqb \label{eqn-full-conv}
+n^{-1} \op{Area} \left( M_{j+b^n}^{n,\infty} \right) \rta  \sum_{t\in \Sigma_j} (t-v_Z(t)) .
+\eqe 
+and
+\eqb \label{eqn-in-conv}
+n^{-1} \op{Area} \left( M_{j+b^n}^{n,\op{in}} \right) \rta  \sum_{t\in \Sigma_j^{\op{in}} } (t-v_Z(t)) .
+\eqe 
+\end{thm}
+
+The reason why we need the index shift $b^n$ in Theorem~\ref{thm-loop-limit} is that the FK loops surrounding the root edge in an FK planar map are naturally indexed by $\BB N$ (i.e., there is a smallest such loop) whereas the limiting times $\sigma_j$ are naturally indexed by $\BB Z$ (since a.s.\ there are infinitely many $\pi/2$-cone intervals for $Z$ surrounding 0). The shift $b^n$ can be chosen explicitly in several equivalent ways. For example, we can let $j_*^n$ for $n\in\BB N$ be the smallest $j\in\BB N$ for which the complementary connected component containing the root edge of the loop $\ell_j^n$ surrounding 0 has area at least $n$, let $j_*$ be the smallest $j\in\BB Z$ for which the maximal $\pi/2$-cone interval for $Z$ in $(v_Z(\sigma_j) , \sigma_j)$ which contains 0 has length at least 1, and let $b^n =  j_* - j_*^n $. 
+ 
+Theorem~\ref{thm-loop-limit} will turn out to be a straightforward consequence of Theorem~\ref{thm-cone-limit}, once we have written down descriptions of the FK loops surrounding $\BB e_0$ and their complementary connected components in terms of the word $X$ (see Section~\ref{sec-fk-planar-map}).  
+By re-rooting invariance of the planar maps $(M^n , e_0^n , S^n)$ (which is equivalent to translation invariance of the word $X$) and since the coupling of Theorem~\ref{thm-cone-limit} does not depend on the choice of root edge, Theorem~\ref{thm-loop-limit} immediately implies a joint scaling limit result for the sequences of FK loops surrounding countably many marked edges simultaneously.  
+
+Note that Theorem~\ref{thm-loop-limit} does not include a scaling limit statement for the boundary length of the unbounded complementary connected components of FK loops. The description of this outer boundary length in terms of Sheffield's bijection is somewhat more complicated than that of the boundary lengths of the bounded complementary connected components (see Lemma~\ref{prop-discrete-outer} below), and proving that it converges requires estimates which are outside the scope of this paper. A scaling limit statement for the outer boundary lengths of FK loops will be proven in~\cite{gwynne-miller-cle}.
+
+\begin{remark}
+In this remark we explain how Theorem~\ref{thm-loop-limit} can be interpreted as a scaling limit result for FK loops toward a conformal loop ensemble on an independent Liouville quantum gravity cone.
+It is not hard to see from the peanosphere construction of~\cite{wedges} together with some basic properties of CLE~\cite{shef-cle} and the LQG measure~\cite{shef-kpz} that the following is true. Let $\kappa $ be as in~\eqref{eqn-p-kappa} and let $\gamma = 4/\sqrt\kappa$. Let $(\mcl C , \Gamma)$ be the $\gamma$-LQG cone and independent CLE$_{\kappa }$ encoded by $Z$ as in~\cite[Theorems 1.13 and 1.14]{wedges}. Then the times $\sigma_j$ for $j\in\BB Z$ are in one-to-one correspondence with the CLE loops in $\Gamma$ surrounding the origin. Furthermore, for $j\in\BB Z$ the set $ \Sigma_j$ is in one-to-one correspondence with the set of bounded complementary connected components of the loop corresponding to $\sigma_j$. For $t\in \Sigma_j$, the quantum area and quantum boundary length of the corresponding complementary connected component are given by $t  - v_Z(t)$ and $|Z_{v_Z(t)} - Z_{t }|  $, respectively. Furthermore, $\Sigma_j^{\op{in}}$ corresponds to the set of complementary connected components which are surrounded by the loop. The proofs of these statements are straightforward once one has the results of~\cite{wedges} (essentially, these proofs are an exact continuum analogue of the descriptions of FK loops in terms of the inventory accumulation model found in Section~\ref{sec-fk-planar-map}). However, since we do not work directly with CLE or LQG here, these proofs are outside the scope of the present paper and will be given in~\cite{gwynne-miller-cle}. 
+\end{remark}
+
+
+
+
+\subsection{Basic notation}
+
+Throughout the remainder of the paper, we will use the following notation. 
+
+\begin{notation} \label{def-discrete-intervals}
+For $a < b \in \BB R$, we define the discrete intervals $[a,b]_{\BB Z} := [a, b]\cap \BB Z$ and $(a,b)_{\BB Z} := (a,b)\cap \BB Z$. 
+\end{notation}
+
+
+\begin{notation}\label{def-asymp}
+If $a$ and $b$ are two quantities, we write $a\preceq b$ (resp. $a \succeq b$) if there is a constant $C$ (independent of the parameters of interest) such that $a \leq C b$ (resp. $a \geq C b$). We write $a \asymp b$ if $a\preceq b$ and $a \succeq b$. 
+\end{notation}
+
+\begin{notation} \label{def-o-notation}
+If $a$ and $b$ are two quantities which depend on a parameter $x$, we write $a = o_x(b)$ (resp. $a = O_x(b)$) if $a/b \rta 0$ (resp. $a/b$ remains bounded) as $x \rta 0$ (or as $x\rta\infty$, depending on context). We write $a = o_x^\infty(b)$ if $a = o_x(b^s)$ for each $s \in\BB R$. 
+\end{notation}
+
+Unless otherwise stated, all implicit constants in $\asymp, \preceq$, and $\succeq$ and $O_x(\cdot)$ and $o_x(\cdot)$ errors involved in the proof of a result are required to satisfy the same dependencies as described in the statement of said result.
+
+
+
+
+
+
+\subsection{Outline}
+The remainder of this paper is structured as follows. In Section~\ref{sec-fk-planar-map}, we assume Theorem~\ref{thm-cone-limit} and use it together with some elementary facts about Sheffield's bijection to deduce Theorem~\ref{thm-loop-limit}.
+
+The remaining sections will be devoted to the proof of Theorem~\ref{thm-cone-limit}, which will require a number of estimates for the inventory accumulation model of~\cite{shef-burger}. 
+In Section~\ref{sec-prob-estimates}, we prove a variety of probabilistic estimates related to this model. These include some estimates for Brownian motion, lower bounds for the probabilities of several rare events associated with the word $X$, and an upper bound for the number of flexible orders remaining on the stack at a given time which improves on~\cite[Lemma 3.7]{shef-burger}. 
+
+In Section~\ref{sec-F-reg}, we prove a regularity result for the conditional law of the path $Z^n$ given that the word $X(-n,-1)$ contains no burgers. In Section~\ref{sec-no-burger}, we use said regularity result to prove convergence in the scaling limit of the conditional law of $Z^n|_{[-1,0]}$ given that $X(-n,-1)$ has no burgers (equivalently that $Z^n|_{[-1,0]}$ stays in the first quadrant) to the law of a correlated Brownian motion conditioned to stay in the first quadrant. In Section~\ref{sec-cone-conv}, we use the scaling limit result of Section~\ref{sec-no-burger} to obtain that a certain stopping time associated with the word $X$ has a regularly varying tail, deduce Proposition~\ref{prop-late-F} from this fact, and then deduce Theorem~\ref{thm-cone-limit} from Proposition~\ref{prop-late-F}. 
+
+In Appendix~\ref{sec-no-order}, we will record analogues of some of the results of the paper when we consider words with no orders, rather than no burgers. These results are not needed for the proof of Theorems~\ref{thm-cone-limit} or~\ref{thm-loop-limit}, but are included for the sake of completeness and will be used in the subsequent papers~\cite{gms-burger-local,gms-burger-finite}.
+
+For the convenience of the reader, we include an index of commonly used symbols in Appendix~\ref{sec-index}, along with the locations in the paper where they are first defined.
