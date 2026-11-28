@@ -24,9 +24,11 @@ Proved (no `sorry`):
 Findings:
 * **Lemma `prop-cone-conv` (u_Z convergence) has a gap.** The last step of the proof derives
   u = u_Z(t) from "U(s) ≥ U(t) on [u, t]", which only gives u_Z(t) ≤ u. The reverse needs U to
-  go strictly below U(t) just before u. Hypotheses 1–3 do not exclude a path touching the level
-  U(t) at some u > u_Z(t) without crossing; a small dip in Zⁿ near u then gives u_{Zⁿ}(t) → u ≠ u_Z(t).
-  Brownian motion a.s. has no such touching, so `thm-cone-limit` is unaffected. Plan: add the
+  go strictly below U(t) just before u, which the limit only gives as U ≤ U(t). It is not clear
+  that hypotheses 1–3 exclude a path that touches the level U(t) at some u > u_Z(t) without
+  crossing (then a small dip in Zⁿ near u would give u_{Zⁿ}(t) → u ≠ u_Z(t)); no counterexample
+  satisfying 1–3 has been constructed, so this is a gap in the proof, not a confirmed false
+  statement. Brownian motion a.s. has no such touching, so `thm-cone-limit` is unaffected. Plan: add the
   hypothesis "Z has no local extremum of a coordinate at the level of a cone time without
   crossing" (true a.s. for Z) and prove it for Z.
 
