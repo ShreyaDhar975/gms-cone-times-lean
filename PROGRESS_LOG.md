@@ -104,3 +104,13 @@ conditionally, and discharge the imports later.
   * **Finding** `GZ_empty`: `G(C) = ∅` when `C⁴ < 2`, so the lemma's "for each `C > 1`" is false
     for `C ∈ (1, 2^{1/4})`. This is harmless: the paper only uses large `C` (`C > 4` in
     `prop-X-asymp`).
+* `GMSConeTimes/InfiniteF.lean`: **Proposition `prop-infinite-F`** (all three assertions:
+  `infinite_noBurger`, `infinite_noOrder`, `infinite_flex`), with the lower bound
+  `P(·) ≥ n^{−μ+o(1)}` of Lemma `prop-X-asymp` as hypothesis (`μ < 1`: `coneMu_lt_one`).
+  * Deterministic: `reduce_append_noBurgers` (a burger-free prefix does not interact with what
+    follows), `reduce_append_noOrders` (an order-free suffix does not interact with what precedes).
+  * `RW.IntervalEvents.ae_infinitely_often`: abstract renewal recurrence
+    (`Σ P(E(0,k)) = ∞ ⇒` a.s. infinitely many renewals), via the renewal equation. The paper's
+    "elementary renewal theory".
+  * Third assertion: the paper argues "`P(X_{K_m+1} = F) = p/2` for each `m`"; here this is a
+    finite-horizon recursion `P(Bad_N) ≤ (1 − p/2) P(Bad_{N−M}) + P(no renewal in [1,M])`.
