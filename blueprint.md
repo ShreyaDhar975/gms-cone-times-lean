@@ -69,6 +69,29 @@ Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean
 
 ### Appendix A (`thm-no-order-conv`, `prop-ancestor-reg`, `prop-ancestor-symmetry`, `prop-I-reg-var`, `prop-I-af`, `prop-P-reg-var`, `thm-cone-limit-forward`).
 
+## 2b. Stage C design (Brownian motion in a cone)
+Mathlib (v4.36) has: `IsBrownianReal` (finite-dimensional laws, a.s. continuity, scaling, Markov
+shift), discrete-index martingales and optional sampling for countable-range stopping times,
+hitting times, harmonic functions and the mean-value property, the Poisson kernel. It has no strong
+Markov property for Brownian motion, no continuous-time optional stopping, no Itô calculus, no
+Bessel functions.
+
+Targets, in order:
+* **C1 (linear algebra)** whitening matrix `A` (3.2): `AZ` has identity covariance; `A` maps the
+  closed quadrant onto the closed cone of opening `θ_p = π − arctan(√(1−2p)/p)`; μ = π/(2θ_p).
+* **C2 (planar BM)** standard planar BM `W = AZ` (independent coordinates), Brownian scaling
+  `c^{-1/2} W(c·)` has the law of `W`.
+* **C3 (cone survival, the core of [Shi])** for the open cone `K_θ` of opening `θ` and
+  `h(z) = r^{π/θ} sin(πφ/θ)`: `P_z(W[0,t] ⊂ K_θ) ≍ h(z) t^{−π/(2θ)}` for `|z| ≤ √t`. Plan:
+  (a) `h` is harmonic on `K_θ`, vanishes on `∂K_θ` (Mathlib harmonic API, via `Im(z^{π/θ})`);
+  (b) a dyadic-time optional stopping argument for `h(W_{t∧τ})` using a.s. continuity;
+  (c) upper bound from `h(W_{t∧τ}) ≥ 0`, lower bound via scaling + a one-step estimate.
+  This gives `P(E_δ) ≍ δ^μ` (Lemma `prop-bm-cone-asymp`, second part).
+* **C4 (conditioned process)** [Shi, Thm 2]: weak convergence of the law of `W|[0,1]` given
+  `W[0,1] ⊂ K_θ^δ` as `δ → 0`; then `G(C)` estimates and Lemma `prop-bm-meander`. Hardest; may need
+  a tightness argument plus identification by the Markov property.
+* **C5** a.s. properties of `Z` used as hypotheses H1–H4 of `prop-cone-conv`.
+
 ## 3. Plan of work (staged; respect the 90% weekly usage cap)
 1. **Stage A (this run):** F1–F5 definitions; Lean statements of the main results; prove the self-contained pieces: F5 exponent identities, whitening matrix, `prop-reverse-length`, renewal lemmas (`prop-renewal-relation`, `prop-renewal-moment`, `prop-few-renewal`), `prop-burger-limit` from Sheffield T1.
 2. **Stage B:** F3 deterministic cone-time theory, `prop-cone-conv`, discrete observation l.169, `prop-cond-law-conv`.
