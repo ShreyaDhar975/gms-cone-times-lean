@@ -123,3 +123,9 @@ conditionally, and discharge the imports later.
     `few_renewal`).
   * `count_flex_le_Mc`: `N_F(X(1,i)) ≤` the number of renewal times in `[1,i]` (deterministic).
   * The conditional version (given `X(1,n')` has no burgers) is not formalized.
+* `GMSConeTimes/CondLawCounterexample.lean`: **Finding: Lemma `prop-cond-law-conv` is false as
+  stated.** Its hypothesis (convergence in law of `E(f(X_n)|Y_n) 𝟙_{E_n}` alone) does not give the
+  joint convergence with `Y_n` that its proof uses. Counterexample (formalized:
+  `hypothesis_holds`, `conclusion_fails`): `Y` uniform on `{±1}`, `X = Y`, `μ_y = δ_{−y}`.
+  `thm-no-burger-conv` is unaffected: there the convergence holds under a Skorokhod coupling with
+  `Y_n → Y` a.s., so the lemma should assume convergence jointly with `Y_n`.

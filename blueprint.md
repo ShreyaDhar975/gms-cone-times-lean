@@ -63,7 +63,7 @@ Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean
 
 ### §4 F-regularity (`prop-F-regularity`, `prop-F-regularity-subsequence`, `prop-F-symmetry`, `prop-K-regularity`, `prop-Z-cond-limit`, `prop-pos-stack`, `prop-empty-burger-ratio`, `prop-F-induct`): hard; conditional-law arguments.
 
-### §5 Conditioning on no burgers (`thm-no-burger-conv`, `prop-F-pos`, `prop-J-compare`, `prop-reverse-length` (easy, deterministic), `prop-upper-regularity-subsequence`, `prop-initial-reg`, `prop-reverse-cond-regularity`, `prop-no-burger-tight`, `prop-cond-law-conv` (general measure theory, medium)).
+### §5 Conditioning on no burgers (`thm-no-burger-conv`, `prop-F-pos`, `prop-J-compare`, `prop-reverse-length` (easy, deterministic), `prop-upper-regularity-subsequence`, `prop-initial-reg`, `prop-reverse-cond-regularity`, `prop-no-burger-tight`, `prop-cond-law-conv` (general measure theory, medium; **false as stated**, counterexample in `CondLawCounterexample.lean`)).
 
 ### §6 Cone convergence (`prop-J-reg-var`, `prop-few-F-optimal`, `prop-K-reg-var`, `prop-cone-conv` (deterministic path statement, medium), `prop-F-conv`, `prop-cone-limit-no-burger`).
 
