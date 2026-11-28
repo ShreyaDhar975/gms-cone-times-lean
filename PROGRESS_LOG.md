@@ -132,3 +132,23 @@ conditionally, and discharge the imports later.
 * `GMSConeTimes/ConeTime.lean`: `uZ_tendsto_right` (the right-cone-time case of the `u_Z`
   assertion of Lemma `prop-cone-conv`), from `uZ_tendsto_left` by swapping coordinates
   (`coneSet_swap`, `vZ_swap`, `uZ_swap`).
+
+### Status at end of run 2 (2026-11-28)
+Proved (no `sorry`; axioms only propext/choice/Quot.sound; imports `Imported.Shimura43`,
+`Imported.Shimura2` appear as explicit premises):
+§1 `prop-burger-limit`, exponents; §3 `prop-bm-cone-asymp` (for `C ≥ C₀`), `prop-renewal-relation`,
+`prop-few-renewal`, `prop-infinite-F` and `prop-few-F` (given the `prop-X-asymp(')` lower bounds);
+§5 `prop-reverse-length`; §6 `prop-cone-conv` (both cone-time cases, with H4).
+Findings: `prop-cone-conv` proof gap (H4), `prop-bm-cone-asymp` false for `C⁴ < 2`,
+`prop-cond-law-conv` false as stated (needs joint convergence).
+
+Largest remaining pieces, in dependency order:
+1. `prop-X-asymp`, `prop-X-asymp'`: multi-scale block argument. Needs the walk `d` built from `Y`
+   (F's resolved via `φ`), its relation to burger/order counts up to `N_F`, a portmanteau lower
+   bound from T1, and time reversal of `Z`. Their lower bounds are the only hypotheses of
+   `infinite_*` and `few_F`.
+2. `prop-bm-meander` (uniqueness of the quadrant meander; needs the Markov property of Shimura's
+   limit, i.e. more of [Shi]).
+3. §4 (F-regularity), §5 (`thm-no-burger-conv`), §6 (`prop-J-reg-var`, …), Appendix A,
+   `thm-cone-limit`.
+4. §2: an infinite-volume version of Sheffield's bijection, then `thm-loop-limit`.
