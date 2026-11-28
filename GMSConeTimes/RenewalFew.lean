@@ -140,9 +140,8 @@ FAITHFULNESS NOTES:
   nonincreasing and, under the hypothesis, positive).
 * We assume `α ≤ 1`: for `α > 1` the hypothesis is unsatisfiable (it would force
   `P(Y_1 ≥ n) → ∞`), so nothing is lost.
-* The alternative hypothesis (`eqn-few-renewal-upper`), `P(E_i) ≤ i^{−α+o(1)}`, is not covered here.
-  The paper's lemma is false in that form when `α > 1` and `ν ≤ 0` (then `M_i ≥ i^ν` just says
-  `M_i ≥ 1`, which has probability bounded below). -/
+* The alternative hypothesis (`eqn-few-renewal-upper`), `P(E_i) ≤ i^{−α+o(1)}`, is not covered
+  here (it is not needed for Lemma `prop-few-F`). -/
 theorem few_renewal (hY : ∀ j, Measurable (Y j)) (hind : iIndepFun Y P)
     (hid : ∀ j, IdentDistrib (Y j) (Y 0) P P) (hpos : ∀ j ω, 1 ≤ Y j ω) (α ν : ℝ)
     (hα : α ≤ 1) (hν : 1 - α < ν)

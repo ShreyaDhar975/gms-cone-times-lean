@@ -45,9 +45,9 @@ Proved (no `sorry`):
   hypothesis 3 is used.
 
 More findings:
-* **Lemma `prop-few-renewal`, upper-bound form (`eqn-few-renewal-upper`)** is false as stated when
-  α > 1 and ν ≤ 0 (then {M_i ≥ i^ν} = {M_i ≥ 1}, of probability bounded below). The paper only
-  applies it with α < 1. Needs the hypothesis α ≤ 1.
+* (Retracted.) An earlier note here claimed the upper-bound form (`eqn-few-renewal-upper`) of
+  Lemma `prop-few-renewal` fails for α > 1. It does not: for α > 1 the hypothesis is unsatisfiable,
+  since Σ_i P(E_i) = E[#renewals] = ∞ while Σ_i i^{−α+o(1)} < ∞. Not an error in the paper.
 * Lemma `prop-renewal-moment` is not needed for the tail form of `prop-few-renewal` (direct proof).
 
 Next: u_Z part of `prop-cone-conv` with the extra non-degeneracy hypothesis; discrete observation
