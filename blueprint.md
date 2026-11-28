@@ -1,0 +1,81 @@
+# Blueprint: Gwynne–Mao–Sun, "Scaling limits for the critical Fortuin–Kasteleyn model on a random planar map I: cone times"
+
+arXiv:1502.00546v3 (Ann. Inst. H. Poincaré Probab. Statist. 55 (2019) 1–60). Source in `source/arxiv/x/`.
+Builds on the Lean formalization of Sheffield, "Quantum gravity and inventory accumulation"
+(`../sheffield-hamburger-lean`, imported as the Lake package `SheffieldHamburger`).
+External input: M. Shimura, "Excursions in a cone for two-dimensional Brownian motion",
+J. Math. Kyoto Univ. 25 (1985) 433–443 ("[Shi]").
+
+Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean, ● proved.
+
+## 0. Reused from the Sheffield formalization (no new work)
+| Paper object | Lean (namespace `Sheffield`) |
+|---|---|
+| Θ, symbol law (1.3) | `Sym`, `symLaw p`, `mu p` |
+| 𝓡(x), X(a,b) | `reduce`, `window X a b` |
+| φ(i) | `phi X i` (a.s. total: `allmatched`) |
+| Y | `Y X` |
+| d, d* (Notation 1.2) | `Sym.hVal`, `Sym.cVal` summed along `Y`; d = (𝒞+𝒟)/2, d* = (𝒞−𝒟)/2 with `Cwalk`, `Dwalk` |
+| [Shef, Thm 2.5] | `Sheffield.brownianlimit` (T1) |
+| [Shef, Lemma 3.7] (few F's) | `Sheffield.flex_count_small` |
+| [Shef, Prop 2.2] | `Sheffield.allmatched` |
+| Sheffield's bijection, loops | `CombMap`, `Encodes`, `numLoops` (finite volume only) |
+
+## 1. New foundations (Lean files `GMSConeTimes/…`)
+* **F1 `Walk.lean`**: d, d*, D(t), Zⁿ(t) = n^{-1/2} D(nt) (two-sided, linear interpolation), via Sheffield's `walk`/`linInterp`.
+* **F2 `CorrBM.lean`**: correlated 2D Brownian motion Z with Var U = Var V = (1−p)/2·|t|, Cov = p/2·|t| (1.4), two-sided. Built from Sheffield's limit: U = (B_𝒞 + B_𝒟)/2, V = (B_𝒞 − B_𝒟)/2. Whitening matrix A (3.2) with AZ standard.
+* **F3 `ConeTime.lean`** (deterministic, about continuous paths ℝ → ℝ²): weak, strict, left/right π/2-cone times, v_Z, u_Z (Def `def-cone-time`, `def-strict-cone-time`), maximal cone times (`def-maximal`), forward versions (`def-cone-time-forward`, `def-maximal-forward`).
+* **F4 `Discrete.lean`**: φ_* (Notation `def-match-function`), N_θ counts, maximal flexible-order times, J, J̃, K^F, I, P, pre-burger times, ancestor-free times.
+* **F5 `Exponents.lean`**: μ = π/(2(π − arctan(√(1−2p)/p))) = κ/8, μ' = κ/(4(κ−2)), with p ↔ κ relation (1.5). Pure real analysis.
+* **F6 `Renewal.lean`**: renewal processes, regular variation (not in Mathlib).
+* **F7 `Shimura.lean`**: Brownian motion in a planar cone of angle θ:
+  (S1) P_z(T_cone > t) ≍ (|z|/√t)^{π/θ} (via the harmonic function r^{π/θ} sin(πφ/θ) and optional stopping, plus scaling);
+  (S2) [Shi, Thm 2]: the conditioned law converges (Brownian meander in a cone), with the density (3.4);
+  (S3) [Shi, Eq. 4.3]: δ^μ P(Z̃[0,δ⁻¹] + z ⊂ F_p) → c ∈ (0,∞).
+  This is the largest piece of missing infrastructure.
+
+## 2. Results of the paper (dependency order)
+
+### §1 Introduction
+| Label | Content | Depends on | Difficulty |
+|---|---|---|---|
+| `prop-burger-limit` | Zⁿ → Z in law, uniformly on compacts | Sheffield T1 (global form), F1, F2 | easy–medium |
+| `obs-cone-discrete` (l.169, unnumbered) | if X_i = F and i − φ(i) ≥ 2 then i/n, (i−1)/n are cone times for Zⁿ, v = φ(i)/n, u = … | F1, F3, F4 | medium (combinatorial) |
+| `prop-late-F` | lim_δ liminf_n P(𝓔ₙ(δ)) = 1 | §5–6 | hard |
+| `thm-cone-limit` | MAIN THEOREM: coupling, (1)–(4) | everything | hard |
+| `thm-loop-limit` | FK loop areas/lengths → cone excursions | `thm-cone-limit`, §2 | hard (infinite-volume bijection) |
+
+### §2 FK planar maps (needs an infinite-volume version of Sheffield's bijection, not in the Sheffield formalization)
+`prop-cone-loops-discrete`, `prop-max-cycle`, `prop-L-nest`, `prop-discrete-inner`, `prop-discrete-outer`, `prop-extra-bubbles-discrete`, `prop-discrete-components`, `prop-inner-conv`, `prop-outer-conv`, `prop-all-bubble-conv`, `prop-bubble-sum`. Deterministic combinatorics on the infinite map plus convergence from `thm-cone-limit`.
+
+### §3 Probability estimates
+| Label | Content | Depends on | Difficulty |
+|---|---|---|---|
+| `prop-bm-meander` | characterization of BM conditioned to stay in quadrant | F7 (S2) | hard |
+| `prop-bm-cone-asymp` | P(E_δ ∩ G(C)) ≍ P(E_δ) ≍ δ^μ; same with μ' | F7 (S1, S2) | hard |
+| `prop-X-asymp` | P(Rₙ(C)) ≥ n^{−μ+o(1)}, P(Rₙ*(C)) ≥ … | `prop-burger-limit`, `prop-bm-cone-asymp`, Sheffield L3.7 | medium |
+| `prop-infinite-F` | a.s. infinitely many no-burger / no-order times and F's | `prop-X-asymp`, F6 | medium |
+| `prop-X-asymp'` | 3π/2-cone analogue, exponent μ' | as `prop-X-asymp` | medium |
+| `prop-renewal-relation` | P(∩E_{i_k}) = ∏P(E_{i_k − i_{k−1}}) | F6 only | easy–medium |
+| `prop-renewal-moment` | E M_n^k ≤ n^{k(1−α)+o(1)} | `prop-renewal-relation` | medium |
+| `prop-few-renewal` | P(∃ i ≥ n, M_i ≥ i^ν) = o^∞(n) | `prop-renewal-moment` | medium |
+| `prop-few-F` | few F's in X(1,i) | `prop-few-renewal`, `prop-X-asymp'` | medium |
+
+### §4 F-regularity (`prop-F-regularity`, `prop-F-regularity-subsequence`, `prop-F-symmetry`, `prop-K-regularity`, `prop-Z-cond-limit`, `prop-pos-stack`, `prop-empty-burger-ratio`, `prop-F-induct`): hard; conditional-law arguments.
+
+### §5 Conditioning on no burgers (`thm-no-burger-conv`, `prop-F-pos`, `prop-J-compare`, `prop-reverse-length` (easy, deterministic), `prop-upper-regularity-subsequence`, `prop-initial-reg`, `prop-reverse-cond-regularity`, `prop-no-burger-tight`, `prop-cond-law-conv` (general measure theory, medium)).
+
+### §6 Cone convergence (`prop-J-reg-var`, `prop-few-F-optimal`, `prop-K-reg-var`, `prop-cone-conv` (deterministic path statement, medium), `prop-F-conv`, `prop-cone-limit-no-burger`).
+
+### Appendix A (`thm-no-order-conv`, `prop-ancestor-reg`, `prop-ancestor-symmetry`, `prop-I-reg-var`, `prop-I-af`, `prop-P-reg-var`, `thm-cone-limit-forward`).
+
+## 3. Plan of work (staged; respect the 90% weekly usage cap)
+1. **Stage A (this run):** F1–F5 definitions; Lean statements of the main results; prove the self-contained pieces: F5 exponent identities, whitening matrix, `prop-reverse-length`, renewal lemmas (`prop-renewal-relation`, `prop-renewal-moment`, `prop-few-renewal`), `prop-burger-limit` from Sheffield T1.
+2. **Stage B:** F3 deterministic cone-time theory, `prop-cone-conv`, discrete observation l.169, `prop-cond-law-conv`.
+3. **Stage C:** F7 (Shimura) — cone exit asymptotics and the conditioned process; `prop-bm-cone-asymp`, `prop-bm-meander`.
+4. **Stage D:** §3 lower bounds, §5, §4, §6, Appendix; `prop-late-F`; `thm-cone-limit`.
+5. **Stage E:** infinite-volume bijection and §2; `thm-loop-limit`.
+
+Known risks: Skorokhod representation and regular variation are not in Mathlib (check); conditioned
+Brownian motion in a cone requires substantial new probability theory; §4's conditional arguments
+are written loosely in the paper and will need careful repair (record each as a FAITHFULNESS NOTE).
