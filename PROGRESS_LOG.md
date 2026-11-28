@@ -59,3 +59,17 @@ More findings:
 Next: right-cone-time case of `uZ_tendsto` (by swapping coordinates); prove H1–H4 hold a.s. for
 the correlated Brownian motion (needs Stage C); discrete observation l.169; then Stage C (Shimura:
 Brownian motion in a cone), the main missing infrastructure.
+
+### Run 1, Stage C started
+* Mathlib survey (v4.36): basic Brownian motion API, discrete/countable-range optional sampling,
+  harmonic functions; no strong Markov property, continuous-time optional stopping, Itô calculus,
+  or Bessel functions. Stage C design written into `blueprint.md` (§2b).
+* `GMSConeTimes/Whitening.lean` (C1): `Amap_whitens` (A Σ Aᵀ = I), `Amap_basis_args` (A maps the
+  quadrant's edges to arguments 0 and π − arctan(√(1−2p)/p), the cone `F_p`).
+* `GMSConeTimes/ConeHarmonic.lean` (C3a): h(z) = Im(z^{π/θ}) is harmonic on the slit plane
+  (`coneHarm_harmonicAt`), positive on the cone, zero on its edges, and `h(cz) = c^{π/θ} h(z)`.
+
+Next (C3b, the hard core): martingale property of h(W_{t∧τ}) for planar BM killed at the cone exit,
+without continuous-time optional stopping in Mathlib. Strategy options recorded for the user:
+build it now (blocks §3–§6), or state Shimura's results as explicit `Imported` hypotheses (as was
+done for Zaitsev's Lemmas 2.14/2.15), formalize §3–§6 conditionally, and discharge them later.
