@@ -306,4 +306,202 @@ theorem vZ_tendsto (hZ : Continuous Z) {Zn : ℕ → ℝ → ℝ × ℝ} (hZn : 
     · exact h.symm
     · exact absurd h (ne_of_gt hn)
 
+/-! ### `u_Z` for left cone times -/
+
+/-- The times before `t` at which `U` is strictly below `U(t)`. -/
+def belowU (Z : ℝ → ℝ × ℝ) (t : ℝ) : Set ℝ := {s | s < t ∧ (Z s).1 < (Z t).1}
+
+/-- For a left cone time with `U(v_Z(t)) > U(t)`, `V` dips below `V(t)` arbitrarily close before
+`v_Z(t)`. -/
+lemma exists_V_dip (hZ : Continuous Z) {t : ℝ} (ht : IsConeTime Z t)
+    (hb : BddBelow (coneSet Z t)) (hU : (Z t).1 < (Z (vZ Z t)).1) {ts : ℝ}
+    (hts : ts < vZ Z t) : ∃ s ∈ Icc ts (vZ Z t), (Z s).2 < (Z t).2 := by
+  set v := vZ Z t
+  by_contra hno
+  push Not at hno
+  have hev : ∀ᶠ s in 𝓝 v, (Z t).1 < (Z s).1 :=
+    (continuous_fst.comp hZ).continuousAt.eventually (lt_mem_nhds hU)
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hev
+  set r := max ts (v - ε / 2)
+  have hrv : r < v := max_lt hts (by linarith)
+  have hmem : r ∈ coneSet Z t := by
+    refine ⟨hrv.trans (vZ_lt ht hb), fun s hs => ?_⟩
+    rcases lt_or_ge s v with hsv | hsv
+    · refine ⟨(hball ?_).le, hno s ⟨(le_max_left _ _).trans hs.1, hsv.le⟩⟩
+      rw [Real.dist_eq, abs_of_neg (by linarith)]
+      linarith [le_max_right ts (v - ε / 2), hs.1]
+    · exact inCone_Icc_vZ hZ ht hb s ⟨hsv, hs.2⟩
+  have hle : v ≤ r := csInf_le hb hmem
+  linarith
+
+/-- For a left cone time with `U(v_Z(t)) > U(t)`, `u_Z(t) = sup {s < t : U(s) < U(t)}`. -/
+lemma uZ_eq_sSup_belowU (hZ : Continuous Z) {t : ℝ} (ht : IsConeTime Z t)
+    (hb : BddBelow (coneSet Z t)) (hU : (Z t).1 < (Z (vZ Z t)).1)
+    (hne : (belowU Z t).Nonempty) : uZ Z t = sSup (belowU Z t) := by
+  have hin := inCone_Icc_vZ hZ ht hb
+  -- `belowU ⊆ (−∞, v)`
+  have hA_lt : ∀ a ∈ belowU Z t, a < vZ Z t := by
+    intro a ha
+    by_contra h; push Not at h
+    exact absurd (hin a ⟨h, ha.1.le⟩).1 (not_le.mpr ha.2)
+  have hAbdd : BddAbove (belowU Z t) := ⟨t, fun a ha => ha.1.le⟩
+  have hsub1 : belowU Z t ⊆ uSet Z t := by
+    intro a ha
+    refine ⟨ha.1, ⟨a, ⟨le_rfl, ha.1.le⟩, ha.2⟩, ?_⟩
+    obtain ⟨s, hs, hs2⟩ := exists_V_dip hZ ht hb hU (hA_lt a ha)
+    exact ⟨s, ⟨hs.1, hs.2.trans (vZ_lt ht hb).le⟩, hs2⟩
+  have hub : ∀ x ∈ uSet Z t, x ≤ sSup (belowU Z t) := by
+    rintro x ⟨hxt, ⟨s, hs, hsU⟩, -⟩
+    exact hs.1.trans (le_csSup hAbdd ⟨lt_of_le_of_ne hs.2 (fun h => by
+      rw [h] at hsU; exact lt_irrefl _ hsU), hsU⟩)
+  apply le_antisymm
+  · exact csSup_le (hne.mono hsub1) hub
+  · exact csSup_le_csSup ⟨sSup (belowU Z t), hub⟩ hne hsub1
+
+/-- Convergence of `w_n = sup {s < t_n : Uⁿ(s) < Uⁿ(t_n)}` to `w = sup {s < t : U(s) < U(t)}`,
+under the non-degeneracy hypothesis (H4): `U` does not touch the level `U(t)` from above before
+`t` without immediately going below it. -/
+lemma sSup_belowU_tendsto (hZ : Continuous Z) {Zn : ℕ → ℝ → ℝ × ℝ}
+    (hZn : ∀ n, Continuous (Zn n)) (hconv : TendstoLocallyUniformly Zn Z atTop)
+    {tn : ℕ → ℝ} {t δ s₀ : ℝ} (hδ : 0 < δ) (ht : Tendsto tn atTop (𝓝 t))
+    (hs₀ : s₀ ∈ belowU Z t) (hs₀n : ∀ᶠ n in atTop, s₀ ∈ belowU (Zn n) (tn n))
+    (hgap : ∀ᶠ n in atTop, sSup (belowU (Zn n) (tn n)) ≤ tn n - δ)
+    (H4 : ∀ s < t, (Z s).1 = (Z t).1 → (∀ r ∈ Icc s t, (Z t).1 ≤ (Z r).1) →
+      ∀ ε > 0, ∃ r ∈ Ioo (s - ε) s, (Z r).1 < (Z t).1) :
+    Tendsto (fun n => sSup (belowU (Zn n) (tn n))) atTop (𝓝 (sSup (belowU Z t))) := by
+  have hZt : Tendsto (fun n => Zn n (tn n)) atTop (𝓝 (Z t)) :=
+    hconv.tendsto_comp hZ.continuousAt ht
+  have hbddA : ∀ n, BddAbove (belowU (Zn n) (tn n)) := fun n => ⟨tn n, fun a ha => ha.1.le⟩
+  have hK : ∀ᶠ n in atTop, sSup (belowU (Zn n) (tn n)) ∈ Icc s₀ (t + 1) := by
+    filter_upwards [hs₀n, hgap, ht.eventually (Iio_mem_nhds (by linarith : t < t + 1))]
+      with n h1 h2 h3
+    exact ⟨le_csSup (hbddA n) h1, by have : tn n < t + 1 := h3; linarith⟩
+  refine tendsto_of_subseq_tendsto fun ns hns => ?_
+  obtain ⟨u', -, φ, hφ, hlim⟩ := (isCompact_Icc (a := s₀) (b := t + 1)).tendsto_subseq'
+    (x := fun k => sSup (belowU (Zn (ns k)) (tn (ns k)))) (hns.eventually hK).frequently
+  refine ⟨φ, ?_⟩
+  have hw : Tendsto (fun k => ns (φ k)) atTop atTop := hns.comp hφ.tendsto_atTop
+  set Zk := fun k => Zn (ns (φ k))
+  set tk := fun k => tn (ns (φ k))
+  set wk := fun k => sSup (belowU (Zn (ns (φ k))) (tn (ns (φ k))))
+  have hconvk := GMS.TendstoLocallyUniformly.comp_tendsto_atTop hconv hw
+  have htk : Tendsto tk atTop (𝓝 t) := ht.comp hw
+  have hZtk : Tendsto (fun k => Zk k (tk k)) atTop (𝓝 (Z t)) := hZt.comp hw
+  have hwk : Tendsto wk atTop (𝓝 u') := hlim
+  have hZwk : Tendsto (fun k => Zk k (wk k)) atTop (𝓝 (Z u')) :=
+    hconvk.tendsto_comp hZ.continuousAt hwk
+  have hu't : u' ≤ t - δ := le_of_tendsto_of_tendsto hwk (htk.sub_const δ)
+    ((hw.eventually hgap).mono fun k hk => hk)
+  -- (a) `w ≤ u'`
+  have ha : sSup (belowU Z t) ≤ u' := by
+    refine csSup_le ⟨s₀, hs₀⟩ fun a haA => ?_
+    have hZa : Tendsto (fun k => Zk k a) atTop (𝓝 (Z a)) :=
+      hconvk.tendsto_comp hZ.continuousAt tendsto_const_nhds
+    have hev : ∀ᶠ k in atTop, a ∈ belowU (Zk k) (tk k) :=
+      (htk.eventually (lt_mem_nhds haA.1)).and
+        (((continuous_fst.tendsto _).comp hZa).eventually_lt
+          ((continuous_fst.tendsto _).comp hZtk) haA.2)
+    exact ge_of_tendsto hwk (hev.mono fun k hk => le_csSup (hbddA _) hk)
+  -- (b) `U ≥ U(t)` on `[u', t]`
+  have hb : ∀ r ∈ Icc u' t, (Z t).1 ≤ (Z r).1 := by
+    have hclosed : IsClosed {r | (Z t).1 ≤ (Z r).1} :=
+      isClosed_le continuous_const (continuous_fst.comp hZ)
+    have hIoo : Ioo u' t ⊆ {r | (Z t).1 ≤ (Z r).1} := by
+      intro r hr
+      have hZr : Tendsto (fun k => Zk k r) atTop (𝓝 (Z r)) :=
+        hconvk.tendsto_comp hZ.continuousAt tendsto_const_nhds
+      have hev : ∀ᶠ k in atTop, (Zk k (tk k)).1 ≤ (Zk k r).1 := by
+        filter_upwards [hwk.eventually (gt_mem_nhds hr.1), htk.eventually (lt_mem_nhds hr.2)]
+          with k h1 h2
+        by_contra hlt; push Not at hlt
+        exact absurd (le_csSup (hbddA _) ⟨h2, hlt⟩) (not_le.mpr h1)
+      exact le_of_tendsto_of_tendsto ((continuous_fst.tendsto _).comp hZtk)
+        ((continuous_fst.tendsto _).comp hZr) hev
+    have hut : u' < t := by linarith
+    have : Icc u' t ⊆ {r | (Z t).1 ≤ (Z r).1} := by
+      rw [← closure_Ioo hut.ne]; exact closure_minimal hIoo hclosed
+    exact fun r hr => this hr
+  -- (c) `U(u') ≤ U(t)`, from `Uᵏ(w_k) ≤ Uᵏ(t_k)`
+  have hc : (Z u').1 ≤ (Z t).1 := by
+    have hev : ∀ᶠ k in atTop, (Zk k (wk k)).1 ≤ (Zk k (tk k)).1 := by
+      filter_upwards [hw.eventually hs₀n] with k hk
+      have hne : (belowU (Zk k) (tk k)).Nonempty := ⟨s₀, hk⟩
+      have hcl : IsClosed {r | (Zk k r).1 ≤ (Zk k (tk k)).1} :=
+        isClosed_le (continuous_fst.comp (hZn _)) continuous_const
+      have hsub : belowU (Zk k) (tk k) ⊆ {r | (Zk k r).1 ≤ (Zk k (tk k)).1} :=
+        fun r hr => le_of_lt hr.2
+      exact (closure_minimal hsub hcl) (csSup_mem_closure hne (hbddA _))
+    exact le_of_tendsto_of_tendsto ((continuous_fst.tendsto _).comp hZwk)
+      ((continuous_fst.tendsto _).comp hZtk) hev
+  have heq : (Z u').1 = (Z t).1 := le_antisymm hc (hb u' ⟨le_rfl, by linarith⟩)
+  -- (d) H4 forbids `w < u'`
+  have hfinal : u' = sSup (belowU Z t) := by
+    by_contra hne
+    have hlt : sSup (belowU Z t) < u' := lt_of_le_of_ne ha (Ne.symm hne)
+    obtain ⟨r, hr, hrU⟩ := H4 u' (by linarith) heq hb (u' - sSup (belowU Z t)) (by linarith)
+    have hrA : r ∈ belowU Z t := ⟨by linarith [hr.2], hrU⟩
+    have := le_csSup (⟨t, fun a ha => ha.1.le⟩ : BddAbove (belowU Z t)) hrA
+    linarith [hr.1]
+  rw [← hfinal]
+  exact hlim
+
+/-- **Lemma `prop-cone-conv`, `u_Z` assertion, for left cone times** (repaired). In addition
+to the hypotheses of `vZ_tendsto`, assume the non-degeneracy condition (H4) at level `U(t)`.
+If `t` is a left `π/2`-cone time for `Z`, then `u_{Zⁿ}(t_n) → u_Z(t)`.
+
+FAITHFULNESS NOTE: (H4) is not among the paper's hypotheses; the paper's proof needs it at the
+step "therefore `u = u_Z(t)`" (see `PROGRESS_LOG.md`). It holds a.s. for Brownian motion. The
+right-cone-time case is symmetric (swap the coordinates). -/
+theorem uZ_tendsto_left (hZ : Continuous Z) {Zn : ℕ → ℝ → ℝ × ℝ} (hZn : ∀ n, Continuous (Zn n))
+    (hconv : TendstoLocallyUniformly Zn Z atTop) {tn : ℕ → ℝ} {t δ : ℝ} (hδ : 0 < δ)
+    (hcone : ∀ n, IsConeTime (Zn n) (tn n))
+    (hgap : ∀ᶠ n in atTop, δ < tn n - vZ (Zn n) (tn n)) (ht : Tendsto tn atTop (𝓝 t))
+    (H1 : ∀ s, IsConeTime Z s → ∀ r ∈ Ioo (vZ Z s) s, (Z s).1 < (Z r).1 ∧ (Z s).2 < (Z r).2)
+    (H2 : ∀ s, IsConeTime Z s → Z (vZ Z s) ≠ Z s)
+    (H3 : ∀ M c : ℝ, ∃ s ≤ c, (Z s).1 < M)
+    (H4 : ∀ s < t, (Z s).1 = (Z t).1 → (∀ r ∈ Icc s t, (Z t).1 ≤ (Z r).1) →
+      ∀ ε > 0, ∃ r ∈ Ioo (s - ε) s, (Z r).1 < (Z t).1)
+    (hleft : IsLeftConeTime Z t) :
+    Tendsto (fun n => uZ (Zn n) (tn n)) atTop (𝓝 (uZ Z t)) := by
+  obtain ⟨hv, hleftn, -⟩ := vZ_tendsto hZ hZn hconv hδ hcone hgap ht H1 H2 H3
+  have hZt : Tendsto (fun n => Zn n (tn n)) atTop (𝓝 (Z t)) :=
+    hconv.tendsto_comp hZ.continuousAt ht
+  have htc : IsConeTime Z t := isConeTime_of_tendsto hZ hconv hδ hcone hgap ht
+  obtain ⟨s₀, hs₀t, hs₀U⟩ := H3 ((Z t).1 - 1) (t - 1)
+  have hs₀ : s₀ ∈ belowU Z t := ⟨by linarith, by linarith⟩
+  have hZs₀ : Tendsto (fun n => Zn n s₀) atTop (𝓝 (Z s₀)) :=
+    hconv.tendsto_comp hZ.continuousAt tendsto_const_nhds
+  have hs₀n : ∀ᶠ n in atTop, s₀ ∈ belowU (Zn n) (tn n) :=
+    (ht.eventually (lt_mem_nhds (by linarith : s₀ < t))).and
+      (((continuous_fst.tendsto _).comp hZs₀).eventually_lt
+        ((continuous_fst.tendsto _).comp hZt) (by linarith))
+  have hbddn : ∀ᶠ n in atTop, BddBelow (coneSet (Zn n) (tn n)) :=
+    hs₀n.mono fun n hn => ⟨s₀, fun t' ht' => (lt_of_mem_coneSet_fst hn.1.le hn.2 ht').le⟩
+  have hZb : BddBelow (coneSet Z t) :=
+    ⟨s₀, fun t' ht' => (lt_of_mem_coneSet_fst hs₀.1.le hs₀.2 ht').le⟩
+  -- `U(v_Z(t)) > U(t)` and eventually the same for `Zⁿ`
+  have hin := inCone_Icc_vZ hZ htc hZb (vZ Z t) ⟨le_rfl, (vZ_lt htc hZb).le⟩
+  have hU : (Z t).1 < (Z (vZ Z t)).1 :=
+    lt_of_le_of_ne hin.1 fun h => H2 t htc (Prod.ext h.symm hleft.2.symm)
+  have hZv : Tendsto (fun n => Zn n (vZ (Zn n) (tn n))) atTop (𝓝 (Z (vZ Z t))) :=
+    hconv.tendsto_comp hZ.continuousAt hv
+  have hUn : ∀ᶠ n in atTop, (Zn n (tn n)).1 < (Zn n (vZ (Zn n) (tn n))).1 :=
+    ((continuous_fst.tendsto _).comp hZt).eventually_lt ((continuous_fst.tendsto _).comp hZv) hU
+  -- identify `u_Z` with the suprema
+  have hid : ∀ᶠ n in atTop, uZ (Zn n) (tn n) = sSup (belowU (Zn n) (tn n)) := by
+    filter_upwards [hUn, hbddn, hs₀n] with n h1 h2 h3
+    exact uZ_eq_sSup_belowU (hZn n) (hcone n) h2 h1 ⟨s₀, h3⟩
+  have hidZ : uZ Z t = sSup (belowU Z t) := uZ_eq_sSup_belowU hZ htc hZb hU ⟨s₀, hs₀⟩
+  -- `w_n ≤ v_n ≤ t_n − δ`
+  have hgapw : ∀ᶠ n in atTop, sSup (belowU (Zn n) (tn n)) ≤ tn n - δ := by
+    filter_upwards [hbddn, hs₀n, hgap] with n hb hs hg
+    refine csSup_le ⟨s₀, hs⟩ fun a ha => ?_
+    have : a < vZ (Zn n) (tn n) := by
+      by_contra h; push Not at h
+      exact absurd (inCone_Icc_vZ (hZn n) (hcone n) hb a ⟨h, ha.1.le⟩).1 (not_le.mpr ha.2)
+    linarith
+  rw [hidZ]
+  exact (sSup_belowU_tendsto hZ hZn hconv hδ ht hs₀ hs₀n hgapw H4).congr'
+    (hid.mono fun n hn => hn.symm)
+
 end GMS

@@ -52,5 +52,10 @@ More findings:
   since Σ_i P(E_i) = E[#renewals] = ∞ while Σ_i i^{−α+o(1)} < ∞. Not an error in the paper.
 * Lemma `prop-renewal-moment` is not needed for the tail form of `prop-few-renewal` (direct proof).
 
-Next: u_Z part of `prop-cone-conv` with the extra non-degeneracy hypothesis; discrete observation
-l.169; then Stage C (Shimura: Brownian motion in a cone).
+* `GMSConeTimes/ConeTime.lean`: `uZ_tendsto_left` (the u_Z assertion of Lemma `prop-cone-conv`, left
+  cone times) under the extra non-degeneracy hypothesis (H4), with `uZ_eq_sSup_belowU`
+  (u_Z(t) = sup{s < t : U(s) < U(t)} for left cone times).
+
+Next: right-cone-time case of `uZ_tendsto` (by swapping coordinates); prove H1–H4 hold a.s. for
+the correlated Brownian motion (needs Stage C); discrete observation l.169; then Stage C (Shimura:
+Brownian motion in a cone), the main missing infrastructure.
