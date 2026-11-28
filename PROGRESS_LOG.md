@@ -114,3 +114,12 @@ conditionally, and discharge the imports later.
     "elementary renewal theory".
   * Third assertion: the paper argues "`P(X_{K_m+1} = F) = p/2` for each `m`"; here this is a
     finite-horizon recursion `P(Bad_N) ≤ (1 − p/2) P(Bad_{N−M}) + P(no renewal in [1,M])`.
+* `GMSConeTimes/FewF.lean`: **Lemma `prop-few-F`** (unconditional form, `few_F`), with the lower
+  bound `P(K₁ > n) ≥ n^{−μ'+o(1)}` of Lemma `prop-X-asymp'` as hypothesis.
+  * `IntervalEvents.measure_le_Mc`: `P(≥ m renewals in [1,n]) ≤ P(K₁ ≤ n)^m`, by induction,
+    splitting at the first renewal. This replaces the paper's i.i.d.-gaps argument; no strong
+    Markov property is needed.
+  * `IntervalEvents.few_renewals`: `prop-few-renewal` for renewal events (same analysis as
+    `few_renewal`).
+  * `count_flex_le_Mc`: `N_F(X(1,i)) ≤` the number of renewal times in `[1,i]` (deterministic).
+  * The conditional version (given `X(1,n')` has no burgers) is not formalized.

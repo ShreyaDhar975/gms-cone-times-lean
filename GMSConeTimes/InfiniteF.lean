@@ -172,6 +172,7 @@ structure IntervalEvents (p : unitInterval) where
   T : ℕ → Seq → Seq
   dep : ∀ a k, DepOn (D a k) (Ev a k)
   mono : ∀ l i, l ≤ i → D 0 l ⊆ D 0 i
+  monoK : ∀ a k k', k ≤ k' → D a k ⊆ D a k'
   disj : ∀ i k, Disjoint (D 0 i) (D i k)
   mp : ∀ a, MeasurePreserving (T a) (mu p) (mu p)
   shift : ∀ a k, Ev a k = T a ⁻¹' Ev 0 k
@@ -406,6 +407,7 @@ def noBurgerEvents (p : unitInterval) : IntervalEvents p where
   T a := fun X n => X (n + a)
   dep a k := depOn_window (fun r => r.burgers = [])
   mono l i h := by intro x; simp only [Finset.mem_Icc]; omega
+  monoK a k k' h := by intro x; simp only [Finset.mem_Icc]; omega
   disj i k := by
     rw [Finset.disjoint_left]; intro x hx hx'; simp only [Finset.mem_Icc] at hx hx'; omega
   mp a := mp_translate p a
@@ -431,6 +433,7 @@ def noOrderEvents (p : unitInterval) : IntervalEvents p where
   T a := fun X n => X (n + -(a : ℤ))
   dep a k := depOn_window (fun r => r.orders = [])
   mono l i h := by intro x; simp only [Finset.mem_Icc]; omega
+  monoK a k k' h := by intro x; simp only [Finset.mem_Icc]; omega
   disj i k := by
     rw [Finset.disjoint_left]; intro x hx hx'; simp only [Finset.mem_Icc] at hx hx'; omega
   mp a := mp_translate p (-(a : ℤ))

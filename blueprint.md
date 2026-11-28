@@ -59,7 +59,7 @@ Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean
 | `prop-renewal-relation` | P(∩E_{i_k}) = ∏P(E_{i_k − i_{k−1}}) | F6 only | easy–medium |
 | `prop-renewal-moment` | E M_n^k ≤ n^{k(1−α)+o(1)} | `prop-renewal-relation` | medium |
 | `prop-few-renewal` | P(∃ i ≥ n, M_i ≥ i^ν) = o^∞(n) | `prop-renewal-moment` | medium |
-| `prop-few-F` | few F's in X(1,i) | `prop-few-renewal`, `prop-X-asymp'` | medium |
+| `prop-few-F` | few F's in X(1,i) | `prop-few-renewal`, `prop-X-asymp'` | medium. ● unconditional form, conditional on the `prop-X-asymp'` lower bound (`FewF.lean`) |
 
 ### §4 F-regularity (`prop-F-regularity`, `prop-F-regularity-subsequence`, `prop-F-symmetry`, `prop-K-regularity`, `prop-Z-cond-limit`, `prop-pos-stack`, `prop-empty-burger-ratio`, `prop-F-induct`): hard; conditional-law arguments.
 
