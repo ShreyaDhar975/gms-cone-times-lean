@@ -504,4 +504,59 @@ theorem uZ_tendsto_left (hZ : Continuous Z) {Zn : ℕ → ℝ → ℝ × ℝ} (h
   exact (sSup_belowU_tendsto hZ hZn hconv hδ ht hs₀ hs₀n hgapw H4).congr'
     (hid.mono fun n hn => hn.symm)
 
+/-! ### The right-cone-time case, by swapping coordinates -/
+
+lemma coneSet_swap (t : ℝ) : coneSet (fun s => (Z s).swap) t = coneSet Z t := by
+  ext t'
+  simp only [coneSet, InCone, mem_setOf_eq, Prod.fst_swap, Prod.snd_swap]
+  exact and_congr Iff.rfl (forall₂_congr fun _ _ => and_comm)
+
+lemma vZ_swap (t : ℝ) : vZ (fun s => (Z s).swap) t = vZ Z t := by
+  unfold vZ; rw [coneSet_swap]
+
+lemma isConeTime_swap (t : ℝ) : IsConeTime (fun s => (Z s).swap) t ↔ IsConeTime Z t := by
+  unfold IsConeTime; rw [coneSet_swap]
+
+lemma uZ_swap (t : ℝ) : uZ (fun s => (Z s).swap) t = uZ Z t := by
+  unfold uZ
+  congr 1
+  ext ts
+  simp only [uSet, mem_setOf_eq, Prod.fst_swap, Prod.snd_swap]
+  exact and_congr Iff.rfl and_comm
+
+/-- **Lemma `prop-cone-conv`, `u_Z` assertion, for right cone times** (repaired; the hypotheses
+H3 and H4 are now about the second coordinate `V`). -/
+theorem uZ_tendsto_right (hZ : Continuous Z) {Zn : ℕ → ℝ → ℝ × ℝ} (hZn : ∀ n, Continuous (Zn n))
+    (hconv : TendstoLocallyUniformly Zn Z atTop) {tn : ℕ → ℝ} {t δ : ℝ} (hδ : 0 < δ)
+    (hcone : ∀ n, IsConeTime (Zn n) (tn n))
+    (hgap : ∀ᶠ n in atTop, δ < tn n - vZ (Zn n) (tn n)) (ht : Tendsto tn atTop (𝓝 t))
+    (H1 : ∀ s, IsConeTime Z s → ∀ r ∈ Ioo (vZ Z s) s, (Z s).1 < (Z r).1 ∧ (Z s).2 < (Z r).2)
+    (H2 : ∀ s, IsConeTime Z s → Z (vZ Z s) ≠ Z s)
+    (H3 : ∀ M c : ℝ, ∃ s ≤ c, (Z s).2 < M)
+    (H4 : ∀ s < t, (Z s).2 = (Z t).2 → (∀ r ∈ Icc s t, (Z t).2 ≤ (Z r).2) →
+      ∀ ε > 0, ∃ r ∈ Ioo (s - ε) s, (Z r).2 < (Z t).2)
+    (hright : IsRightConeTime Z t) :
+    Tendsto (fun n => uZ (Zn n) (tn n)) atTop (𝓝 (uZ Z t)) := by
+  set Zs : ℝ → ℝ × ℝ := fun s => (Z s).swap
+  set Zns : ℕ → ℝ → ℝ × ℝ := fun n s => (Zn n s).swap
+  have h := uZ_tendsto_left (Z := Zs) (continuous_swap.comp hZ) (Zn := Zns)
+    (fun n => continuous_swap.comp (hZn n))
+    (uniformContinuous_swap.comp_tendstoLocallyUniformly hconv) hδ
+    (fun n => (isConeTime_swap (Z := Zn n) (tn n)).2 (hcone n))
+    (hgap.mono fun n hn => by simpa [Zns, vZ_swap] using hn) ht
+    (fun s hs r hr => by
+      rw [isConeTime_swap] at hs
+      rw [show vZ Zs s = vZ Z s from vZ_swap (Z := Z) s] at hr
+      have := H1 s hs r hr
+      exact ⟨this.2, this.1⟩)
+    (fun s hs => by
+      rw [isConeTime_swap] at hs
+      intro heq
+      apply H2 s hs
+      have := congrArg Prod.swap heq
+      simpa [Zs, vZ_swap] using this)
+    (fun M c => H3 M c) H4
+    ⟨(isConeTime_swap (Z := Z) t).2 hright.1, by simpa [Zs, vZ_swap] using hright.2⟩
+  simpa [Zs, Zns, uZ_swap] using h
+
 end GMS

@@ -129,3 +129,6 @@ conditionally, and discharge the imports later.
   `hypothesis_holds`, `conclusion_fails`): `Y` uniform on `{±1}`, `X = Y`, `μ_y = δ_{−y}`.
   `thm-no-burger-conv` is unaffected: there the convergence holds under a Skorokhod coupling with
   `Y_n → Y` a.s., so the lemma should assume convergence jointly with `Y_n`.
+* `GMSConeTimes/ConeTime.lean`: `uZ_tendsto_right` (the right-cone-time case of the `u_Z`
+  assertion of Lemma `prop-cone-conv`), from `uZ_tendsto_left` by swapping coordinates
+  (`coneSet_swap`, `vZ_swap`, `uZ_swap`).
