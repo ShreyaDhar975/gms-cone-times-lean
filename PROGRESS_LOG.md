@@ -73,3 +73,25 @@ Next (C3b, the hard core): martingale property of h(W_{t∧τ}) for planar BM ki
 without continuous-time optional stopping in Mathlib. Strategy options recorded for the user:
 build it now (blocks §3–§6), or state Shimura's results as explicit `Imported` hypotheses (as was
 done for Zaitsev's Lemmas 2.14/2.15), formalize §3–§6 conditionally, and discharge them later.
+
+### Run 2 (2026-11-28): Shimura imported, Lemma `prop-bm-cone-asymp` (second parts)
+Decision (user): state Shimura's results as explicit imported hypotheses first, formalize §3–§6
+conditionally, and discharge the imports later.
+* `GMSConeTimes/Shimura.lean`:
+  * `Imported.Shimura43`: [Shi, Eq. (4.3)] as a `Prop` hypothesis (never an axiom), for every
+    cone `K_s = {s|w₁| ≤ w₂}` and interior start point, uniformly over all standard planar BMs.
+    Faithfulness notes are in the file: closed vs open cone, uniformity in `W`.
+  * `stay_scaling`: Brownian scaling (`IsBrownianReal.smul`) turns [Shi, (4.3)] into the
+    `[0,1]`, `δ → 0` form.
+  * `Edelta_ae_eq`: in the coordinates `W = (α^{−1/2}B¹(α·), B²)`, `E_δ` is a.s. *exactly*
+    `W[0,1] + (0, 2δ^{1/2}) ⊂ K_{√α}`, and `E'_δ` is exactly the same with `K_{−√α}`. No
+    neighbourhood sandwich is needed. `isStdPlanarBM_W`: `W` is a standard planar BM.
+  * `coneAngle_eq_two_arctan`: arctan(√(1−2p)/p) = 2 arctan √(1−2p), so the openings are
+    `π − arctan(√(1−2p)/p)` and `π + arctan(√(1−2p)/p)`, matching μ, μ'.
+  * `bm_cone_asymp`, `bm_cone_asymp'`, `bm_cone_asymp_asymp`: Lemma `prop-bm-cone-asymp`, second
+    proportionalities of `eqn-bm-cone-asymp` and `eqn-bm-cone-asymp'`: `δ^{−μ}P(E_δ) → c > 0`,
+    `P(E_δ) ≍ δ^μ` and the same for `E'_δ` with `μ'`, for small `δ` (forward time `[0,1]`),
+    conditional on `Imported.Shimura43`. Axioms: propext, Classical.choice, Quot.sound only.
+
+Next: import [Shi, Thm 2] (weak convergence of the conditioned law) and derive the `G(C)` parts of
+`prop-bm-cone-asymp`; then `prop-X-asymp` (lower bounds for the word, from T1 + this lemma).
