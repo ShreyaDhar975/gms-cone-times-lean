@@ -52,7 +52,7 @@ Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean
 | Label | Content | Depends on | Difficulty |
 |---|---|---|---|
 | `prop-bm-meander` | characterization of BM conditioned to stay in quadrant | F7 (S2) | hard |
-| `prop-bm-cone-asymp` | P(E_δ ∩ G(C)) ≍ P(E_δ) ≍ δ^μ; same with μ' | F7 (S1, S2) | hard. ● second parts, conditional on `Imported.Shimura43` (`Shimura.lean`) |
+| `prop-bm-cone-asymp` | P(E_δ ∩ G(C)) ≍ P(E_δ) ≍ δ^μ; same with μ' | F7 (S1, S2) | hard. ● both parts (for `C ≥ C₀`), conditional on `Imported.Shimura43`, `Imported.Shimura2` (`Shimura.lean`, `ShimuraMeander.lean`); statement wrong for `C⁴ < 2` |
 | `prop-X-asymp` | P(Rₙ(C)) ≥ n^{−μ+o(1)}, P(Rₙ*(C)) ≥ … | `prop-burger-limit`, `prop-bm-cone-asymp`, Sheffield L3.7 | medium |
 | `prop-infinite-F` | a.s. infinitely many no-burger / no-order times and F's | `prop-X-asymp`, F6 | medium |
 | `prop-X-asymp'` | 3π/2-cone analogue, exponent μ' | as `prop-X-asymp` | medium |

@@ -93,5 +93,14 @@ conditionally, and discharge the imports later.
     `P(E_δ) ≍ δ^μ` and the same for `E'_δ` with `μ'`, for small `δ` (forward time `[0,1]`),
     conditional on `Imported.Shimura43`. Axioms: propext, Classical.choice, Quot.sound only.
 
-Next: import [Shi, Thm 2] (weak convergence of the conditioned law) and derive the `G(C)` parts of
-`prop-bm-cone-asymp`; then `prop-X-asymp` (lower bounds for the word, from T1 + this lemma).
+* `GMSConeTimes/ShimuraMeander.lean`:
+  * `Imported.Shimura2`: [Shi, Thm 2] (conditioned law → meander `P̂`, test-function form, uniform
+    over planar BMs) plus positivity of `P̂`'s time-1 marginal on open subsets of the cone
+    (from the density [Shi, (3.2)]).
+  * `bm_cone_asymp_G`: first proportionalities of `eqn-bm-cone-asymp`/`eqn-bm-cone-asymp'`:
+    `P(E ∩ G(C)) ≥ c P(E)` for all `C ≥ C₀`, small `δ`. Proof on path space with the law of the
+    path (`Gen.aemeasurable_bmLimitPathPos`), explicit continuous test functions, and a
+    countable-union argument for positivity.
+  * **Finding** `GZ_empty`: `G(C) = ∅` when `C⁴ < 2`, so the lemma's "for each `C > 1`" is false
+    for `C ∈ (1, 2^{1/4})`. This is harmless: the paper only uses large `C` (`C > 4` in
+    `prop-X-asymp`).
