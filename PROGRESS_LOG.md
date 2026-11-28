@@ -30,6 +30,25 @@ Findings:
   hypothesis "Z has no local extremum of a coordinate at the level of a cone time without
   crossing" (true a.s. for Z) and prove it for Z.
 
-Next (Stage A/B continued): covariance identification for `Zlimit` (eq. `eqn-bm-cov`); renewal lemmas
-(`prop-renewal-relation`, `prop-renewal-moment`, `prop-few-renewal`); rest of `prop-cone-conv`;
-discrete observation l.169 (F-times are cone times of Zⁿ).
+### Run 1, continued (same day)
+Proved (no `sorry`):
+* `GMSConeTimes/CorrBM.lean`: `Zlimit_cov`: the limit `Z` has the covariances of eq. `eqn-bm-cov`
+  (Var U = Var V = (1−p)/2·|t|, Cov = p/2·|t|) for p ≤ 1/2.
+* `GMSConeTimes/Renewal.lean`: `renewal_relation` (Lemma `prop-renewal-relation`), via the
+  shift/independence argument (no strong Markov property needed).
+* `GMSConeTimes/RenewalFew.lean`: `few_renewal` (Lemma `prop-few-renewal` under hypothesis
+  `eqn-few-renewal-lower`, the form used for Lemma `prop-few-F`), by a direct argument
+  P(M_n ≥ m) ≤ P(Y ≤ n)^m (no moment bounds needed).
+* `GMSConeTimes/ConeTime.lean`: `vZ_tendsto` (Lemma `prop-cone-conv`: v_{Zⁿ}(t_n) → v_Z(t) and
+  eventual equality of directions). Hypothesis 1 is used in the weaker form "strictly inside the
+  cone on (v_Z(s), s)"; hypothesis 2 is only needed for the direction claim; only the U half of
+  hypothesis 3 is used.
+
+More findings:
+* **Lemma `prop-few-renewal`, upper-bound form (`eqn-few-renewal-upper`)** is false as stated when
+  α > 1 and ν ≤ 0 (then {M_i ≥ i^ν} = {M_i ≥ 1}, of probability bounded below). The paper only
+  applies it with α < 1. Needs the hypothesis α ≤ 1.
+* Lemma `prop-renewal-moment` is not needed for the tail form of `prop-few-renewal` (direct proof).
+
+Next: u_Z part of `prop-cone-conv` with the extra non-degeneracy hypothesis; discrete observation
+l.169; then Stage C (Shimura: Brownian motion in a cone).
