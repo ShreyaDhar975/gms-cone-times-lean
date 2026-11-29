@@ -16,3 +16,5 @@ import GMSConeTimes.XAsympWords
 import GMSConeTimes.XAsympWalk
 import GMSConeTimes.XAsympBlocks
 import GMSConeTimes.XAsymp
+import GMSConeTimes.FExc
+import GMSConeTimes.FSymCount
