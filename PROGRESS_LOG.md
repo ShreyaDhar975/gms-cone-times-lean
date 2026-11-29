@@ -329,3 +329,16 @@ of length `n − m` (independent), transferred to Brownian motion uniformly over
 uniform version of Shimura's Theorem 2 (BM from `z → 0` conditioned to stay in the quadrant,
 run for time `1 − s`, `s → 0`, converges to the meander law `M̂`). Tightness
 (`prop-no-burger-tight`) and `prop-bm-meander` are then not needed for the convergence.
+
+**`thm-no-burger-conv` assembly status (in progress).** Done and compiling: `NBPaths` (`negHalf`,
+`phiS`, `rhoS`, `Gam`, `stayZ`, `Imported.MeanderLimit`), `NBShift` (`Zn_split`, `past_bound`,
+`Dm_bounds`), `NBIndep` (`integral_indep_past`), `NBTransfer` (`ZnPath_congr`, `Gam_Zn_congr`,
+`incl_low/up`, `WT_lower/upper`), `NBCompare` (`path_compare`: deterministic sup bound
+`3ζ + d + (cF+7)/√n`), and `initial_reg` now also gives `λ₁ ≤ C₀ζ²`.
+Remaining (`NBMain`): conditioning on `J'_n = {X(1−n,0)` burger-free`}` (translate of `J>n`
+by one site; the paper's version follows by translation and a `2/√n` shift of `Zⁿ`); `m = ⌈λ₀n⌉`,
+`s₀ = λ₀`; good past `G' ∩ E' ∩ F'` (`initial_reg`, `reverse_cond_reg`, `prop-few-F`, translated by
+`tr 1`); cells of the grid in `w = (orders of X(1−m,0))/√L`; per cell: path comparison, sandwich
+of `J'_n` between `UpW L g` and `UpW L (g+2d)` for the future word `tr (−m) X`, independence
+(`integral_indep_past`) and translation, weighted transfers, `MeanderLimit` at `(√(1−s₀)g, s₀)`;
+sum over cells.
