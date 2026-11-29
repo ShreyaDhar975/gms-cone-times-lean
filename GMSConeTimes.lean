@@ -24,3 +24,4 @@ import GMSConeTimes.FSym
 import GMSConeTimes.FSymMain
 import GMSConeTimes.KRegWalk
 import GMSConeTimes.KReg
+import GMSConeTimes.FRegSub

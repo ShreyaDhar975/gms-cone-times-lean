@@ -242,3 +242,11 @@ New files `FExc.lean`, `FSymCount.lean`, `BMImports.lean`, `FSymProb.lean`, `FSy
   `Shimura43`, `Shimura2`, `BMSupport`, `BMNotAtMin`. Proof as in the paper, in window language:
   `incl_past` (few orders in `X(1,K_n)` + few `F`'s ⇒ the past `X(1−⌊ε̃K_n⌋, 0)` has few burgers),
   independence of past and `K_n`, `prop-few-F` (`few_F_of_shimura`) and `prop-infinite-F`.
+
+### Run 3 (cont.): Lemma `prop-F-regularity-subsequence`
+
+`FRegSub.lean`: `F_regularity_subsequence` — there are `ε₀, q₀` such that for `ε ≤ ε₀` and every
+`j` some `m ≥ j` has `q₀ P(J > m) ≤ P(E_m(ε))` (`E_m(ε)` read on `X(−m,−1)`). Proof as in the
+paper: `Kin_eq_iff` (`{K_n = m+1} = {X(1,m)` has no burgers`} ∩ Rest_m`, with `Rest_m` depending
+on `X_{m+1..n}`), `cO_appended`, independence, pigeonhole over `m`, translation invariance.
+The paper's "slightly smaller `ε`" step is not needed.
