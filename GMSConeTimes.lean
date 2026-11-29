@@ -12,3 +12,7 @@ import GMSConeTimes.ShimuraMeander
 import GMSConeTimes.InfiniteF
 import GMSConeTimes.FewF
 import GMSConeTimes.CondLawCounterexample
+import GMSConeTimes.XAsympWords
+import GMSConeTimes.XAsympWalk
+import GMSConeTimes.XAsympBlocks
+import GMSConeTimes.XAsymp

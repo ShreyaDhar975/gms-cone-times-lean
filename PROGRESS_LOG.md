@@ -152,3 +152,52 @@ Largest remaining pieces, in dependency order:
 3. §4 (F-regularity), §5 (`thm-no-burger-conv`), §6 (`prop-J-reg-var`, …), Appendix A,
    `thm-cone-limit`.
 4. §2: an infinite-volume version of Sheffield's bijection, then `thm-loop-limit`.
+
+
+### Run 3 (2026-11-28): Lemmas `prop-X-asymp`, `prop-X-asymp'` (lower bounds)
+
+New files `XAsympWords.lean`, `XAsympWalk.lean`, `XAsympBlocks.lean`, `XAsymp.lean` (≈2050 lines).
+
+* **Main results** (conditional on `Imported.Shimura43`, `Imported.Shimura2`; Brownian motion is
+  supplied as four independent standard BMs `B` on some probability space, since Mathlib does not
+  construct BM; the conclusions do not mention `B`):
+  * `X_asymp_noBurger`: `P(X(−n,−1) has no burgers) ≥ c_ε n^{−μ−ε}`;
+  * `X_asymp_noOrder`: `P(X(1,n) has no orders) ≥ c_ε n^{−μ−ε}`;
+  * `X_asymp'`: `P(X(1,i) has a burger ∀ i ∈ [1,n]) ≥ c_ε n^{−μ'−ε}`.
+  These are exactly the premises of `infinite_noBurger`, `infinite_noOrder`, `infinite_flex`,
+  `few_F`, which are now discharged: `infinite_noBurger_of_shimura`, `infinite_noOrder_of_shimura`,
+  `infinite_flex_of_shimura`, `few_F_of_shimura`. So `prop-infinite-F` and `prop-few-F`
+  (unconditional form) depend only on Shimura's results.
+* **Scope.** The regularity conditions in `R_n(C)`, `R_n^*(C)`, `R'_n(C)` (upper bounds on the
+  numbers of orders/burgers, `|X(1,n)| ≤ C n^{1/2}`) are not part of the formal statements; the
+  proofs give lower bounds `≥ ⌊θ√n⌋` on the counts of the other type as a by-product. Nothing
+  downstream formalized so far uses the upper bounds; `prop-J-reg-var` and §4 will need them
+  (to be added when those are done).
+* **Route.** The paper's multi-block argument is organized as a recursion
+  `P(Q(N)) ≥ b δ^μ P(Q(⌊δN⌋))` (`rec_lower`, `assemble`), with `δ^λ = b δ^μ`,
+  `λ = μ + log b / log δ ≤ μ + ε` for small `δ` (`exponent`).
+  * Deterministic composition of reduced words: `compA`, `compB`, `compC` (`XAsympWords`).
+  * Window counts from the `Y`-walk: Lindley bound (`lindley`), `#b-burgers − #b-orders = walk
+    increment` (`cB_sub_cO`), `X` vs `Y` windows (`cB_window_Y`, `cO_window_le_Y`,
+    `cO_Y_le_window`: same burgers; order counts differ by at most `#F`).
+  * Block estimates `blockA`, `blockB`, `blockC`: walk events are contained in the block events
+    up to the bad event `{#F ≥ η√L}` (probability → 0 by Sheffield's `flex_count_small`); the
+    walk events contain `{Φ(Zᴸ) > 0}` for explicit continuous test functions `Φ` on
+    `C([−1,1], ℝ²)` (sup-norm functionals `NP`, `NM`); `E Φ(Zᴸ) → E Φ(Z)` by `burger_limit`;
+    `E Φ(Z) ≥ P(E_δ' ∩ G(C)) ≥ c δ^μ` by `prop-bm-cone-asymp` (`cone_constants`), with `b`
+    independent of `δ`.
+  * `blockA` reads the block backward, i.e. uses negative times of the two-sided limit `Z`; these
+    are identified with forward times of `Z` built from `B ∘ σ`, `σ = (2 3 0 1)` (`Zlimit_neg`).
+  * Small `N`: explicit words (`h…hc…c`, `H…HC…C`) of probability `≥ ((1−p)/4)^N`
+    (`measure_word_ge`).
+* **Finding (minor): the paper's last block can be impossible.** In the proof of `prop-X-asymp`,
+  `𝕜_n` is the least `k` with `δ^k n ≤ 1`. If `1 < δ^{𝕜_n−1} n < 2`, the block
+  `k = 𝕜_n` is the single letter at `−1`, and condition 2 of `E_{n,𝕜_n}` asks it to contain at least
+  `C^{−1}(δ^{𝕜_n−1}n)^{1/2} > 0` hamburger orders *and* as many cheeseburger orders. So
+  `⋂_k E_{n,k} = ∅` for infinitely many `n`, and "`P(⋂_{k>k_*} E_{n,k})` is at least a positive
+  constant" is false. (Also, `⌊δ^k n⌋ = ⌊δ^{k−1} n⌋` gives empty blocks.) The same happens in
+  `prop-X-asymp'`. Fix (used here): stop the blocks at scale `≈ m_*` and handle the final segment
+  by an explicit word, comparing integer counts with `⌊θ√M⌋`. Separately, in `prop-X-asymp'` the
+  `F`-count thresholds use `ξ_{⌊δ^k n⌋}` in condition 5 of `E'_{n,k}` but `ξ_{⌊δ^{k−1}n⌋}` in
+  condition 5 of `Ẽ'_{n,k}`, so `Ẽ' ⊆ E'` needs `ξ` monotone in the right direction; the
+  formalization uses one threshold `η√L` throughout.

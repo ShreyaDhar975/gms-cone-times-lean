@@ -53,13 +53,13 @@ Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean
 |---|---|---|---|
 | `prop-bm-meander` | characterization of BM conditioned to stay in quadrant | F7 (S2) | hard |
 | `prop-bm-cone-asymp` | P(E_δ ∩ G(C)) ≍ P(E_δ) ≍ δ^μ; same with μ' | F7 (S1, S2) | hard. ● both parts (for `C ≥ C₀`), conditional on `Imported.Shimura43`, `Imported.Shimura2` (`Shimura.lean`, `ShimuraMeander.lean`); statement wrong for `C⁴ < 2` |
-| `prop-X-asymp` | P(Rₙ(C)) ≥ n^{−μ+o(1)}, P(Rₙ*(C)) ≥ … | `prop-burger-limit`, `prop-bm-cone-asymp`, Sheffield L3.7 | medium |
-| `prop-infinite-F` | a.s. infinitely many no-burger / no-order times and F's | `prop-X-asymp`, F6 | medium. ● conditional on the `prop-X-asymp` lower bound (`InfiniteF.lean`) |
-| `prop-X-asymp'` | 3π/2-cone analogue, exponent μ' | as `prop-X-asymp` | medium |
+| `prop-X-asymp` | P(Rₙ(C)) ≥ n^{−μ+o(1)}, P(Rₙ*(C)) ≥ … | `prop-burger-limit`, `prop-bm-cone-asymp`, Sheffield L3.7 | medium. ● lower bounds for the no-burger / no-order events, conditional on Shimura (`XAsymp.lean`: `X_asymp_noBurger`, `X_asymp_noOrder`); regularity conditions of Rₙ(C) not included |
+| `prop-infinite-F` | a.s. infinitely many no-burger / no-order times and F's | `prop-X-asymp`, F6 | medium. ● conditional only on Shimura (`InfiniteF.lean`, `XAsymp.lean`: `infinite_*_of_shimura`) |
+| `prop-X-asymp'` | 3π/2-cone analogue, exponent μ' | as `prop-X-asymp` | medium. ● lower bound for {X(1,i) has a burger ∀ i ≤ n}, conditional on Shimura (`X_asymp'`) |
 | `prop-renewal-relation` | P(∩E_{i_k}) = ∏P(E_{i_k − i_{k−1}}) | F6 only | easy–medium |
 | `prop-renewal-moment` | E M_n^k ≤ n^{k(1−α)+o(1)} | `prop-renewal-relation` | medium |
 | `prop-few-renewal` | P(∃ i ≥ n, M_i ≥ i^ν) = o^∞(n) | `prop-renewal-moment` | medium |
-| `prop-few-F` | few F's in X(1,i) | `prop-few-renewal`, `prop-X-asymp'` | medium. ● unconditional form, conditional on the `prop-X-asymp'` lower bound (`FewF.lean`) |
+| `prop-few-F` | few F's in X(1,i) | `prop-few-renewal`, `prop-X-asymp'` | medium. ● unconditional form, conditional only on Shimura (`FewF.lean`, `few_F_of_shimura`) |
 
 ### §4 F-regularity (`prop-F-regularity`, `prop-F-regularity-subsequence`, `prop-F-symmetry`, `prop-K-regularity`, `prop-Z-cond-limit`, `prop-pos-stack`, `prop-empty-burger-ratio`, `prop-F-induct`): hard; conditional-law arguments.
 
