@@ -250,3 +250,50 @@ New files `FExc.lean`, `FSymCount.lean`, `BMImports.lean`, `FSymProb.lean`, `FSy
 paper: `Kin_eq_iff` (`{K_n = m+1} = {X(1,m)` has no burgers`} ∩ Rest_m`, with `Rest_m` depending
 on `X_{m+1..n}`), `cO_appended`, independence, pigeonhole over `m`, translation invariance.
 The paper's "slightly smaller `ε`" step is not needed.
+
+### Run 3 (cont.): rest of §4 — Lemmas `prop-Z-cond-limit`, `prop-pos-stack`, `prop-empty-burger-ratio`, `prop-F-induct`, Proposition `prop-F-regularity`
+
+New files `StackImports.lean`, `StackWords.lean`, `StackCont.lean`, `StackCore.lean`,
+`PosStack.lean`, `FReg.lean`.
+
+* **New imported hypotheses** (`StackImports.lean`), both about the negative-time half of `Z`:
+  * `Imported.MeanderUniform`: for every `q > 0` there is `δ > 0` such that for **every** starting
+    point `z` in the open quadrant, `P(z + Z` stays in the open quadrant on `[−1,0]` and ends in
+    `(δ,∞)²) ≥ (1 − q) P(z + Z` stays in the closed quadrant`)`. This is the corrected eq.
+    `eqn-delta-inf` (final positions, not increments). It is *not* a textbook statement: it follows
+    from Shimura's Theorem 2 (meander limit at the corner), its half-plane case near the edges, and
+    continuity elsewhere — the paper's own justification is at this level of detail.
+  * `Imported.MinCDFCont`: `a ↦ P(min_{[−1,0]} Z_b ≥ −a)` is continuous (reflection principle).
+  The third fact anticipated earlier (`P(min ≥ −ζ) ≤ Cζ`) is **not needed**: only `G_b(ζ) → 0`,
+  which follows from continuity and `Z(0) = 0` (`PS.G_small`).
+* `StackWords`: `cO_comb` (orders of `uv` ≥ orders of `u` + orders of `v` − burgers of `u`),
+  `noBurger_imp`; walk bounds for the window `X(1−L,0)`: `cB = max_{[−L,0]}(−D_b)` (`cB_le_neg`,
+  `neg_le_cB`) and `cO − cB ≥ D_b(−L) − cF` (`cO_sub_cB_ge`).
+* `StackCont`: path functionals `Nc`, `N2`, `eN`; test functions; `eventually_lower_bad`,
+  `eventually_upper` (uses measurability of `Zⁿ`); transfers `T1` (lower), `T2` (upper, via a
+  negative-time interpolation lemma `grid_neg`), `T3` (one coordinate).
+* `StackCore.core`: for `q ∈ (0,1)` there is `δ` such that for every `ε` there are `ρ, θ` with,
+  for all large `L` and **all** starting points `a ≥ ε`: `P(LowW L a δ) ≥ ρ` and
+  `(1−q) P(UpW L (a+θ)) ≤ P(LowW L a δ)`. Grid of starting points in `[ε/4, H]²`, monotonicity,
+  uniform continuity of the minimum's law (`MinCDFCont`), tail of `‖Z‖` for coordinates `> H`,
+  positivity from `BMSupport`. **Route decision:** this event-level uniform statement replaces the
+  Prokhorov-distance statement of `prop-Z-cond-limit`; it is exactly what the later proofs use.
+* `PosStack`: **`pos_stack`** (Lemma `prop-pos-stack`, conditioning on any event `C` determined by
+  `X_{−m} … X_{−1}` on which `X(−m,−1) = r`, e.g. `C = {X_{−m}…X_{−1} = x}`; `δ₀` depends only on
+  `q, λ`), `top_bound` (eq. `eqn-top-bound`), `bottom_bound` (eq. `eqn-bottom-bound`).
+* `FReg`: **`F_induct`** (Lemma `prop-F-induct`) and **`F_regularity`** (Proposition
+  `prop-F-regularity`, as: `∀ q > 0 ∃ ε₀ > 0 ∀ ε ∈ (0,ε₀]`, eventually `a_n(ε) ≥ 1 − q`; this is
+  `lim_{ε→0} liminf a_n(ε) = 1` since `a_n ≤ 1`), conditional on `Shimura43`, `Shimura2`,
+  `BMSupport`, `BMNotAtMin`, `MeanderUniform`, `MinCDFCont`.
+* **Simplification (route decision): `prop-F-induct` needs no intermediate time `m̃` and no
+  separate Lemma `prop-empty-burger-ratio`.** Split `{J > n}` by the past `X(−m,−1)`: good pasts
+  (`≥ ζ√m` orders of each type, `F_m`) — `pos_stack`; bad pasts — `bottom_bound` gives
+  `≤ β P(J > m)`; `F_m^c` — superpolynomially small. And `q₀ P(J > m) ≤ P(E_m(ε)) ≤ P(J>n)/ρ +
+  P(F_m^c)` by `top_bound`. With `β = q q₀ ρ/8` and `P(J > n) ≥ c n^{−μ−1}` this gives
+  `a_n(ε) ≥ (1 − q/2)(1 − q/4) ≥ 1 − q`. The paper's ratio statement
+  `eqn-empty-burger-ratio` conditions on `E_m(ζ)^c ∩ {J > m}`, whose probability needs an extra
+  lower bound (the paper's `P(E_m(ζ)^c ∩ F_m | E_{m₀}(ε), J > m) ≳ 1` step); the reorganized proof
+  avoids conditioning on that event.
+* The induction in `F_regularity` uses `λ = 1/4`: from one `m ≥ m_*` with `a_m(ε) ≥ q₀`
+  (`F_regularity_subsequence`), strong induction gives `a_n(ε) ≥ 1 − q` for all `n ≥ 4m/3`
+  (for `n > 4m` use `m' = ⌊n/2⌋`).
