@@ -342,3 +342,27 @@ by one site; the paper's version follows by translation and a `2/√n` shift of 
 of `J'_n` between `UpW L g` and `UpW L (g+2d)` for the future word `tr (−m) X`, independence
 (`integral_indep_past`) and translation, weighted transfers, `MeanderLimit` at `(√(1−s₀)g, s₀)`;
 sum over cells.
+
+### Run 3 (cont.): **Theorem `thm-no-burger-conv`** (`NBThm.lean`, `no_burger_conv`)
+
+Conditional on `Shimura43`, `Shimura2`, `BMSupport`, `BMNotAtMin`, `MeanderUniform`, `MinCDFCont`
+and the **new imported hypothesis `Imported.MeanderLimit`** (`NBPaths.lean`): a uniform form of
+[Shi, Theorem 2] — there is a law `M̂` (the meander `Ẑ(−·)`) such that for bounded 1-Lipschitz
+`F`, Brownian motion started at `z → 0` in the quadrant, run for time `1 − s` (`s → 0`), preceded by
+a segment from `0` and conditioned to stay in the quadrant, has `E[F] → ∫F dM̂`, uniformly. This is
+how the paper itself uses Shimura's theorem in the proof of Lemma `prop-bm-meander`.
+
+Statement: `E[F(Zⁿ|_{[−1,0]}) | X(1−n,0)` burger-free`] → ∫F dM̂` for bounded 1-Lipschitz `F`
+(this determines convergence in law). FAITHFULNESS: `X(1−n,0)` is the translate of the paper's
+`X(−n,−1)` by one site, matching the indexing of `Zⁿ`; the two are equivalent by translation
+invariance up to a `2/√n` shift of the path.
+
+**Route (differs from the paper).** No tightness (`prop-no-burger-tight`), Prokhorov, Skorokhod,
+regular conditional laws or `prop-bm-meander`/`prop-cond-law-conv` are used (the latter is false
+as stated, see `CondLawCounterexample.lean`). Instead: cut at `m = ⌈λ₀n⌉` with `λ₀ ≲ ζ²` from
+`initial_reg`; good pasts (`G' ∩ E' ∩ F'`, probability `≥ 1 − 3η` given `J'_n`); a grid of cells in
+`w = h/√L`; on each cell the path is within `3ζ + 2d` of `Γ_{√(1−λ₀) g, λ₀}(future walk)`
+(`path_compare`), `J'_n` is sandwiched between `UpW` events of the future word, the future is
+independent of the past (`integral_indep_past`, needed because `Y` depends on the infinite past),
+the weighted transfers `WT_lower/upper` move to Brownian motion, and `MeanderLimit` identifies the
+limit (`cell_estimate`, `cell_arith`).
