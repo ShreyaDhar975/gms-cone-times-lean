@@ -50,13 +50,15 @@ lemma real_split (A B : Set Seq) (hB : MeasurableSet B) :
 
 variable {Ω' : Type} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
 
+set_option maxHeartbeats 800000 in
 /-- **Lemma `prop-initial-reg`** (conditional on the imported results). -/
 theorem initial_reg (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
     (Sup : Imported.BMSupport) (NotMin : Imported.BMNotAtMin) (MU : Imported.MeanderUniform)
     (MC : Imported.MinCDFCont) (B : Fin 4 → ℝ≥0 → Ω' → ℝ) (hB : ∀ i, IsBrownianReal (B i) P')
     (hind : iIndepFun (fun i ω => fun t => B i t ω) P') (p : unitInterval) (hp0 : 0 < (p : ℝ))
-    (hp : (p : ℝ) < 1 / 2) {q ζ : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (hζ : 0 < ζ) :
-    ∃ lam0 lam1 : ℝ, 0 < lam0 ∧ lam0 ≤ lam1 ∧ lam1 ≤ 1 / 2 ∧ ∃ n0 : ℕ, ∀ n ≥ n0, ∃ m : ℕ,
+    (hp : (p : ℝ) < 1 / 2) : ∃ C0 : ℝ, 0 < C0 ∧ ∀ {q ζ : ℝ}, 0 < q → q < 1 → 0 < ζ →
+    ∃ lam0 lam1 : ℝ, 0 < lam0 ∧ lam0 ≤ lam1 ∧ lam1 ≤ 1 / 2 ∧ lam1 ≤ C0 * ζ ^ 2 ∧
+      ∃ n0 : ℕ, ∀ n ≥ n0, ∃ m : ℕ,
       lam0 * n ≤ m ∧ (m : ℝ) ≤ lam1 * n ∧
         (1 - q) * (mu p (Jn n)).toReal ≤ (mu p (Jn n ∩ Gm m ζ n)).toReal := by
   obtain ⟨ε, hε, hreg⟩ := F_regularity Shi Shi2 Sup NotMin MU MC B hB hind p hp0 hp
@@ -68,6 +70,7 @@ theorem initial_reg (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
   have hNr : (1 : ℝ) ≤ N := by exact_mod_cast hN1
   obtain ⟨cs, hcs, hUR'⟩ := hUR N (le_max_left _ _)
   obtain ⟨cu, hcu, a0, ha0, hu⟩ := u_lower B hB hind p Shi hp0 hp
+  refine ⟨1 / cs ^ 2, by positivity, fun {q ζ} hq0 hq1 hζ => ?_⟩
   set μ := coneMu p
   have hμ : 0 ≤ μ := coneMu_nonneg
   set A := ⌈2 * μ⌉₊ + 1
@@ -152,8 +155,20 @@ theorem initial_reg (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
     filter_upwards [this.eventually_ge_atTop ((m1 : ℝ) + 1)] with n hn
     exact hn.trans_eq (by ring)
   obtain ⟨n0, hn0⟩ := eventually_atTop.1 (hn1.and (hn2.and (eventually_ge_atTop (2 * L0 + 2))))
+  have hlamC : lam1 ≤ 1 / cs ^ 2 * ζ ^ 2 := by
+    rw [hlam1, div_le_iff₀ (by positivity)]
+    have : cs ^ 2 ≤ (cs * x) ^ 2 := by
+      have hx2 : 1 ≤ x ^ 2 := by nlinarith
+      rw [mul_pow]
+      calc cs ^ 2 = cs ^ 2 * 1 := by ring
+        _ ≤ cs ^ 2 * x ^ 2 := mul_le_mul_of_nonneg_left hx2 (sq_nonneg _)
+    have h2 : 1 / cs ^ 2 * ζ ^ 2 * (cs * x) ^ 2 = ζ ^ 2 * ((cs * x) ^ 2 / cs ^ 2) := by
+      field_simp
+    rw [h2]
+    have : 1 ≤ (cs * x) ^ 2 / cs ^ 2 := by rw [le_div_iff₀ (by positivity)]; linarith
+    nlinarith [sq_nonneg ζ]
   refine ⟨lam0, lam1, hlam0pos, div_le_self hlam1pos.le (by linarith),
-    by rw [hlam1]; exact hxc, n0, fun n hn => ?_⟩
+    by rw [hlam1]; exact hxc, hlamC, n0, fun n hn => ?_⟩
   obtain ⟨hn1', hn2', hn3'⟩ := hn0 n hn
   have hnr : (0 : ℝ) < n := by
     have : (1 : ℕ) ≤ n := by omega
