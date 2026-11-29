@@ -297,3 +297,35 @@ New files `StackImports.lean`, `StackWords.lean`, `StackCont.lean`, `StackCore.l
 * The induction in `F_regularity` uses `λ = 1/4`: from one `m ≥ m_*` with `a_m(ε) ≥ q₀`
   (`F_regularity_subsequence`), strong induction gives `a_n(ε) ≥ 1 − q` for all `n ≥ 4m/3`
   (for `n > 4m` use `m' = ⌊n/2⌋`).
+
+### Run 3 (cont.): §5 — Lemmas `prop-J-compare`, `prop-F-pos`, `prop-upper-regularity-subsequence`, `prop-initial-reg`, `prop-reverse-cond-regularity`
+
+New files `JCompare.lean`, `FPos.lean`, `UpperReg.lean`, `InitialReg.lean`, `RevCond.lean`. No new
+imported hypotheses (Sheffield's Lemma 3.13 is `Sheffield.wordlength`, proved in the Sheffield
+formalization; `prop-reverse-length` was already `GMS.reverse_length`).
+
+* `J_compare` (Lemma `prop-J-compare`): `P(J > Nn) ≥ (c N^{−μ} − η) P(J > n)` for large `n`. Uses
+  `u_lower` (`u(kk a) ≥ c a^{2μ}` from Lemma `prop-bm-cone-asymp` applied to `B ∘ σ`), `T1_up`.
+* `F_pos` (Lemma `prop-F-pos`): second moment with the renewal identity `renewal_Ev`, a
+  self-contained second-moment inequality `second_moment` (Mathlib has no Paley–Zygmund), and the
+  block-sum bookkeeping `Sm`. **Minor finding:** in the paper's proof, "each term in the big sum
+  of (eqn-B-expand) is at most `E(B_n)`" compares a block of length `Nn` with one of length
+  `(N−1)n`; we use blocks of equal length `(N−1)n` (then `N+1` of them), which gives the same
+  conclusion.
+* `upper_reg` (Lemma `prop-upper-regularity-subsequence`, for **every** `n`, `m ∈ [n, Nn]`).
+  **Simplification:** decomposing by the *last* time `i ∈ [n, Nn]` with `X(1,i)` burger-free
+  (whose event factors as `{X(1,m)` burger-free`} ∩ R_m`, `R_m` measurable w.r.t. the future)
+  replaces the paper's `K_{N^k}` and needs no `F` symbol.
+* `initial_reg` (Lemma `prop-initial-reg`), with `α = e^{−x}`; the key limit
+  `α/ρ̂(α) ≲ x^{2μ}e^{−x} → 0` is `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`.
+* `reverse_cond_reg` (Lemma `prop-reverse-cond-regularity`), same scheme as `F_induct`.
+
+**Plan for `thm-no-burger-conv` (design note).** Direct approximation for bounded Lipschitz test
+functions `F` instead of tightness + Prokhorov + Skorokhod + `prop-bm-meander`: condition on the
+past `X_{−m}…X_{−1}` with `m` from `initial_reg` (small initial piece), `reverse_cond_reg` and
+`F_m`; replace the past piece by a linear segment (Lipschitz error `≲ ζ`); the future is the walk
+of length `n − m` (independent), transferred to Brownian motion uniformly over the parameters
+`(z, s) = ((h,c)/√n, m/n)` by a grid argument as in `StackCore.core`; finally an imported
+uniform version of Shimura's Theorem 2 (BM from `z → 0` conditioned to stay in the quadrant,
+run for time `1 − s`, `s → 0`, converges to the meander law `M̂`). Tightness
+(`prop-no-burger-tight`) and `prop-bm-meander` are then not needed for the convergence.
