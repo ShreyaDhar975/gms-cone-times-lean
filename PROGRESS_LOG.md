@@ -229,3 +229,16 @@ New files `FExc.lean`, `FSymCount.lean`, `BMImports.lean`, `FSymProb.lean`, `FSy
   by increments `U_1 − U_s ≥ δ`, and eq. `eqn-delta-inf` (an infimum over all `ε₁, ε₂ > 0`) is
   false with that definition (for large `ε₁, ε₂` the conditioning is vacuous). It should be stated
   for the final position `ε₁ + (U_{−1} − U_{−s}) ≥ δ` (and similarly for `V`).
+
+### Run 3 (cont.): Lemma `prop-K-regularity`
+
+`KRegWalk.lean`, `KReg.lean`.
+* **New imported hypothesis** `Imported.BMNotAtMin`: for each coordinate `b` of `Z`,
+  `P(Z_b(1) − min_{[0,1]} Z_b ≤ c) → 0` as `c → 0` (no atom at `0`; standard).
+* `few_burgers_small`: `P(X(1,m)` has `< c√m` burgers of type `b`) `≤ η` for large `m`, small `c`
+  (walk ≥ suffix increments; a grid-to-path interpolation lemma `grid_bound`; a sharper
+  portmanteau lemma `eventually_lower'`).
+* **`K_regularity`** (Lemma `prop-K-regularity`, same `q₀` as `F_symmetry`), conditional on
+  `Shimura43`, `Shimura2`, `BMSupport`, `BMNotAtMin`. Proof as in the paper, in window language:
+  `incl_past` (few orders in `X(1,K_n)` + few `F`'s ⇒ the past `X(1−⌊ε̃K_n⌋, 0)` has few burgers),
+  independence of past and `K_n`, `prop-few-F` (`few_F_of_shimura`) and `prop-infinite-F`.
