@@ -201,3 +201,31 @@ New files `XAsympWords.lean`, `XAsympWalk.lean`, `XAsympBlocks.lean`, `XAsymp.le
   `F`-count thresholds use `ξ_{⌊δ^k n⌋}` in condition 5 of `E'_{n,k}` but `ξ_{⌊δ^{k−1}n⌋}` in
   condition 5 of `Ẽ'_{n,k}`, so `Ẽ' ⊆ E'` needs `ξ` monotone in the right direction; the
   formalization uses one threshold `η√L` throughout.
+
+### Run 3 (cont.): §4 begins — Lemma `prop-F-symmetry`
+
+New files `FExc.lean`, `FSymCount.lean`, `BMImports.lean`, `FSymProb.lean`, `FSym.lean`,
+`FSymMain.lean`.
+
+* **New imported hypothesis** `Imported.BMSupport` (support theorem for the limit `Z`: every
+  continuous path with `f(0)=0` on `[−T,T]` has `P(‖Z − f‖ < r) > 0`). Mathlib lacks it; it is a
+  premise of `F_symmetry`, like the Shimura imports.
+* `F`-excursions in window language (`FExc`): `Present`, `AppF`, `phiF` (= the paper's `φ` for an
+  `F`), `Kin` (= `K_i^n`); `window_burger_iff`, `appF_iff` (`AppF X i j ↔ φ(j) ≤ i`), `noncross`
+  (`F`-intervals are nested or disjoint).
+* **`F_symmetry`** (Lemma `prop-F-symmetry`), conditional on `Shimura43`, `Shimura2`, `BMSupport`.
+* **Finding: the paper's counting step `eqn-A(ep)-sum` is false as written.** For an interval
+  `I = [φ(j), j]`, the number of `i ∈ [φ(j), j−1]` with `i ≥ φ(j) + ε|I|` is `|I| − ⌈ε|I|⌉`, not
+  `≥ (1−ε)|I|` (it is `0` for `|I| = 1`). With many short maximal intervals the inequality fails.
+  **Corrected proof** (simpler, no maximal-interval decomposition): group `i ∈ [1, n/2]` by the
+  value of `K_i`; distinct values give disjoint intervals (non-crossing + maximality of `K_i`, on
+  the event `Ga = {K_i ≤ n ∀ i}`); long excursions lose at most a fraction `ε + 1/L`, the one
+  excursion through `0` loses at most `εn`, and short excursions (`K_i − φ(K_i) < L`) are rare in
+  expectation since `K_0^n → ∞` in probability (`prop-infinite-F`) — `count_bad`, `main_ineq`.
+  The paper's other uses of `Q_n` (cone times; facts (c)–(e)) are not needed: `Ga` follows from a
+  walk event (`Ga_of_walk`) whose probability is bounded below by `prop-burger-limit` and
+  `BMSupport` (`integral_Psi_pos`, `eventually_Ga`).
+* **Finding (typo-level), noted for later:** in the proof of `prop-pos-stack`, `G^s(δ)` is defined
+  by increments `U_1 − U_s ≥ δ`, and eq. `eqn-delta-inf` (an infimum over all `ε₁, ε₂ > 0`) is
+  false with that definition (for large `ε₁, ε₂` the conditioning is vacuous). It should be stated
+  for the final position `ε₁ + (U_{−1} − U_{−s}) ≥ δ` (and similarly for `V`).
