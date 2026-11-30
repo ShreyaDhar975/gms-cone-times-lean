@@ -668,3 +668,15 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   with `q₀ P(I > m) ≤ P(E_m(ε))`, `E_m(ε)` = `X(1,m)` order-free with `≥ ε√m` burgers of each
   type. Next: the analogue of `prop-F-induct` (needs forward `pos_stack`/`top_bound`/
   `bottom_bound` and the stack transfers for positive times) and **`prop-ancestor-reg`**.
+  **Design for the remaining `prop-ancestor-reg` chain (forward stack argument).** Past word
+  `X(1,m)` (no orders, `h_b` burgers of type `b`), future word `X(m+1,n)`:
+  sufficient: `cO_b(fut) + cF(fut) ≤ h_b ∀b ⇒ X(1,n)` order-free (`XA.compB`); necessary:
+  `X(1,n)` order-free `⇒ cO_b(fut) ≤ h_b` (`AO.noOrd_uv`); burgers of `X(1,n)` are
+  `≥ h_b + cB_b(fut) − cO_b(fut) − cF(fut)` (`XA.foldC`). Walk: `cO_b(X(1,L)) ≤ −min_{j≤L} D_b(j)`
+  `+ …` and `−D_b(j) ≤ cO_b + cF` (`AO.neg_dB_le`). Continuum statements for positive times come
+  from the negative-time imports (`MeanderUniform`, `MinCDFCont`, `BMSupport`) applied to
+  `XA.Bs B` (`XA.Zlimit_neg`, `AO.Bs_Bs`: the positive half of `Z(B)` is the negative half of
+  `Z(Bs B)` reflected). Files to write: `AppStack` (forward analogues of `StackWords`,
+  `StackCont` transfers `T1/T2` for windows `X(1,L)` and test functions on `[0,1]`, `StackCore`'s
+  `core`), `AppPosStack` (`pos_stackB`, `top_boundB`, `bottom_boundB`), `AppReg` (`F_inductB`,
+  **`ancestor_reg`**).
