@@ -711,3 +711,9 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   argument for **`thm-no-order-conv`** (mirrors of `FPos`, `UpperReg`, `InitialReg`, `NB*`; the
   meander import for positive times via `Bs B`), then `prop-I-reg-var` (mirror of `RVMain`),
   then `P_reg_var` unconditional, then `thm-cone-limit-forward`.
+* `AppICompare.lean`: **`I_compare`** (analogue of `prop-J-compare`: `P(I > Nn) ≥ (cN^{−μ} − η)
+  P(I > n)`), via `ancestor_reg`, `lower_CO`, `T1_upB`, `u_lower` for `Bs B`. Next: `AppFPos`
+  (mirror of `FPos`: `P(∃ i ∈ [n, Nn], X(−i,−1)` order-free`) ≥ b`, renewal identity for
+  backward no-order times `Ev'_i ∩ Ev'_j = Ev'_i ∩ {X(−j,−i−1)` order-free`}` via `reduce_uv`),
+  `AppUpper` (mirror of `UpperReg`, Sheffield's `wordlength`), `AppInit` (mirror of
+  `InitialReg`), then the `NB*` cell argument.
