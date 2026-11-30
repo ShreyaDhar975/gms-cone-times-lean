@@ -366,3 +366,41 @@ as stated, see `CondLawCounterexample.lean`). Instead: cut at `m = ⌈λ₀n⌉`
 independent of the past (`integral_indep_past`, needed because `Y` depends on the infinite past),
 the weighted transfers `WT_lower/upper` move to Brownian motion, and `MeanderLimit` identifies the
 limit (`cell_estimate`, `cell_arith`).
+
+
+### Run 4 (2026-11-29): §6.1 — **Proposition `prop-J-reg-var`** and **Proposition `prop-late-F`**
+
+New files `RVBasic`, `RVCells`, `RVRatio`, `RVLimit`, `RVMain`, `LateF` (≈2000 lines). Both results
+are conditional on exactly the imports of `thm-no-burger-conv`; **no new imported hypotheses**.
+Axioms of the main theorems: propext, Classical.choice, Quot.sound.
+
+* `no_burger_conv_cont` (`RVBasic`): `thm-no-burger-conv` for all bounded continuous test functions
+  (Mathlib portmanteau `tendsto_iff_forall_lipschitz_integral_tendsto`).
+* **`J_reg_var`** (`RVMain`): for `c > 1`, `P(J > ca)/P(J > a) → c^{−μ}` as `a → ∞` (real `a`,
+  `P(J > x) = P(Jn ⌊x⌋₊)`, and `Jn k = {J > k}` by `Jn_eq_J`).
+  * `ratio_key` (`RVRatio`): the paper's display `P(J > cn | J > n) → E Φ_c(Z̃(1))`, proved by
+    splitting into the past `X(1−n,0)` and the independent future, a finite grid of cells of past
+    order counts clipped at a level `A` (`integral_cells`, `sum_cells`), the sandwich
+    `lower_cell`/`upper_cell` (the latter with a tail event for clipped coordinates,
+    `tail_bound` from Sheffield's Lemma 3.13), the transfers `T1_up`/`T2`, and the endpoint
+    comparison `endpoint_bounds` (`cO ≤ √n Zⁿ(−1) ≤ cO + cF`).
+  * `ratio_limit` (`RVLimit`): the limit `f(c)` exists along any filter with `n → ∞`,
+    `L/n → c − 1`; `f` is antitone, multiplicative (`f_mul`) and `≥ c₀ N^{−μ}` (`f_lower`, from
+    `prop-J-compare`); `power_of_mult` gives `f(c) = c^{−α}`.
+  * **Route change for `α = μ`.** `α ≤ μ` from `prop-J-compare`. `α ≥ μ` (`f_upper`,
+    `exponent_eq`): along the subsequence of `prop-upper-regularity-subsequence`, the past has at
+    most `cs log(1/q)√m` symbols except with conditional probability `q`, so
+    `f(K) ≤ q + ν(K2(2a,2a))`, `a = cs log(1/q)/√(K−1)`, and `ν(K2(a,a)) ≤ C a^{2μ}` (`u_upper`, from
+    Lemma `prop-bm-cone-asymp`); `q = K^{−β}` with `α < β < μ` gives a contradiction. This replaces
+    the paper's Vitali argument, its use of [Shi, (4.2)] and the Gaussian tail of the meander
+    endpoint [Shi, (3.2)].
+  * Not formalized: the second statement (regular variation of `J̃`, via
+    `P(J̃ > n) = (p/2)P(J > n−1)`); it is not used later (see `prop-late-F` below).
+* **`late_F`** (`LateF`): for every `η > 0` there is `δ₀` with `P(E_n(δ)) ≥ 1 − η` for `δ ≤ δ₀` and
+  large `n` (`E_n(δ)`: some `i ∈ [⌊δn⌋, n]` with `X_i = F` and `X(1,i−1)` burger-free, which is
+  `φ(i) ≤ 0`). **Route change: no Dynkin–Lamperti theorem.** `F`-indices (`X(1,k)` burger-free,
+  `X_{k+1} = F`) form a renewal sequence (`Ft_shift_iff`). The last-renewal decomposition
+  (`measure_Gno_le`) and disjointness of last renewals (`renewal_le_one`) give
+  `P(E_n(δ)ᶜ) ≤ 1/U(n−1) + U(δn)/U(n/2)` with `U(m) = κ Σ_{k≤m} P(J > k)`; from `prop-J-reg-var`
+  (`μ < 1`) a discrete Karamata bound `U(m) ≤ C m u_m` (`Wsum_le`) and geometric growth
+  `U(2m) ≥ γU(m)` (`Wsum_growth`) make both terms small.

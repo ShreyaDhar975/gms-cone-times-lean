@@ -41,7 +41,7 @@ Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean
 |---|---|---|---|
 | `prop-burger-limit` | Zⁿ → Z in law, uniformly on compacts | Sheffield T1 (global form), F1, F2 | easy–medium |
 | `obs-cone-discrete` (l.169, unnumbered) | if X_i = F and i − φ(i) ≥ 2 then i/n, (i−1)/n are cone times for Zⁿ, v = φ(i)/n, u = … | F1, F3, F4 | medium (combinatorial) |
-| `prop-late-F` | lim_δ liminf_n P(𝓔ₙ(δ)) = 1 | §5–6 | hard |
+| `prop-late-F` | lim_δ liminf_n P(𝓔ₙ(δ)) = 1 | §5–6 | hard. ● (`LateF.lean`, `late_F`; renewal argument from `prop-J-reg-var`, no Dynkin–Lamperti) |
 | `thm-cone-limit` | MAIN THEOREM: coupling, (1)–(4) | everything | hard |
 | `thm-loop-limit` | FK loop areas/lengths → cone excursions | `thm-cone-limit`, §2 | hard (infinite-volume bijection) |
 
@@ -67,6 +67,7 @@ Labels are the paper's `\label`s. Status: ☐ not started, ◐ statement in Lean
 ### §5 Conditioning on no burgers — ● `prop-J-compare` (`JCompare.lean`), `prop-F-pos` (`FPos.lean`), `prop-upper-regularity-subsequence` (`UpperReg.lean`), `prop-initial-reg` (`InitialReg.lean`), `prop-reverse-cond-regularity` (`RevCond.lean`), `prop-reverse-length` (`Words.lean`). **`thm-no-burger-conv` ●** (`NBThm.lean`, `no_burger_conv`, conditional also on `Imported.MeanderLimit`; direct proof without tightness). Not needed for it and not formalized: (, `prop-F-pos`, `prop-J-compare`, `prop-reverse-length` (easy, deterministic), `prop-upper-regularity-subsequence`, `prop-initial-reg`, `prop-reverse-cond-regularity`, `prop-no-burger-tight`, `prop-cond-law-conv` (general measure theory, medium; **false as stated**, counterexample in `CondLawCounterexample.lean`)).
 
 ### §6 Cone convergence (`prop-J-reg-var`, `prop-few-F-optimal`, `prop-K-reg-var`, `prop-cone-conv` (deterministic path statement, medium), `prop-F-conv`, `prop-cone-limit-no-burger`).
+● `prop-J-reg-var`, first statement (`RVMain.lean`, `J_reg_var`: `P(J > ca)/P(J > a) → c^{−μ}`), conditional on the same imports as `thm-no-burger-conv` (no new ones). ● `prop-late-F` (`LateF.lean`). ● `prop-cone-conv` (Stage B). Not yet: the `J̃` statement of `prop-J-reg-var`, `prop-few-F-optimal`, `prop-K-reg-var` (not needed for `thm-cone-limit`), `prop-F-conv`, `thm-cone-limit`, `prop-cone-limit-no-burger`.
 
 ### Appendix A (`thm-no-order-conv`, `prop-ancestor-reg`, `prop-ancestor-symmetry`, `prop-I-reg-var`, `prop-I-af`, `prop-P-reg-var`, `thm-cone-limit-forward`).
 
