@@ -531,3 +531,13 @@ locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, ratio
   endpoints are not cone times or `v` of cone times, and the approximation of `t` by
   `τ^{a,r}` for rational `r < t − v(t)`. These would be further imports (`Imported.MaximalRegular`).
 * `ConeLimit2.lean`: `excursion_laminar` (F-excursion intervals `[φ(i), i]` are nested or disjoint), `burger_present`. Next: item (2) assembly with `Imported.MaximalRegular`.
+  **Item (2) proof plan.** Import `Imported.MaximalRegular` (a.s., for all rational `α < a < β`,
+  `I = (α,β)`): (M1) a unique maximal cone time `t` in `I` with `a ∈ [v(t),t]` (`IsMaximalConeTime`);
+  (M2) `a ∉ {v(t), t}`; (M3) `∀ε>0 ∃ r ∈ ℚ₊`, `τ^{a,r} ≤ t ≤ τ^{a,r}+ε`,
+  `v(τ^{a,r}) − ε ≤ v(t) ≤ v(τ^{a,r})`; (M4) no cone time `s` has `s` or `v(s)` rational;
+  (M5) distinct cone times have distinct `v` (needed for "by maximality `t' = t`" when the left
+  endpoints coincide). Step 1: `ιₙ^{a,r}` (items (3), (4)) is an `F`-time in `nI` with
+  `an ∈ [φ, ι]`; by `excursion_laminar` the maximal one `iₙ` contains it, so `iₙ ≥ ιₙ`,
+  `φ(iₙ) ≤ φ(ιₙ)`, `liminf tₙ ≥ t`, and `iₙ − φ(iₙ) ≥ rn − 1`. Step 2: along a subsequence
+  `tₙ → t'`, item (4) gives a cone time `t'` with `[v(t),t] ⊆ [v(t'),t'] ⊆ [α,β]`; (M4) makes it
+  `⊆ I`, maximality and (M5) give `t' = t`.
