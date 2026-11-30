@@ -800,3 +800,9 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   joint coupling (`Recouple` with backward `tauVal` and forward `tauValB` functionals, interleaved
   by parity) and the assembly `thm_cone_limit_forward` (items (1)–(4) as in `thm_cone_limit`, plus
   (6)–(8)).
+  - Update: `AppFewG` and `AppFConvB3` compile: **`F_convB`** (forward `prop-F-conv`) done.
+    Written: `AppConeFwd8` (item 8), `AppConeFwd6a` (`FTB`, laminarity, `exit_coord`,
+    `vZB_bounds`, `IsMaxFTB`, `maxB_tie`, `tMaxB` = least tied maximal time), `AppConeFwd6b`
+    (`lower_stepB`), `AppConeFwd6c` (`cone_limit_6`), `AppConeFwd` (`tauValB`, joint re-coupling
+    `cone_limit_137` with backward/forward functionals interleaved by parity, `cone_limit_7`,
+    **`thm_cone_limit_forward`**). Compiling in order.
