@@ -661,3 +661,10 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   time-reflected walk event (`PsiR`; positivity by the support theorem for `fPath ∘ neg`),
   `φ̄ < ∞` a.s. from `prop-infinite-F` for `F`s, no-order times from `infinite_noOrder`.
   Convention: `A_n(ε)` is stated with the pre-burger time `KinB X 0 n = −P_n − 1`.
+* `AppKReg.lean`: `few_orders_small` (forward words rarely have `< c√m` orders of a type; via the
+  walk bound `−D_b ≤ cO_b + cF`, few `F`s, and `Imported.MinCDFCont` for `Bs B`), `K_regB`
+  (analogue of `prop-K-regularity`; the forward `incl_pastB` needs no condition on `F`s).
+* `AppRegSub.lean`: `regSubB` (analogue of `prop-F-regularity-subsequence`): arbitrarily large `m`
+  with `q₀ P(I > m) ≤ P(E_m(ε))`, `E_m(ε)` = `X(1,m)` order-free with `≥ ε√m` burgers of each
+  type. Next: the analogue of `prop-F-induct` (needs forward `pos_stack`/`top_bound`/
+  `bottom_bound` and the stack transfers for positive times) and **`prop-ancestor-reg`**.
