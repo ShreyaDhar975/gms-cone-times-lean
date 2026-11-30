@@ -556,3 +556,5 @@ All four items, with `𝒬 = ℚ`, conditional on the imports of `thm-no-burger-
   `v_Z`", which the paper's "by maximality `t' = t`" uses implicitly when `v_Z(t') = v_Z(t)`.
 * Item (4) is stated with `u_{Zⁿ}((i−1)/n)` instead of `φ_*(i)/n` (they differ by `O(1/n)`).
 Remaining in §6: `prop-cone-limit-no-burger`. Then Appendix A and §2 (`thm-loop-limit`).
+
+User accepted the §6.2 imports (SheffieldCoupling, Recouple, ConeTimeExists, ConeRegular, MaximalRegular, RenewalTauberian) on 2026-11-29 and asked to continue.
