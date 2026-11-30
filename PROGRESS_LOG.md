@@ -418,3 +418,31 @@ Axioms of the main theorems: propext, Classical.choice, Quot.sound.
   `Σ_{i≤N} U_i V_{N−i} = 1` ⇒ `V` regularly varying of index `μ−1`). This replaces the paper's
   "converse to the Dynkin–Lamperti theorem". `{K^F > j}` = no `F`-index `< j` (`cF_window_eq`);
   exact identity `renewal_identity_F`.
+
+### Run 4 (cont.): **design note for §6.2** (`prop-F-conv`, `thm-cone-limit`)
+
+`prop-F-conv` is stated relative to a given coupling (as in the paper): a probability space with
+words `Xⁿ` of law `μ_p` and independent BMs `B` such that a.s. `Zⁿ(Xⁿ) → Z(B)` locally uniformly;
+conclusion `τⁿ^{a,r} → τ^{a,r}` in probability. No Skorokhod theorem is needed for it.
+Planned files:
+* `CLDefs`: two-sided `Zfull n X t = n^{−1/2} D(nt)` and `ZB B p ω t` (the `bmLimitPath` formula on
+  `ℝ`); `tauSet Z a r = {t ≥ a : Z(s) ≥ Z(t) on [t−r, t]}` (= cone times with `t − v_Z(t) ≥ r`,
+  lemma), `τ = sInf`; `ιₙ` = least `i ≥ an` with `X_i = F`, `φ(i) = some m`, `i − m ≥ rn − 1`.
+  Import `Imported.ConeTimeExists`: a.s., for all rational `a`, `r > 0`, `tauSet` is nonempty.
+* `MatchWindow`: for `X_i = F` matched to `m` (`IsMatch X m i`): `X(m+1, i−1)` has no burgers
+  (window induction with the invariant of `JTilde.Inv`), and `m ≤ j ↔ X(j+1,i−1)` burger-free.
+  A.s. matching from `AllMatched` (`∀ m, ∃ n, phi X m = some n ∧ phi X n = some m`).
+* `DiscreteCone`: (i) cone property of an `F`-excursion for `Zⁿ` (walk stays above `d(i−1)` on
+  `[φ(i), i−1]`, `grid_neg`); (ii) `Zⁿ(t) ≤ Zⁿ(s) + δ` on `[t−r,t]` ⇒ `X(nt−rn, nt)` has
+  `≤ δ√n + 1` burgers of each type (Lindley, `cB_window_Y`); (iii) ≥ `δ₁√n` orders of each type
+  after a burger-light stretch ⇒ the next `F` with `φ ≤ ι̃` has `φ ≤ ι̃ − rn` (`compA`).
+* `StrongMarkov`: for a stopping time `T` of `X` read forward (`{T = i}` depends on `X_{≤ i}`, the
+  infinite past allowed because `Y` uses it), `P(T < ∞, shifted word ∈ A) = P(T < ∞) P(A)`
+  (`integral_indep_past` summed over `i`).
+* `LateFOrders`: `prop-late-F` with `X(1,i)` containing `≥ δ₁√n` orders of each type, using
+  `late_F`, `window_orders_prefix` and a transfer of `min` of the walk to Brownian motion.
+* `FConv`: the paper's proof with `ι̃ₙ` (first `i ≥ an` with `Zⁿ(i/n) ≤ Zⁿ(s) + δ` on
+  `[i/n − r, i/n]`), the event `E` (deterministic `b, δ₂, ζ₂, N`), `G_n`, `ι̃ ≤ ι ≤ ι'`.
+Then `thm-cone-limit`: needs a coupling theorem (Skorokhod representation plus resampling of the
+words, not in Mathlib) as an explicit import, and the a.s. Brownian properties H1–H4 of
+`prop-cone-conv` and "rational endpoints are not cone-time endpoints".
