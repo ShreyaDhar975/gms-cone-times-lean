@@ -279,14 +279,16 @@ lemma exponent_eq {α μ c0 Cu cs a0 : ℝ} (hα : 0 ≤ α) (hc0 : 0 < c0) (hCu
 
 /-! ### The theorem -/
 
-/-- **Proposition `prop-J-reg-var`** (first statement; conditional on the imported results).
-`P(J > ca)/P(J > a) → c^{−μ}` as `a → ∞`, for every `c > 1`; here `P(J > x) = P(Jn ⌊x⌋₊)`. -/
-theorem J_reg_var (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
+/-- The ratio limit with the exponent identified: along any filter with `n → ∞` and
+`L/n → c − 1`, `P(J > n + L)/P(J > n) → c^{−μ}`. -/
+theorem J_ratio_limit (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
     (Sup : Imported.BMSupport) (NotMin : Imported.BMNotAtMin) (MU : Imported.MeanderUniform)
     (MC : Imported.MinCDFCont) (ML : Imported.MeanderLimit) (B : Fin 4 → ℝ≥0 → Ω' → ℝ)
     (hB : ∀ i, IsBrownianReal (B i) P') (hind : iIndepFun (fun i ω => fun t => B i t ω) P')
-    (p : unitInterval) (hp0 : 0 < (p : ℝ)) (hp : (p : ℝ) < 1 / 2) (c : ℝ) (hc : 1 < c) :
-    Tendsto (fun a : ℝ => (mu p (Jn ⌊c * a⌋₊)).toReal / (mu p (Jn ⌊a⌋₊)).toReal) atTop
+    (p : unitInterval) (hp0 : 0 < (p : ℝ)) (hp : (p : ℝ) < 1 / 2) (c : ℝ) (hc : 1 < c)
+    {ι : Type} (l : Filter ι) (n L : ι → ℕ) (hn : Tendsto n l atTop)
+    (hL : Tendsto (fun i => (L i : ℝ) / n i) l (𝓝 (c - 1))) :
+    Tendsto (fun i => (mu p (Jn (n i + L i))).toReal / (mu p (Jn (n i))).toReal) l
       (𝓝 (c ^ (-coneMu p))) := by
   obtain ⟨f, hf01, hf⟩ := ratio_limit Shi Shi2 Sup NotMin MU MC ML B hB hind p hp0 hp
   have hpos := Jp_pos Shi Shi2 B hB hind p hp0 hp
@@ -320,9 +322,20 @@ theorem J_reg_var (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
       have : 0 < √((K : ℝ) - 1) := Real.sqrt_pos.2 (by linarith)
       positivity
   rw [← hαμ, ← hα c hc]
-  -- the real-variable limit
-  refine (hf c hc atTop (fun a => ⌊a⌋₊) (fun a => ⌊c * a⌋₊ - ⌊a⌋₊)
-    tendsto_nat_floor_atTop ?_).congr' ?_
+  refine (hf c hc l n L hn hL).congr' (Eventually.of_forall fun i => ?_)
+  simp only [Jp_prob]
+
+/-- **Proposition `prop-J-reg-var`** (first statement; conditional on the imported results).
+`P(J > ca)/P(J > a) → c^{−μ}` as `a → ∞`, for every `c > 1`; here `P(J > x) = P(Jn ⌊x⌋₊)`. -/
+theorem J_reg_var (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
+    (Sup : Imported.BMSupport) (NotMin : Imported.BMNotAtMin) (MU : Imported.MeanderUniform)
+    (MC : Imported.MinCDFCont) (ML : Imported.MeanderLimit) (B : Fin 4 → ℝ≥0 → Ω' → ℝ)
+    (hB : ∀ i, IsBrownianReal (B i) P') (hind : iIndepFun (fun i ω => fun t => B i t ω) P')
+    (p : unitInterval) (hp0 : 0 < (p : ℝ)) (hp : (p : ℝ) < 1 / 2) (c : ℝ) (hc : 1 < c) :
+    Tendsto (fun a : ℝ => (mu p (Jn ⌊c * a⌋₊)).toReal / (mu p (Jn ⌊a⌋₊)).toReal) atTop
+      (𝓝 (c ^ (-coneMu p))) := by
+  refine (J_ratio_limit Shi Shi2 Sup NotMin MU MC ML B hB hind p hp0 hp c hc atTop
+    (fun a => ⌊a⌋₊) (fun a => ⌊c * a⌋₊ - ⌊a⌋₊) tendsto_nat_floor_atTop ?_).congr' ?_
   · have t1 := tendsto_nat_floor_mul_div_atTop (show 0 ≤ c by linarith)
     have t2 := tendsto_nat_floor_div_atTop (R := ℝ)
     have t3 := (t1.sub t2).div t2 one_ne_zero
@@ -337,8 +350,8 @@ theorem J_reg_var (Shi : Imported.Shimura43) (Shi2 : Imported.Shimura2)
     field_simp
   · filter_upwards [eventually_ge_atTop 1] with a ha
     have hfl : ⌊a⌋₊ ≤ ⌊c * a⌋₊ := Nat.floor_le_floor (by nlinarith)
-    show (mu p (Jp (⌊a⌋₊ + (⌊c * a⌋₊ - ⌊a⌋₊)))).toReal / (mu p (Jp ⌊a⌋₊)).toReal = _
-    rw [Nat.add_sub_cancel' hfl, Jp_prob, Jp_prob]
+    show (mu p (Jn (⌊a⌋₊ + (⌊c * a⌋₊ - ⌊a⌋₊)))).toReal / (mu p (Jn ⌊a⌋₊)).toReal = _
+    rw [Nat.add_sub_cancel' hfl]
 
 end PS
 end GMS
