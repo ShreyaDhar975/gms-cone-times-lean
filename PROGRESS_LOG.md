@@ -730,3 +730,27 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   condition is needed); the far word `X(m+1,n)` is `tr m X` on `[1, n−m]`; sandwich
   `LowWB L g 0 ⊆ {I > n} ⊆ UpWB L (g + 2d)` (F slack on the far side, killed by `tendsto_bad` as in
   `T1B`); test function `F ∘ negHalf ∘ refl` on `Zⁿ`, so that the limit is the meander of `Bs B`.
+* **Theorem `thm-no-order-conv`** (`AppNBThm.lean`, `no_order_conv`), conditional on the
+  imports of `thm-no-burger-conv` minus `BMNotAtMin` (not needed forward), with
+  `Imported.MeanderLimit` applied to `Bs B`. Files:
+  - `AppRevCond`: `reverse_cond_regB` (Bayes with `top_boundB`/`bottom_boundB`; no few-`F` event).
+  - `AppNBPath`: `Zn_splitO` (split of `refl Zⁿ` at `−m/n`), `Dm_boundsO` (on `X(1,m)` order-free,
+    `D_b(m) = cB_b` exactly), `past_boundO`, `path_compareO` (error `3ζ + d + 7/√n`, no `cF` term).
+  - `AppNBIPath`: **route decision.** Forward, the path of the far word `τ_m X` depends on the near
+    word through those `F`s of the far word that are unmatched inside it (they are resolved by
+    near burgers), so it is not independent of the cell. We compare with the **intrinsic path**
+    `IPath L X` (linear interpolation of the net counts `cB − cO` of `X(1,k)`, `k ≤ L`), which
+    depends only on `X_1..X_L`; on `[−1,0]` it is within `max_k cF(X(1,k))/√L = cF(X(1,L))/√L` of
+    `refl Zᴸ` (`IPath_close`, `cF_window_mono`), small off `BadF` (`tendsto_BadF`). Also
+    `integral_indep_fin` (finite-coordinate independence for integrals), `ThetaF_close`,
+    `negOnly_ThetaF`.
+  - `AppNBTransfer`: weighted transfers `WT_lowerB`/`WT_upperB` for `IPath` (via `burger_limit` for
+    `reflT (Φχ)`, `incl_lowB`/`incl_upB`, `IPath_close` off `BadF`).
+  - `AppNBCell`: sandwich `I_of_far`/`far_of_I`, `integral_futureO`, `cell_estimateB` (extra error
+    `κ + η` from `BadF`, independent of the cell).
+  - `AppNBThm`: `nb_keyB`, **`no_order_conv`**: `E[F(negHalf (refl Zⁿ)) | X(1,n)` order-free`] →
+    ∫ F dM̂` for bounded 1-Lipschitz `F`. FAITHFULNESS: stated for the reflected path on `[−1,0]`
+    (= `Zⁿ|_{[0,1]}` read backward), so `M̂` is the meander law of `Bs B`.
+  Next: `prop-I-reg-var` (`AppRVPre`, `AppRVRatio`, `AppRVMain`: mirrors of `RVBasic`/`RVCells`,
+  `RVRatio`, `RVLimit`/`RVMain`; the endpoint is exact forward, so no few-`F` step), then
+  `P_reg_var` unconditional, then `thm-cone-limit-forward`.
