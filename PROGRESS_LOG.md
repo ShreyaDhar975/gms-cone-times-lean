@@ -621,3 +621,16 @@ FAITHFULNESS: conditioning `Jp n` (translate of `{J > n}` by one site, as in `no
 item (2) for `β < 0` only; item (4) with `u_{Zⁿ}` in place of `φ_*`; cone-time data of `Ẑ` via
 `extUp Ẑ` (equal on `(−∞,0]`).
 §6 is complete. Remaining: Appendix A, then §2 (`thm-loop-limit`).
+
+### Run 5 (cont.): **Appendix A**
+
+* `AppAF.lean`: ancestor-free times `AF`, **Lemma `prop-I-af`** (`af_of_first`, with
+  `order_appended`: an unfilled order of `X(a,j)` survives in every `X(k,j)`), the exact
+  last-renewal identity `Σ_{i≤N} P(i AF) P(I > N−i) = 1` (`renewal_identity_AF`),
+  `P(i AF) = P(P > i)` (`measure_AF`), and **`prop-P-reg-var` given `prop-I-reg-var`**
+  (`P_reg_var_of_I`) through `Imported.RenewalTauberian` (already accepted; the convolution
+  identity is symmetric, so the same import serves). Route note: the paper uses Dynkin–Lamperti
+  and its converse; the Tauberian import has the same content.
+* Remaining for Appendix A: `thm-no-order-conv` (the mirror of §4–§5 for `{X(1,n)` has no
+  orders`}`: `prop-ancestor-symmetry`, `prop-ancestor-reg`, the cell argument), then
+  `prop-I-reg-var` (mirror of `RVMain`), then `thm-cone-limit-forward`.
