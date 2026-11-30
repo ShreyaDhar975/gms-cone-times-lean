@@ -56,3 +56,4 @@ import GMSConeTimes.FewFOpt
 import GMSConeTimes.KRegVar
 import GMSConeTimes.MatchWindow
 import GMSConeTimes.CLDefs
+import GMSConeTimes.DiscreteCone
