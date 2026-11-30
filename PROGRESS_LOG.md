@@ -687,3 +687,8 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   `nuZ P' (Bs B) p` in place of `nuZ P' B p` (`Zlimit_neg`). Needed walk facts: `cB_b(X) − cO_b(X)
   ≥ D_b(L)` (`cB_window_Y`, `cO_window_le_Y`), `−D_b(j) ≤ cO_b + cF` (`neg_dB_le`), and the forward
   Lindley bound `cO_b(X(1,L)) ≤ max_k (−D_b(k))⁺ + …` (to prove, via `cO_window_le_Y`).
+* `AppStack.lean`: forward Lindley bound `lindleyO`, `cO_le_of_walk`, `cB_sub_cO_ge`, reflection
+  `refl`/`reflT` with `integral_reflT` (positive half of `Z(B)` ↦ negative half of `Z(Bs B)`),
+  events `LowWB`/`UpWB`, transfers **`T1B`** (`nuZ (Bs B) (Klow w δ κ) − η ≤ P(LowWB L (w+2κ) δ)`)
+  and **`T2B`** (`P(UpWB L w) ≤ nuZ (Bs B) (K2 (w+2κ)) + η`). Next: `coreB` (copy of `PS.core`
+  with `T1B`/`T2B` and the continuum lemmas of `StackCore` for `Bs B`), then `AppPosStack`.
