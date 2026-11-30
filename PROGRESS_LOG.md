@@ -717,3 +717,6 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   backward no-order times `Ev'_i ∩ Ev'_j = Ev'_i ∩ {X(−j,−i−1)` order-free`}` via `reduce_uv`),
   `AppUpper` (mirror of `UpperReg`, Sheffield's `wordlength`), `AppInit` (mirror of
   `InitialReg`), then the `NB*` cell argument.
+* `AppFPos.lean`: **`F_posB`** (analogue of `prop-F-pos`: `P(∃ i ∈ [n, Nn], X(−i,−1)` order-free`)
+  ≥ b`), the `F_pos` proof with `EvO`, `renewal_EvO`, `I_compare`, `X_asymp_noOrder`. Next:
+  `AppUpper` (mirror of `UpperReg`), `AppInit` (mirror of `InitialReg`), then `NB*`.
