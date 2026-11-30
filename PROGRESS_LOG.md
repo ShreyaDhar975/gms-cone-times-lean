@@ -498,3 +498,15 @@ after Definition `def-cone-time` (`(i−1)/n` is a cone time of `Zⁿ` with `v =
 `prop-cone-conv` (done, `ConeTime.lean`) and the a.s. Brownian path properties H1–H4 of
 `prop-cone-conv` plus "no rational time is a cone time or `v_Z` of one" (to be imported as
 `Imported.ConeRegular`).
+
+### Run 4 (cont.): **Theorem `thm-cone-limit`, items (1) and (3)** (`ConeLimit13.lean`, `cone_limit_13`)
+
+New imported hypotheses (both Skorokhod's representation theorem plus resampling the words):
+`Imported.SheffieldCoupling` (a `Coupling p` exists: Brownian motions `B`, words `Xⁿ` of law `μ_p`,
+`Zⁿ(Xⁿ) → ZB B p` locally uniformly a.s.) and `Imported.Recouple` (countably many measurable real
+functionals converging in probability in a coupling converge a.s. in some coupling). With
+`F_conv` (convergence in probability of `τₙ^{a,r}`) and measurability of `τₙ` (`measurable_tauVal`,
+via `phi_eq_some_iff` and `measurable_isMatch`): there is a coupling with, a.s., (1) `Zⁿ → Z`
+locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, rational `r > 0`
+(`𝒬 = ℚ`). Remaining: items (2) and (4) (see the design note above), and
+`prop-cone-limit-no-burger`.
