@@ -655,3 +655,9 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
 7. `AppNB*`: the cell argument; **`thm-no-order-conv`**.
 8. `AppRV`: **`prop-I-reg-var`** (mirror of `RVMain`), then `P_reg_var` unconditional.
 9. `AppConeFwd`: **`thm-cone-limit-forward`**.
+* `AppExc.lean`, `AppSym.lean`: **Lemma `prop-ancestor-symmetry`** (`ancestor_symmetry`), no new
+  imports. Pre-burger intervals `AppB X i k` (`X_{k+1}` a burger, `X(k+1, i−1)` order-free, i.e.
+  `i ≤ φ̄(k)`), laminarity from `order_appended`, the counting lemma `count_badB`, the
+  time-reflected walk event (`PsiR`; positivity by the support theorem for `fPath ∘ neg`),
+  `φ̄ < ∞` a.s. from `prop-infinite-F` for `F`s, no-order times from `infinite_noOrder`.
+  Convention: `A_n(ε)` is stated with the pre-burger time `KinB X 0 n = −P_n − 1`.
