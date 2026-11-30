@@ -446,3 +446,18 @@ Planned files:
 Then `thm-cone-limit`: needs a coupling theorem (Skorokhod representation plus resampling of the
 words, not in Mathlib) as an explicit import, and the a.s. Brownian properties H1–H4 of
 `prop-cone-conv` and "rational endpoints are not cone-time endpoints".
+
+**§6.2 status (in progress).** Done and compiling: `MatchWindow` (`noBurger_of_match`,
+`match_le_iff`, `ae_flex_match`), `CLDefs` (`Zfull`, `ZB`, `coneR`, `tauSet`, `tauZ`, `Iset`,
+`tauClose`, `Imported.ConeTimeExists`), `DiscreteCone` (`Zfull_grid`, `Zfull_lip`, `cone_of_match`,
+`condD`, `cond_of_Iset`, `cB_of_cond`, `match_far`), `CLMarkov` (`Zfull_diff_congr`,
+`condD_congr`, `measurableSet_condD`, `strong_markov`), `LateFOrders` (`orders_many`, `LFe`,
+`lateF_orders`), `FConvCont` (`Mf`, `coneR_iff_Mf`, `condS_iff_Mf`, closed path sets `Etau`,
+`EZb`, `Eeq` in `C([−T,T],ℝ²)` via `ext`, `zbar_exists`, `exists_good_param`).
+Remaining for `prop-F-conv` (`FConv.lean`): the assembly. Plan: fix `ε`; `lateF_orders ε` gives
+`ζ₁, δ₁`; choose `b` (`Etau`), `δ₂ = 1/(k+1)` (`EZb` with `ζ₁`), `δ = min δ₁ δ₂ /4`, `ζ₂` (`Eeq`
+on `[a−r−1, b+1]` with `w = δ/4`), `N` (sup distance `≤ δ/4` for all `n ≥ N`), all via
+`exists_good_param` on preimages under `ω ↦ Zlimit B p T ω` (a.e. measurable) or
+`ω ↦ ZnPath n (Xs n ω) T`; `ι̃ = min {j ≥ ⌈an⌉ : condD n X δ r j}` (`S_j`), strong Markov with
+`A = LFe …`; on the good event: `ι̃ ≤ ⌈τn⌉` (`condD` at `⌈τn⌉`), `τ − ζ₁ ≤ ι̃/n` (`EZb`),
+`ι̃ ≤ ι` (`cond_of_Iset`), `ι ≤ ι̃ + εn` (`cB_of_cond`, `match_far`), hence `|ι/n − τ| ≤ 2ε`.
