@@ -699,3 +699,9 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   `AO.noOrd_uv`), then `pos_stackB`, `top_boundB`, `bottom_boundB` (copies of `PosStack` with
   `coreB`; the `T3` analogue for `{cO_b(X(1,L)) ≤ c√L}` needs a forward one-coordinate transfer),
   then `AppReg.lean` = `F_inductB`, **`ancestor_reg`** (copy of `FReg`).
+* `AppPosStack.lean`: forward `lower_CO`/`upper_CO`, **`pos_stackB`**, **`top_boundB`**, the
+  one-coordinate transfer `T3B`, **`bottom_boundB`** (no `F` condition on the past: it is
+  order-free). Next: `AppReg.lean` = copy of `FReg.F_induct`/`F_regularity` with `JnO`, `EnO`,
+  `EfO`, the cell decomposition by `X(1,m) = r` (mirror of `Rr`/`RS`/`sum_compare` for windows
+  `X(1,m)`), `regSubB`, `pos_stackB`/`top_boundB`/`bottom_boundB`, `X_asymp_noOrder`
+  (`P(I > n) ≥ c n^{−μ−ε}`); no few-`F` event is needed. Gives **`prop-ancestor-reg`**.
