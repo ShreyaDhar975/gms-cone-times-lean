@@ -520,3 +520,8 @@ locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, ratio
   Next: `Imported.ConeRegular` (a.s. H1–H4 of `prop-cone-conv` for `ZB`), item (4) from
   `isConeTime_of_tendsto`, `vZ_tendsto`, `uZ_tendsto_left/right` along `(ik − 1)/nk` (shift the
   sequence so that `ik − φ(ik) ≥ 2` for all `k`), then item (2).
+* **`cone_limit_4`** (`ConeLimit4b.lean`, item (4) of `thm-cone-limit`), in any coupling, conditional
+  on the **new imported hypothesis `Imported.ConeRegular`** (a.s. H1–H4 of `prop-cone-conv` for the
+  correlated Brownian motion). Stated with `u_{Zⁿ}((i−1)/n)` in place of `φ_*(i)/n` (they differ by
+  `O(1/n)`), and `liminf (i_k − φ(i_k))/n_k > 0`. Remaining: item (2) (maximal times), then
+  `prop-cone-limit-no-burger`, Appendix A, §2.
