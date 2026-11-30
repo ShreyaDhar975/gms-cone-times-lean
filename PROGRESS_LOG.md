@@ -754,3 +754,28 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   Next: `prop-I-reg-var` (`AppRVPre`, `AppRVRatio`, `AppRVMain`: mirrors of `RVBasic`/`RVCells`,
   `RVRatio`, `RVLimit`/`RVMain`; the endpoint is exact forward, so no few-`F` step), then
   `P_reg_var` unconditional, then `thm-cone-limit-forward`.
+* **Lemma `prop-I-reg-var`** (`AppRVMain.lean`, `I_reg_var`): `P(I > ca)/P(I > a) → c^{−μ}`.
+  Files: `AppRVPre` (`no_order_conv_cont` via portmanteau; `lower_cellO`/`upper_cellO` with the
+  far word `τ_n X`; `endpointO`: `√n (refl Zⁿ)_b(−1) = cB_b(X(1,n))` exactly; `tail_boundO`),
+  `AppRVRatio` (`ratio_keyB`, no few-`F` step since the endpoint is exact), `AppRVMain`
+  (`ratio_limitB`, multiplicativity, `f_lowerO` from `I_compare`, `f_upperB` from `upper_regB` and
+  independence of `X(1,M)` and `X(M+1,KM)`, `u_upper` for `Bs B`).
+* **Lemma `prop-P-reg-var` (unconditional on `prop-I-reg-var`)** (`AppRVMain.lean`, `P_reg_var`):
+  `P(P > ca)/P(P > a) → c^{μ−1}`, from `I_reg_var` and `P_reg_var_of_I` (`RenewalTauberian`).
+  Standard axioms only.
+  Next: **`thm-cone-limit-forward`**. Plan (decided autonomously):
+  - Continuum side by reflection `R Z (s) = Z(−s)`: forward cone times of `Z` are cone times of
+    `R Z` at `−t`, `v̄_Z(t) = −v_{RZ}(−t)`, `ū_Z(t) = −u_{RZ}(−t)`, `τ̄^{a,r}(Z) = −τ^{−a,r}(RZ)`,
+    and `R (ZB B) = ZB (Bs B)` a.s., so `ConeTimeExists`, `ConeRegular`, `MaximalRegular` applied
+    to `Bs B` give the forward path properties (no new imports).
+  - Discrete side: pre-burger times `i` with `φ̄(i) − i ≥ rn − 1` (`IsetB`, window events, so
+    they depend only on `X_{>i}`); `ῑₙ^{a,r}` its greatest element `≤ an`.
+  - `F_convB` (forward `prop-F-conv`): backward scan from `an`; the approximate forward cone
+    condition at `j` is stated with window net counts of `X(j+1, ·)` (finitely many coordinates
+    after `j`), so the stopping events and the "late burger" event before `j` are independent
+    (`indep_inter`, no strong Markov); a global few-`F` event (all windows in `[−Kn, Kn]` have
+    `cF ≤ n^ν`, from `few_F_of_shimura` and a union bound) relates window counts and `Zⁿ`.
+    `late_B`: renewal for no-order indices backward, with `I_reg_var` in place of `J_reg_var`.
+  - Joint coupling through `Imported.Recouple` with the backward and forward functionals; items
+    (6)–(8) by the arguments of `cone_limit_2`, `cone_limit_4` with `laminarB`, the forward
+    analogue of `cone_discrete`, and `prop-cone-conv` applied to `R Zⁿ → R Z`.
