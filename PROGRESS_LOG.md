@@ -720,3 +720,6 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
 * `AppFPos.lean`: **`F_posB`** (analogue of `prop-F-pos`: `P(∃ i ∈ [n, Nn], X(−i,−1)` order-free`)
   ≥ b`), the `F_pos` proof with `EvO`, `renewal_EvO`, `I_compare`, `X_asymp_noOrder`. Next:
   `AppUpper` (mirror of `UpperReg`), `AppInit` (mirror of `InitialReg`), then `NB*`.
+* `AppUpper.lean`: **`upper_regB`** (analogue of `prop-upper-regularity-subsequence`), with the
+  dual length inequality `length_reduce_le'` (`|𝓡(u)| ≤ |𝓡(uv)| + |𝓡(v)|`). Next: `AppInit`
+  (mirror of `InitialReg`), then the `NB*` cell argument for `thm-no-order-conv`.
