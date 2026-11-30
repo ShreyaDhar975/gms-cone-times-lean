@@ -510,3 +510,13 @@ via `phi_eq_some_iff` and `measurable_isMatch`): there is a coupling with, a.s.,
 locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, rational `r > 0`
 (`𝒬 = ℚ`). Remaining: items (2) and (4) (see the design note above), and
 `prop-cone-limit-no-burger`.
+* `ConeLimit4.lean`: `window_match_struct` (for `X_i = F` matched to the `b`-burger at `m`:
+  `X(m,i−1) = ⟨O,[b]⟩` with no `F` and no `b`-order in `O`), `walk_match_eq`
+  (`d_b(i−1) = d_b(m) = d_b(m−1)+1`), and **`cone_discrete`** (the discrete observation after
+  Definition `def-cone-time`: for `i − φ(i) ≥ 2`, `(i−1)/n` is a cone time of `Zⁿ` with
+  `v_{Zⁿ}((i−1)/n) = φ(i)/n`, the `b`-coordinate equal at both times). The paper's formula for
+  `u_{Zⁿ}((i−1)/n)` in terms of `φ_*` holds only up to `1/n` (the path crosses between grid
+  points); item (4) will be stated with `u_{Zⁿ}` and `φ`.
+  Next: `Imported.ConeRegular` (a.s. H1–H4 of `prop-cone-conv` for `ZB`), item (4) from
+  `isConeTime_of_tendsto`, `vZ_tendsto`, `uZ_tendsto_left/right` along `(ik − 1)/nk` (shift the
+  sequence so that `ik − φ(ik) ≥ 2` for all `k`), then item (2).
