@@ -542,3 +542,4 @@ locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, ratio
   `tₙ → t'`, item (4) gives a cone time `t'` with `[v(t),t] ⊆ [v(t'),t'] ⊆ [α,β]`; (M4) makes it
   `⊆ I`, maximality and (M5) give `t' = t`.
 * `ConeLimit2b.lean`: `FT`, `InNI`, `IsMaxFT`, `maxF_exists`, `maxF_unique`, `Imported.MaximalRegular` (M1–M5). Next: the convergence proof of item (2) (`cone_limit_2`).
+* `ConeLimit2c.lean`: `tMax`, `tMax_eq`, `maxF_contains`. Next: `lower_step` and `cone_limit_2` (convergence), then `thm_cone_limit` combining (1)–(4).
