@@ -779,3 +779,24 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   - Joint coupling through `Imported.Recouple` with the backward and forward functionals; items
     (6)–(8) by the arguments of `cone_limit_2`, `cone_limit_4` with `laminarB`, the forward
     analogue of `cone_discrete`, and `prop-cone-conv` applied to `R Zⁿ → R Z`.
+* `thm-cone-limit-forward` in progress. Files so far:
+  - `AppLateB` (compiles): `Bt` (B-indices), renewal, **`late_B`** (analogue of `prop-late-F`,
+    from `I_reg_var` and the generic `Wsum` lemmas of `LateF`).
+  - `AppLateBB` (compiles): `burgers_many` (no `F` correction backward: `cB ≥ −D_b` exactly),
+    `LBe`, **`lateB_burgers`** (observation 1 forward).
+  - `AppFConvB1` (compiles): `reflZ`, `coneRB`, `tauSetB`, `tauZB = −tauZ (reflZ Z) (−a) r`,
+    `IsetB`, `tauCloseB`, `condW` (window net counts after `j`, finitely many letters), `SjB`,
+    `walk_net`, `condW_of_IsetB`, `cO_le_of_walk_shift`, `orders_prefix_gen`, `excursion_ext`.
+  - `AppFConvB2` (compiles): **`fconv_coreB`** (deterministic core, continuum in reflected
+    coordinates `Z' = reflZ Z` so `Mf`/`ZbarProp` are reused).
+  - `AppFewG` (compiling): `FewGe`, **`fewG`** (all windows in `[−Kn,Kn]` have `cF ≤ n^ν` whp).
+  - `AppFConvB3` (written, not compiled): `ae_ZB_Bs` (`ZB (Bs B) = reflZ (ZB B)` a.s.),
+    `markovB` (finite-coordinate independence of `SjB` and the shifted `LBe`), **`F_convB`**.
+  - `AppConeFwd8` (written, not compiled): `IsConeTimeB`, `vZB`, `uZB` (by reflection),
+    `pre_burger_cone`, **`cone_limit_8`** (item (8), generic `prop-cone-conv` lemmas on reflected
+    paths, `ConeRegular` for `Bs B`).
+  Remaining: item (6) (`AppConeFwd6`: maximal pre-burger times via `laminarB`, `tMaxB`,
+  `lower_stepB`, `cone_limit_6` with `MaximalRegular` for `Bs B` on reflected intervals), the
+  joint coupling (`Recouple` with backward `tauVal` and forward `tauValB` functionals, interleaved
+  by parity) and the assembly `thm_cone_limit_forward` (items (1)–(4) as in `thm_cone_limit`, plus
+  (6)–(8)).
