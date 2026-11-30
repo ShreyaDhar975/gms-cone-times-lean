@@ -570,3 +570,54 @@ false-as-stated `prop-cond-law-conv` / `prop-Z-cond-limit` in Prokhorov form), S
 (or import) of the conditioned process on `(−∞,0]`, the extension of `thm-no-burger-conv` to
 `(−∞, 0]` (provable with the §5 machinery plus `burger_limit` on longer windows), a conditioned
 coupling import, and the conditioned analogue of `F_conv`. Paused here for a scope decision.
+
+### Run 5: **Corollary `prop-cone-limit-no-burger`** (user: "Do the corollary properly", 2026-11-29)
+
+Route (decided autonomously, per the standing instruction):
+* Conditioning event `Jp n = {X(1−n,0)` burger-free`}` (the convention of `no_burger_conv`; the
+  paper's `{J > n}` is its translate by one site). Conditioned law `(mu p)[|Jp n]` on two-sided
+  words; only `X_i, i ≤ 0`, matter.
+* Limit `Ẑ = Zhat M w`: `M` (law `M̂`, the limit of `no_burger_conv`, `IsMeanderLaw`) on `[−1,0]`,
+  followed backward by `M(−1) + w(·+1)`, `w = ZB B p` an independent correlated Brownian motion
+  (Markov property of the conditioned process at time `−1`). `CondCoupling p` packages a
+  coupling with `Zⁿ → Ẑ` uniformly on every `[−T, 0]`.
+* Item (1): convergence in law on every `[−T,0]` proved from `no_burger_conv`, the independence of
+  `X_{≤ −n}` from the conditioning window, Sheffield's coupling for the far part, and the
+  conditional few-`F` bound (the near path depends on the far past only through unmatched `F`s);
+  `Imported.CondSkorokhod` (Skorokhod's representation + transfer) then gives a coupling.
+* Item (3): new bounded-density transfer: for events of `X_{≤ −⌊ζn⌋}`,
+  `P(A | Jp n) ≤ q + P(A)/ρ` (from `reverse_cond_reg`, `top_bound`, independence). With it the
+  strong-Markov step of `F_conv` transfers to the conditioned law for stopping indices
+  `≤ −ζ n`; truncation at `−ζ` handles times near `0`. `Imported.CondRecouple` (Skorokhod for
+  countably many functionals) gives a.s. convergence.
+* Items (2), (4): the pathwise arguments of `cone_limit_2/4`, applied to `extUp Ẑ` (equal to `Ẑ`
+  on `(−∞,0]`, increasing afterwards so it has no cone times in `(0,∞)`), with imports
+  `Imported.CondConeRegular`, `Imported.CondMaximalRegular` (a.s. path properties of `Ẑ`, the
+  analogues of `ConeRegular`, `MaximalRegular`).
+FAITHFULNESS: item (2) is stated for `β < 0`: for `β = 0` the paper's step "endpoints of `I` are
+not cone times" fails (`0` is a.s. a cone time of `Ẑ`), and the claim can fail when `v_Ẑ(0) ∈ (α, a]`.
+
+**Done: Corollary `prop-cone-limit-no-burger`** (`CondConeLimit.lean`, `cone_limit_no_burger`),
+all four items, `𝒬 = ℚ`, no `sorry`, axioms propext/Classical.choice/Quot.sound.
+Files: `CondDefs` (`extUp`, `Zhat`, `IsMeanderLaw`, `CondCoupling`, `tauValN`, cone-time
+congruence lemmas), `CondTransfer` (`transfer_J`, `cond_transfer`), `FConvCoreK`
+(`fconv_core_k` with margin `κ`, `fconv_lower`), `CondPaths` (`glueC`, `RcT`, measurable version
+`ZhT` of `Ẑ`), `CondFConv` (`F_conv_cond`), `CondNear` (`Zfull_split`, `glue_split`, `Xf`,
+`nearF`, `card_diff_le`, `near_flat_close`), `CondLaw` (`freeze`, `cond_few_F`, `coupling_err`,
+`cond_conv_law`), `CondDet` (`cond_item4`, `cond_item4_ev`, `lower_step_c`, `cond_item2`).
+* Item (1) **in law is proved** (`cond_conv_law`): no import beyond those of `no_burger_conv` and
+  a Sheffield coupling; only the Skorokhod step is imported (`Imported.CondSkorokhod`).
+* Item (3) **in probability is proved** (`F_conv_cond`) in any `CondCoupling`; the a.s. version
+  uses `Imported.CondRecouple` (Skorokhod for countably many functionals).
+* New a.s. path-property imports for `Ẑ` at negative times: `Imported.CondConeRegular` (H1–H4),
+  `Imported.CondMaximalRegular` (M1–M5, `β < 0`, `q < 0` in M4).
+ROUTE NOTE: the paper conditions on `X(−ζn, 0)` and invokes convergence of the conditional law
+of the past (the false-as-stated `prop-cond-law-conv`). We instead (a) for the law of `Ẑⁿ`,
+condition on the whole window `X(1−n, 0)` (the far word `X_{≤−n}` is independent of it) and use
+`no_burger_conv` plus few `F`s; (b) for the stopping times, use the bounded-density transfer
+`P(A | Jp n) ≤ q + P(A)/ρ` for events of `X_{≤ −ζn/2}` (from `prop-reverse-cond-regularity` and
+`top_bound`), with truncation at `−ζ`.
+FAITHFULNESS: conditioning `Jp n` (translate of `{J > n}` by one site, as in `no_burger_conv`);
+item (2) for `β < 0` only; item (4) with `u_{Zⁿ}` in place of `φ_*`; cone-time data of `Ẑ` via
+`extUp Ẑ` (equal on `(−∞,0]`).
+§6 is complete. Remaining: Appendix A, then §2 (`thm-loop-limit`).
