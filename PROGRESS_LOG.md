@@ -692,3 +692,10 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   events `LowWB`/`UpWB`, transfers **`T1B`** (`nuZ (Bs B) (Klow w δ κ) − η ≤ P(LowWB L (w+2κ) δ)`)
   and **`T2B`** (`P(UpWB L w) ≤ nuZ (Bs B) (K2 (w+2κ)) + η`). Next: `coreB` (copy of `PS.core`
   with `T1B`/`T2B` and the continuum lemmas of `StackCore` for `Bs B`), then `AppPosStack`.
+* `AppCore.lean`: **`coreB`** (the uniform estimate for forward windows; mechanical copy of
+  `PS.core` with `T1B'`, `T2B'` and the continuum lemmas applied to `Bs B`). Next:
+  `AppPosStack.lean` = forward `lower_C`/`upper_C` (past `C` on `[1,m]` with `X(1,m) = r`
+  order-free, future `X(m+1,n)` translated to `X(1,L)`, `L = n−m`, via `XA.compB`, `XA.foldC`,
+  `AO.noOrd_uv`), then `pos_stackB`, `top_boundB`, `bottom_boundB` (copies of `PosStack` with
+  `coreB`; the `T3` analogue for `{cO_b(X(1,L)) ≤ c√L}` needs a forward one-coordinate transfer),
+  then `AppReg.lean` = `F_inductB`, **`ancestor_reg`** (copy of `FReg`).
