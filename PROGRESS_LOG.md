@@ -461,3 +461,21 @@ on `[a−r−1, b+1]` with `w = δ/4`), `N` (sup distance `≤ δ/4` for all `n 
 `ω ↦ ZnPath n (Xs n ω) T`; `ι̃ = min {j ≥ ⌈an⌉ : condD n X δ r j}` (`S_j`), strong Markov with
 `A = LFe …`; on the good event: `ι̃ ≤ ⌈τn⌉` (`condD` at `⌈τn⌉`), `τ − ζ₁ ≤ ι̃/n` (`EZb`),
 `ι̃ ≤ ι` (`cond_of_Iset`), `ι ≤ ι̃ + εn` (`cB_of_cond`, `match_far`), hence `|ι/n − τ| ≤ 2ε`.
+
+### Run 4 (cont.): **Lemma `prop-F-conv`** (`FConv.lean`, `F_conv`)
+
+Conditional on the imports of `thm-no-burger-conv` and the **new imported hypothesis
+`Imported.ConeTimeExists`** (`CLDefs.lean`: for each `a` and `r > 0`, a.s. the correlated Brownian
+motion has a `π/2`-cone time `t ≥ a` with `t − v_Z(t) ≥ r`; the paper uses "`τ` is a.s. finite").
+Statement: given a coupling (probability space with words `Xⁿ` of law `μ_p` and the Brownian motions
+`B`) with `Zⁿ(Xⁿ) → Z` locally uniformly a.s., for every `ε > 0`,
+`P(ιₙ^{a,r}` does not exist or `|ιₙ^{a,r}/n − τ^{a,r}| > ε) → 0` (outer measure of the bad event).
+`τ^{a,r} = min tauSet`, `tauSet = {t ≥ a : Z ≥ Z(t)` on `[t−r,t]}` (= cone times with
+`t − v_Z(t) ≥ r`, `coneR_iff`); `ιₙ^{a,r} = min Iset`, `Iset = {i ≥ an : X_i = F,
+i − φ(i) ≥ rn − 1}` with the library's `φ`.
+Route: the paper's. Differences in detail: `ι̃ₙ ≤ ⌈τn⌉` instead of `≤ τn` (rounding); the constants
+`b, δ₂, ζ₂, N` are chosen through closed sets of paths in `C([−T,T],ℝ²)` so that the events are
+null-measurable (`FConvCont`); the strong Markov property is proved for the word
+(`strong_markov`), with the stopping index depending on the infinite past only through
+increments of `Zⁿ` (`Zfull_diff_congr`); observation 1 uses `prop-late-F` plus a transfer of the
+running minimum (`orders_many`) in place of [Sheffield, Thm 2.5].
