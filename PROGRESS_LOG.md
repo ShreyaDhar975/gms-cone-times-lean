@@ -544,3 +544,15 @@ locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, ratio
 * `ConeLimit2b.lean`: `FT`, `InNI`, `IsMaxFT`, `maxF_exists`, `maxF_unique`, `Imported.MaximalRegular` (M1–M5). Next: the convergence proof of item (2) (`cone_limit_2`).
 * `ConeLimit2c.lean`: `tMax`, `tMax_eq`, `maxF_contains`. Next: `lower_step` and `cone_limit_2` (convergence), then `thm_cone_limit` combining (1)–(4).
 * `lower_step` (Step 1 of item (2)) done. Next: `cone_limit_2` (Step 2 by subsequences, item (4), maximality, M4, M5) and `thm_cone_limit`.
+
+### Run 4 (cont.): **Theorem `thm-cone-limit`** (`ConeLimit.lean`, `thm_cone_limit`)
+
+All four items, with `𝒬 = ℚ`, conditional on the imports of `thm-no-burger-conv` and on
+`ConeTimeExists`, `SheffieldCoupling`, `Recouple`, `ConeRegular`, `MaximalRegular`.
+* Item (2) (`cone_limit_2`, `ConeLimit2c.lean`): `tMax`, Step 1 `lower_step` (via `ιₙ^{a,r}`,
+  items (3), (4) and laminarity), Step 2 by subsequences (Bolzano–Weierstrass on `[c, β]`,
+  item (4), (M4) rational endpoints, (M5) distinct `v`, maximality).
+  FAITHFULNESS: the import `MaximalRegular` includes (M5) "distinct cone times have distinct
+  `v_Z`", which the paper's "by maximality `t' = t`" uses implicitly when `v_Z(t') = v_Z(t)`.
+* Item (4) is stated with `u_{Zⁿ}((i−1)/n)` instead of `φ_*(i)/n` (they differ by `O(1/n)`).
+Remaining in §6: `prop-cone-limit-no-burger`. Then Appendix A and §2 (`thm-loop-limit`).
