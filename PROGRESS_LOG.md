@@ -394,8 +394,10 @@ Axioms of the main theorems: propext, Classical.choice, Quot.sound.
     Lemma `prop-bm-cone-asymp`); `q = K^{−β}` with `α < β < μ` gives a contradiction. This replaces
     the paper's Vitali argument, its use of [Shi, (4.2)] and the Gaussian tail of the meander
     endpoint [Shi, (3.2)].
-  * Not formalized: the second statement (regular variation of `J̃`, via
-    `P(J̃ > n) = (p/2)P(J > n−1)`); it is not used later (see `prop-late-F` below).
+  * Second statement (`JTilde.lean`, `Jt_reg_var`): `{J̃ > n} = {X_{−1} = F} ∩ {X(−n,−2)`
+    burger-free`}` (`JtE_eq`; the nontrivial inclusion is the fold invariant `Inv`:
+    if `𝓡(v)` is burger-free and `𝓡(xv)` is not, then `𝓡(xv)` has no `F`), so
+    `P(J̃ > n) = κ P(J > n−1)` and `J̃` is regularly varying with exponent `μ`.
 * **`late_F`** (`LateF`): for every `η > 0` there is `δ₀` with `P(E_n(δ)) ≥ 1 − η` for `δ ≤ δ₀` and
   large `n` (`E_n(δ)`: some `i ∈ [⌊δn⌋, n]` with `X_i = F` and `X(1,i−1)` burger-free, which is
   `φ(i) ≤ 0`). **Route change: no Dynkin–Lamperti theorem.** `F`-indices (`X(1,k)` burger-free,
@@ -404,3 +406,15 @@ Axioms of the main theorems: propext, Classical.choice, Quot.sound.
   `P(E_n(δ)ᶜ) ≤ 1/U(n−1) + U(δn)/U(n/2)` with `U(m) = κ Σ_{k≤m} P(J > k)`; from `prop-J-reg-var`
   (`μ < 1`) a discrete Karamata bound `U(m) ≤ C m u_m` (`Wsum_le`) and geometric growth
   `U(2m) ≥ γU(m)` (`Wsum_growth`) make both terms small.
+
+* **`few_F_optimal`** (`FewFOpt.lean`, Corollary `prop-few-F-optimal`), no new imports. The lower
+  bound `P(K₁ > n) ≥ n^{−(1−μ)+o(1)}` for the first no-burger time (`noRen_lower`) is derived from
+  the exact last-renewal identity (`renewal_sum_eq`) with `N = Kn`, a Potter-type bound
+  (`potter`) and `Σ_{j<n}(j+1)^{s−1} ≤ n^s/s` (`sum_rpow_le`); then `few_renewals` applies as in
+  `prop-few-F`.
+* **`K_reg_var`** (`KRegVar.lean`, Corollary `prop-K-reg-var`), conditional also on the **new
+  imported hypothesis `Imported.RenewalTauberian`** (Karamata's Tauberian theorem for renewal
+  sequences: `U` regularly varying of index `−μ ∈ (−1,0)`, `V` nonincreasing,
+  `Σ_{i≤N} U_i V_{N−i} = 1` ⇒ `V` regularly varying of index `μ−1`). This replaces the paper's
+  "converse to the Dynkin–Lamperti theorem". `{K^F > j}` = no `F`-index `< j` (`cF_window_eq`);
+  exact identity `renewal_identity_F`.
