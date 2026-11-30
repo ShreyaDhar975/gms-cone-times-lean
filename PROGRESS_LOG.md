@@ -525,3 +525,8 @@ locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, ratio
   correlated Brownian motion). Stated with `u_{Zⁿ}((i−1)/n)` in place of `φ_*(i)/n` (they differ by
   `O(1/n)`), and `liminf (i_k − φ(i_k))/n_k > 0`. Remaining: item (2) (maximal times), then
   `prop-cone-limit-no-burger`, Appendix A, §2.
+  Plan for item (2) (maximal times): define `IsMaximalConeTime` (exists in `ConeTime.lean`) and
+  maximal flexible order times; the paper's proof uses (3), (4) and a.s. facts not yet available:
+  existence of the maximal cone time `t` in `I` with `a ∈ [v(t),t]`, `t ≠ a`, `v(t) ≠ a`, rational
+  endpoints are not cone times or `v` of cone times, and the approximation of `t` by
+  `τ^{a,r}` for rational `r < t − v(t)`. These would be further imports (`Imported.MaximalRegular`).
