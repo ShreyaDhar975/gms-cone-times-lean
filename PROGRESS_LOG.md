@@ -530,3 +530,4 @@ locally uniformly and (3) `τₙ^{a,r} → τ^{a,r}` for all rational `a`, ratio
   existence of the maximal cone time `t` in `I` with `a ∈ [v(t),t]`, `t ≠ a`, `v(t) ≠ a`, rational
   endpoints are not cone times or `v` of cone times, and the approximation of `t` by
   `τ^{a,r}` for rational `r < t − v(t)`. These would be further imports (`Imported.MaximalRegular`).
+* : `excursion_laminar` (F-excursion intervals `[φ(i), i]` are nested or disjoint), `burger_present`. Next: item (2) assembly with `Imported.MaximalRegular`.
