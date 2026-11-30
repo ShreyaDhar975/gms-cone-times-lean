@@ -634,3 +634,24 @@ item (2) for `β < 0` only; item (4) with `u_{Zⁿ}` in place of `φ_*`; cone-ti
 * Remaining for Appendix A: `thm-no-order-conv` (the mirror of §4–§5 for `{X(1,n)` has no
   orders`}`: `prop-ancestor-symmetry`, `prop-ancestor-reg`, the cell argument), then
   `prop-I-reg-var` (mirror of `RVMain`), then `thm-cone-limit-forward`.
+
+**Plan for `thm-no-order-conv` (mirror of §4–§5; decided autonomously).** No exact symmetry
+reduces it to `no_burger_conv` (the time-reversed dual of `F` would be a "flexible burger", not a
+letter of the model), so the chain is redone for `{I > n} = {X(1,n)` has no orders`}`, read
+forward. Under `{I > n}` every `F` of `X(1,n)` is matched inside the window, so `Zⁿ|_{[0,1]}`
+is a function of the window letters (the paper's "slightly easier"). Files (suffix `O`):
+1. `AppExc`: pre-burger times, `φ̄`, laminarity (observation 3: nested, right endpoints may
+   coincide), `P_n` (largest `k ≤ n` with `X(−k,−1)` free of orders), translation lemmas.
+2. `AppSym*`: **`prop-ancestor-symmetry`** (counting lemma for pre-burger intervals; the walk event
+   `Ga`, BM support, `prop-infinite-F` for orders).
+3. `AppRegSub`: forward `prop-F-regularity-subsequence` (`a'_m(ε) = P(E'_m(ε) | I > m)`,
+   `E'_m(ε)` = at least `ε√m` burgers of each type in `X(1,m)`).
+4. `AppStack*`: forward stack words (`compA`/`noBurger_imp`/`cO_comb` mirrors: a future word
+   with at most `h_b` orders of type `b` keeps `X(1,n)` order-free, etc.), transfers for positive
+   times (imports applied to the permuted Brownian family `B ∘ σ`, `σ = (0 2)(1 3)`, which turns
+   positive times into negative ones), `pos_stack`/`top_bound`/`bottom_bound` mirrors.
+5. `AppReg`: `prop-F-induct` mirror and **`prop-ancestor-reg`**.
+6. `AppPos`, `AppUpper`, `AppInit`: mirrors of `FPos`, `UpperReg`, `InitialReg`.
+7. `AppNB*`: the cell argument; **`thm-no-order-conv`**.
+8. `AppRV`: **`prop-I-reg-var`** (mirror of `RVMain`), then `P_reg_var` unconditional.
+9. `AppConeFwd`: **`thm-cone-limit-forward`**.
