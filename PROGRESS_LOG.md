@@ -680,3 +680,10 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   `StackCont` transfers `T1/T2` for windows `X(1,L)` and test functions on `[0,1]`, `StackCore`'s
   `core`), `AppPosStack` (`pos_stackB`, `top_boundB`, `bottom_boundB`), `AppReg` (`F_inductB`,
   **`ancestor_reg`**).
+  Forward discrete events (window `w = X(1,L)`): `LowWB L a δ = {∀b, cO_b(w)+cF(w) ≤ a_b√L ∧
+  δ√L ≤ cB_b(w) + a_b√L − cO_b(w) − cF(w)}`, `UpWB L a = {∀b, cO_b(w) ≤ a_b√L}`. Transfers
+  `T1B`/`T2B` use the reflected path `refl (ZnPath L X 1)` (`refl γ = γ ∘ (t ↦ −t)`), the existing
+  test functions `PhiLow`/`PhiUp` and continuum sets `Klow`/`K2` (negative times), and
+  `nuZ P' (Bs B) p` in place of `nuZ P' B p` (`Zlimit_neg`). Needed walk facts: `cB_b(X) − cO_b(X)
+  ≥ D_b(L)` (`cB_window_Y`, `cO_window_le_Y`), `−D_b(j) ≤ cO_b + cF` (`neg_dB_le`), and the forward
+  Lindley bound `cO_b(X(1,L)) ≤ max_k (−D_b(k))⁺ + …` (to prove, via `cO_window_le_Y`).
