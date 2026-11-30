@@ -705,3 +705,9 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
   `EfO`, the cell decomposition by `X(1,m) = r` (mirror of `Rr`/`RS`/`sum_compare` for windows
   `X(1,m)`), `regSubB`, `pos_stackB`/`top_boundB`/`bottom_boundB`, `X_asymp_noOrder`
   (`P(I > n) ≥ c n^{−μ−ε}`); no few-`F` event is needed. Gives **`prop-ancestor-reg`**.
+* `AppReg.lean`: `F_inductB` and **Proposition `prop-ancestor-reg`** (`ancestor_reg`): for every
+  `q > 0` there is `ε₀` with `P(E_n(ε)) ≥ (1−q) P(I > n)` for `ε ≤ ε₀`, `n` large. Conditional on
+  Shimura, `BMSupport`, `MeanderUniform`, `MinCDFCont` (no new imports). Next: the §5 cell
+  argument for **`thm-no-order-conv`** (mirrors of `FPos`, `UpperReg`, `InitialReg`, `NB*`; the
+  meander import for positive times via `Bs B`), then `prop-I-reg-var` (mirror of `RVMain`),
+  then `P_reg_var` unconditional, then `thm-cone-limit-forward`.
