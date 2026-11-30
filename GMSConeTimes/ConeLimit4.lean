@@ -136,3 +136,96 @@ theorem walk_match_eq {X : Seq} (hX : ∀ k, Y X k ≠ .flex) {m i : ℤ} (h : I
 
 end PS
 end GMS
+
+namespace GMS
+namespace PS
+
+open XA FS KR Sheffield.Proved.IS
+
+/-- **Discrete observation** (after Definition `def-cone-time`): if `X_i = F` is matched to the
+`b`-burger at `m` and `i − m ≥ 2`, then `(i−1)/n` is a cone time of `Zⁿ` with
+`v_{Zⁿ}((i−1)/n) = m/n`, and the `b`-coordinate of `Zⁿ` takes the same value at both times. -/
+theorem cone_discrete {n : ℕ} (hn : 1 ≤ n) {X : Seq} (hX : ∀ k, Y X k ≠ .flex) {m i : ℤ}
+    (hmi : IsMatch X m i) (hF : X i = .flex) {b : Burger} (hb : X m = .burger b)
+    (h2 : m + 2 ≤ i) :
+    IsConeTime (Zfull n X) (((i - 1 : ℤ) : ℝ) / n) ∧
+      vZ (Zfull n X) (((i - 1 : ℤ) : ℝ) / n) = (m : ℝ) / n ∧
+      crd b (Zfull n X (((i - 1 : ℤ) : ℝ) / n)) = crd b (Zfull n X ((m : ℝ) / n)) := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
+  have hsq : 0 < √(n : ℝ) := Real.sqrt_pos.2 hn0
+  set Z := Zfull n X
+  set t : ℝ := ((i - 1 : ℤ) : ℝ) / n
+  set v : ℝ := (m : ℝ) / n
+  have hvt : v < t := by
+    simp only [v, t]
+    rw [div_lt_div_iff_of_pos_right hn0]
+    have : (m : ℤ) < i - 1 := by omega
+    exact_mod_cast this
+  -- `v ∈ coneSet`
+  have hcone : ∀ s ∈ Icc v t, InCone Z t s := by
+    intro s hs
+    have key : ∀ c, crd c (Z t) ≤ crd c (Z s) := by
+      intro c
+      simp only [Z, t]
+      rw [Zfull_grid hn hX, Zfull_apply hn X hX, crd_smul, div_eq_inv_mul]
+      refine mul_le_mul_of_nonneg_left (linInterp_crd_ge (k1 := m) (k2 := i - 1)
+        (fun k hk1 hk2 => by rw [crd_Dint]; exact_mod_cast cone_of_match hX hmi hF c hk1 hk2)
+        ?_ ?_) (by positivity)
+      · have := hs.1; simp only [v] at this; rw [div_le_iff₀ hn0] at this; linarith
+      · have := hs.2; simp only [t] at this; rw [le_div_iff₀ hn0] at this; push_cast at this ⊢
+        linarith
+    exact ⟨key .H, key .C⟩
+  have hvmem : v ∈ coneSet Z t := ⟨hvt, hcone⟩
+  -- lower bound
+  have hwalk := walk_match_eq hX hmi hF hb
+  have hlow : ∀ t' ∈ coneSet Z t, v ≤ t' := by
+    intro t' ⟨ht't, hc⟩
+    by_contra hlt
+    push Not at hlt
+    set s := (max t' (((m - 1 : ℤ) : ℝ) / n) + v) / 2
+    have hm1v : ((m - 1 : ℤ) : ℝ) / n < v := by
+      simp only [v]; rw [div_lt_div_iff_of_pos_right hn0]; push_cast; linarith
+    have hs1 : max t' (((m - 1 : ℤ) : ℝ) / n) < s := by
+      simp only [s]; have := max_lt hlt hm1v; linarith
+    have hs2 : s < v := by simp only [s]; have := max_lt hlt hm1v; linarith
+    have hin := (hc s ⟨by linarith [le_max_left t' (((m - 1 : ℤ) : ℝ) / n)], by linarith⟩)
+    have hcb : crd b (Z t) ≤ crd b (Z s) := by
+      cases b
+      · exact hin.2
+      · exact hin.1
+    -- `Z_b(s) < Z_b(t)`
+    have hns1 : ((m - 1 : ℤ) : ℝ) < n * s := by
+      have := (le_max_right t' _).trans_lt hs1
+      rw [div_lt_iff₀ hn0] at this; linarith
+    have hns2 : n * s < m := by
+      have := hs2; simp only [v] at this; rw [lt_div_iff₀ hn0] at this; linarith
+    have hfl : ⌊(n : ℝ) * s⌋ = m - 1 := by
+      rw [Int.floor_eq_iff]; push_cast at hns1 ⊢; constructor <;> linarith
+    have hfr : Int.fract ((n : ℝ) * s) = n * s - (m - 1) := by
+      rw [Int.fract, hfl]; push_cast; ring
+    have hval : crd b (Z s) = (√(n : ℝ))⁻¹ * ((dB X b m : ℝ) - (1 - (n * s - (m - 1)))) := by
+      simp only [Z]
+      rw [Zfull_apply hn X hX, crd_smul]
+      unfold linInterp
+      rw [crd_add, crd_smul, crd_smul, hfl, hfr, crd_Dint, crd_Dint,
+        show m - 1 + 1 = m by ring]
+      have h1 : (dB X b (m - 1) : ℝ) = dB X b m - 1 := by
+        have := hwalk.2; push_cast [← this]; ring
+      rw [h1]; ring
+    have htv : crd b (Z t) = (√(n : ℝ))⁻¹ * (dB X b m : ℝ) := by
+      simp only [Z, t]
+      rw [Zfull_grid hn hX, hwalk.1, div_eq_inv_mul]
+    have hfrpos : 0 < 1 - (n * s - (m - 1)) := by linarith
+    rw [hval, htv] at hcb
+    have := mul_lt_mul_of_pos_left (show (dB X b m : ℝ) - (1 - (n * s - (m - 1))) <
+      (dB X b m : ℝ) by linarith) (inv_pos.2 hsq)
+    linarith
+  have hv : vZ Z t = v := by
+    unfold vZ
+    exact IsLeast.csInf_eq ⟨hvmem, hlow⟩
+  refine ⟨⟨v, hvmem⟩, hv, ?_⟩
+  simp only [Z, t]
+  rw [Zfull_grid hn hX, Zfull_grid hn hX, hwalk.1]
+
+end PS
+end GMS
