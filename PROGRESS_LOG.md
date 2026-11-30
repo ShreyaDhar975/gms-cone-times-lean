@@ -479,3 +479,22 @@ null-measurable (`FConvCont`); the strong Markov property is proved for the word
 (`strong_markov`), with the stopping index depending on the infinite past only through
 increments of `Zⁿ` (`Zfull_diff_congr`); observation 1 uses `prop-late-F` plus a transfer of the
 running minimum (`orders_many`) in place of [Sheffield, Thm 2.5].
+
+**Design note for `thm-cone-limit`.** Mathlib has no Skorokhod representation theorem and no
+Polish structure/weak convergence theory on `C(ℝ, ℝ²)`, so the two coupling steps of the paper are
+imported as explicit hypotheses (both are Skorokhod's theorem in a Polish space followed by
+resampling the words from their conditional law given the path, which exists since `Seq` is
+standard Borel):
+* `Imported.SheffieldCoupling`: there are a probability space, independent standard Brownian
+  motions `B` and words `Xⁿ` of law `μ_p` with `Zⁿ(Xⁿ) → ZB B p` locally uniformly a.s. (the
+  paper's first sentence of the proof; the convergence in law itself is Sheffield's Theorem 2.5,
+  `burger_limit`, proved for each `[−T, T]`).
+* `Imported.Recouple`: given such a coupling and countably many real functionals with
+  `Fₖ(n, Xⁿ) → Gₖ(Z)` in probability, there is another such coupling in which in addition
+  `Fₖ(n, Xⁿ) → Gₖ(Z)` a.s. for all `k` (the paper's second Skorokhod step).
+Then items (1) and (3) follow from `F_conv`. Items (2) and (4) need: the discrete observation
+after Definition `def-cone-time` (`(i−1)/n` is a cone time of `Zⁿ` with `v = φ(i)/n`,
+`u = φ_*(i)/n`, direction = type of `X_{φ(i)}`), maximal flexible order times, Lemma
+`prop-cone-conv` (done, `ConeTime.lean`) and the a.s. Brownian path properties H1–H4 of
+`prop-cone-conv` plus "no rational time is a cone time or `v_Z` of one" (to be imported as
+`Imported.ConeRegular`).
