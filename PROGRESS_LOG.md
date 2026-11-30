@@ -723,3 +723,10 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
 * `AppUpper.lean`: **`upper_regB`** (analogue of `prop-upper-regularity-subsequence`), with the
   dual length inequality `length_reduce_le'` (`|𝓡(u)| ≤ |𝓡(uv)| + |𝓡(v)|`). Next: `AppInit`
   (mirror of `InitialReg`), then the `NB*` cell argument for `thm-no-order-conv`.
+* `AppInit.lean`: **`initial_regB`** (analogue of `prop-initial-reg`, with `GmO m ζ n` = `I > m` and
+  `|X(1,j)| ≤ ζ√n` for `j ≤ m`), the `initial_reg` proof with `upper_regB`, `ancestor_reg`,
+  `lower_CO`, `T1_upB` and `u_lower` for `Bs B`. Next: the `NB*` cell argument for
+  `thm-no-order-conv`. Route: condition on the near word `X(1,m)` (no orders, so no few-`F`
+  condition is needed); the far word `X(m+1,n)` is `tr m X` on `[1, n−m]`; sandwich
+  `LowWB L g 0 ⊆ {I > n} ⊆ UpWB L (g + 2d)` (F slack on the far side, killed by `tendsto_bad` as in
+  `T1B`); test function `F ∘ negHalf ∘ refl` on `Zⁿ`, so that the limit is the meander of `Bs B`.
