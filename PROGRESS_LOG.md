@@ -806,3 +806,17 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
     (`lower_stepB`), `AppConeFwd6c` (`cone_limit_6`), `AppConeFwd` (`tauValB`, joint re-coupling
     `cone_limit_137` with backward/forward functionals interleaved by parity, `cone_limit_7`,
     **`thm_cone_limit_forward`**). Compiling in order.
+* **Theorem `thm-cone-limit-forward`** (`AppConeFwd.lean`, `thm_cone_limit_forward`): one
+  coupling satisfying items (1)–(4) of `thm-cone-limit` and (6)–(8). Conditional on exactly the
+  imports of `thm_cone_limit` (the forward continuum facts come from `ConeTimeExists`,
+  `ConeRegular`, `MaximalRegular` applied to `Bs B`, whose path is a.s. the reflection of `Z`).
+  Full `lake build` clean, no `sorry`, standard axioms only.
+  FAITHFULNESS: forward cone data are defined by reflection (`IsConeTimeB`, `vZB` = v̄, `uZB` = ū,
+  `IsMaximalConeTimeB`), as the paper's Definitions `def-cone-time-forward`/`def-maximal-forward`
+  state; items (6)–(8) are stated with v̄, ū (the paper writes v, u, evidently meaning v̄, ū);
+  `t̄ₙ` takes the least of possibly tied maximal pre-burger times (ties share φ̄, `maxB_tie`);
+  `τ̄ₙ` uses the junk value `a + 1` instead of `−∞`; item (8)'s `liminf > 0` is read as
+  "eventually `≥ δ > 0`".
+**Appendix A is complete.** Remaining: §2 (`thm-loop-limit`), deferred: it needs FK planar-map
+infrastructure (maps, loops, the bijection with words) that exists neither in Mathlib nor in the
+Sheffield library.
