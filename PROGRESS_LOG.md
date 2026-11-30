@@ -558,3 +558,15 @@ All four items, with `𝒬 = ℚ`, conditional on the imports of `thm-no-burger-
 Remaining in §6: `prop-cone-limit-no-burger`. Then Appendix A and §2 (`thm-loop-limit`).
 
 User accepted the §6.2 imports (SheffieldCoupling, Recouple, ConeTimeExists, ConeRegular, MaximalRegular, RenewalTauberian) on 2026-11-29 and asked to continue.
+
+**`prop-cone-limit-no-burger` assessment (not started).** Its statement involves a new limit
+object, the correlated Brownian motion on `(−∞, 0]` conditioned to stay in the quadrant until time
+`−1` backward, and convergence of the conditioned words' paths on all compacts of `(−∞, 0]`.
+`thm-no-burger-conv` (proved) covers only `[−1, 0]`; `Imported.MeanderLimit` provides the meander
+law only on `[−1, 0]`. The paper's proof extends to `(−∞, 0]` by conditioning on the initial piece
+`X(−ζn, 0)`, uses convergence of the conditional law of the past given it (the content of the
+false-as-stated `prop-cond-law-conv` / `prop-Z-cond-limit` in Prokhorov form), Skorokhod twice, and
+"it follows as in the proof of `thm-cone-limit`". A faithful formalization needs: a construction
+(or import) of the conditioned process on `(−∞,0]`, the extension of `thm-no-burger-conv` to
+`(−∞, 0]` (provable with the §5 machinery plus `burger_limit` on longer windows), a conditioned
+coupling import, and the conditioned analogue of `F_conv`. Paused here for a scope decision.
