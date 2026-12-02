@@ -970,3 +970,27 @@ Assume P2 (`AllM X`) and that every `F` is resolved.
     - the infinite component is the outside together with the `I`-bubbles;
     - the loops surrounding `𝔢₀` are the `L(θ_J)`, up to at most 2 exceptional small loops
       (the minimal root element, and the case `X₀ = F`). These are absorbed in `bⁿ`.
+* **Layer B progress** (2026-12-01). These files compile with no `sorry`:
+  - `MapDefs`: the definitions.
+  - `MapLoop`: `π` is injective; `orbit_eq_top` (`L(o)` = top-level set);
+    `orbit_finite_iff` (every finite orbit is an `L(o)`).
+  - `MapComp1`: bubble and outside connectivity; closure.
+  - `MapComp2`:
+    - `comp_finite_iff` (bounded components = bubbles without low outer orders);
+    - `lowOuter_iff`, i.e. low outer order ⟺ `InI` (`φ_* < θ̃`), via the decreasing matches of
+      outer orders.
+  - `MapArea`: `card_Icc_decomp`; `Minf_eq`; `card_Minf` (= `areaInf`).
+  - `MapArea2`: `link_cases`; `isPrimalComp_iff`; `surrPrimal_iff` (`⟺ fdir o = H`); `Mins_eq`;
+    `card_Mins` (= `areaIn`).
+
+  Remaining:
+  - `MapLen`: `bdryLen (L o) (bub i) = lenD X i` for `i ∈ Θ(o)`. The boundary consists of `i − 1`
+    and the `q − 1` for outer orders `q`, and `|X(φ(i), i)|` is the number of outer orders by P3
+    with the segIdx counting lemmas.
+  - `MapSurr`:
+    - the loops surrounding the root are the `L(θ_J)`, up to at most 2 exceptions (the minimal
+      root element; the successor of `0` when `X₀ = F`);
+    - `loopSeq (j + b'ⁿ) = L(θ_{j+bⁿ})` eventually;
+    - `compSeq (L θ) k = bub (compD X J k)`, through `isBddComp` = bubbles of `ThetaSet`, with the
+      same lex ranking.
+  - `MapThm`: the map form of `thm-loop-limit` from `LoopThm` (`Good.loop`).
