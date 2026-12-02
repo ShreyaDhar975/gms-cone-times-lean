@@ -851,3 +851,53 @@ Route (decided autonomously). Two layers.
     - `S` and `S*` are determined by the burger type and the `F` replacements.
   - Define FK loops, simple cycles and complementary components on it.
   - Prove Lemmas 2.2–2.7, which identify them with the Layer A objects.
+* **Layer A done** (2026-12-01): **`thm_loop_limit_word`** (`LoopThm.lean`). For any coupling
+  satisfying the conclusion of `thm-cone-limit`, a.s., for every enumeration `σ : ℤ → ℝ` of the
+  run starts there is an index shift `bⁿ` such that, for each `j`:
+  - `eqn-component-conv` holds for the `k`-th component, for every `k < #Σⱼ`;
+  - `eqn-full-conv` and `eqn-in-conv` hold.
+
+  `thm_loop_limit_word'` combines it with the coupling of `thm_cone_limit`. Standard axioms only.
+
+  Imports added: `Imported.LoopRegular` (`runs`, `cover`, `lengths`, `u_ne_v`; see `LoopCont`).
+
+  Files:
+  - `LoopDefs`, `LoopCont`: definitions and continuum lemmas;
+  - `LoopWord`: walk lemmas, `|X(φ(i), i)| = d_c(φ(i)) − d_c(i − 1)`, the walk at `φ_*`;
+  - `LoopGood`: per-realization bundle; directions, `φ_*/n → u`, lengths;
+  - `LoopInner`, `LoopShift`: `prop-inner-conv`, `prop-outer-conv`, index shift;
+  - `LoopBubble`: `prop-all-bubble-conv`, approximation and covering;
+  - `LoopSum`: `prop-bubble-sum`;
+  - `LoopArea`: `eqn-full-conv`, `eqn-in-conv`;
+  - `LoopComp`: `eqn-component-conv`;
+  - `LoopThm`: assembly.
+
+  Route notes.
+  - `prop-inner-conv` and `prop-outer-conv` are proved in one step.
+    - The maximal `F`-time `Iₙ` around `0` in a rational interval approximating `τⱼ` (item 2)
+      and the stopping time `ιₙ^{0,r}` with `σⱼ = τ^{0,r}` (item 3) are, eventually, a switch
+      time and its successor in the root chain.
+    - Consecutive switch times are eventually consecutive. A switch time in between would
+      converge to a direction change inside the run `[σⱼ, τⱼ₊₁]`, contradicting `runs`.
+  - The area sums use the sandwich of `LoopSum`. The covering of the paper's proof is replaced
+    by `HasSum` of the maximal lengths.
+
+  FAITHFULNESS.
+  - `Σⱼ^in` is the set of elements of `Σⱼ` in the direction opposite to `σⱼ`. The paper's §1.3
+    says "same direction", which contradicts Lemma `prop-discrete-components` and the formula
+    for `M^{in}` in its own proof.
+  - `Σⱼ` and `Tⱼ` use the open interval `(v(σⱼ), σⱼ)`, as in §2.4. §1.3 writes the closed
+    interval, under which `Σⱼ = ∅`.
+  - The ordered sequence `{σⱼ}` is a hypothesis: any strictly increasing enumeration of the run
+    starts.
+  - `k` is counted from `0`, and the statement is made for `k < #Σⱼ` (the paper implicitly
+    assumes `Σⱼ` is infinite).
+  - `bⁿ` is the number of switch times before the approximant of `τ₀`. The paper only asserts
+    existence and gives a specific choice.
+  - The discrete objects (`ιⱼ`, `θⱼ`, `Iⱼ`, `Θⱼ`, `Area(M^∞)`, `Area(M^in)`, `U_{j,k}`, `Len`) are
+    the paper's word characterizations of Lemmas
+    `prop-cone-loops-discrete`–`prop-discrete-components`.
+  - The indexing `ℓⱼ ↔ ιⱼ` is the enumeration of switch times from `0`, without the parity
+    convention for `ℓ₁` (absorbed by `bⁿ`).
+  - Layer B, which constructs the FK map and identifies these objects with the map objects, is
+    next.
