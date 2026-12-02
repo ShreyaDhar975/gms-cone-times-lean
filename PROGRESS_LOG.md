@@ -938,3 +938,35 @@ Assume P2 (`AllM X`) and that every `F` is resolved.
     `λ` and the shared corner `d(m−1) = d(i)`.
   - 2.3–2.8 as in the paper.
   - The map-form `thm_loop_limit` then follows from Layer A.
+* **Layer B refined design** (replaces the region definitions above). Everything is indexed by
+  `ℤ`.
+  - True triangle `t(k)` has the Q-edges `k` and `π(k)`. Its quadrilateral is the one of
+    `k + 1`. Its partner triangle across the diagonal is `t(partner k)`, where
+    `partner k = mate(k+1) − 1`.
+  - Loop permutation: `loopNext k = mate(k+1)` if `k + 1` is an `F` or the burger of a fictional
+    quad, and `k + 1` otherwise.
+  - FK loops are the finite forward orbits.
+  - **Complement of a loop `ℓ`:** the graph on `ℤ ∖ ℓ` with edges `k — π k` and
+    `k — partner k`, i.e. adjacency of the true triangles off `ℓ` through a shared edge.
+  - **Bounded complementary components** are its finite components. This is the literal meaning
+    of the paper's "complementary connected component". Lemma `prop-discrete-components` says
+    the paper's cycle-based Definition `def-fk-component` gives the same sets. FAITHFULNESS
+    note.
+  - `Area(U) = #U` and `Len(∂U) = #{k ∈ U | partner k ∈ ℓ}`, the boundary diagonals.
+  - A component is primal iff its boundary quads are `S`-quads.
+  - `M^∞ = ℓ ∪` the finite components.
+  - `ℓ` surrounds a primal cluster iff its infinite component meets `ℓ` through an `S*`
+    diagonal. `M^in` is `M^∞` minus the finite components of the opposite type.
+  - **`ℓ` surrounds `𝔢₀`** iff `0 ∈ M^in(ℓ)`. "Surround" in the theorem means the interior. With
+    the `M^∞` reading, loops whose dual "fjord" components contain `0` would count as well, and
+    Lemma `prop-discrete-outer` would fail.
+
+    Checked on the word `H C H c F F`: there `L(o)` encloses the bubble of the inner `F` on its
+    dual side.
+  - The loops surrounding `𝔢₀` are ordered by their greatest Q-edge (nesting order).
+  - Bridging facts:
+    - every finite orbit is `L(o) = [φ(o), o−1] ∖ ⋃_{maximal sub-bubbles}` for an `F`-time `o`;
+    - the finite components of `L(o)` are the `Θ`-bubbles;
+    - the infinite component is the outside together with the `I`-bubbles;
+    - the loops surrounding `𝔢₀` are the `L(θ_J)`, up to at most 2 exceptional small loops
+      (the minimal root element, and the case `X₀ = F`). These are absorbed in `bⁿ`.
