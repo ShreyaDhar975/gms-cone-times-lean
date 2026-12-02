@@ -820,3 +820,34 @@ is a function of the window letters (the paper's "slightly easier"). Files (suff
 **Appendix A is complete.** Remaining: §2 (`thm-loop-limit`), deferred: it needs FK planar-map
 infrastructure (maps, loops, the bijection with words) that exists neither in Mathlib nor in the
 Sheffield library.
+
+## §2: `thm-loop-limit` (started 2026-12-01)
+
+Route (decided autonomously). Two layers.
+* **Layer A (word side, §2.4).** Every object of `thm-loop-limit` is defined directly from the word
+  `X`, using the characterizations of Lemmas `prop-cone-loops-discrete`–`prop-discrete-components`:
+  - the root chain: `F`-times `i` with `φ(i) ≤ 0 ≤ i`;
+  - the switch times `ιⱼ`: the last element of a run of equal directions. Each is followed by
+    `θⱼ`, the first element of the next run, and `θ̃ⱼ = φ(θⱼ)`;
+  - `Iⱼ` and `Θⱼ`: maximal `F`-times in `(θ̃ⱼ, θⱼ)`, classified by whether `φ_*(i) < θ̃ⱼ`;
+  - areas `i − φ(i)` and lengths `|X(φ(i), i)| + 1`;
+  - `Area(M^∞) = θ − θ̃ − Σ_{Iⱼ}(i − φ(i))` and `Area(M^in)`.
+  The probabilistic content (Lemmas `prop-inner-conv`, `prop-outer-conv`, `prop-all-bubble-conv`,
+  `prop-bubble-sum` and the proof of the theorem) is then proved from `thm_cone_limit`.
+  - Continuum side: the root chain of cone times `t` with `v(t) < 0 < t`. A run start `σ` is a
+    root cone time whose predecessor in the chain `τ` exists and has the opposite direction.
+  - The paper's ordered sequence `{σⱼ}_{j∈ℤ}` is taken as a hypothesis: any strictly increasing
+    `σ : ℤ → ℝ` onto the run starts.
+  - Brownian path facts the paper uses without proof become `Imported.LoopRegular`:
+    - Lebesgue-a.e. point of a cone interval lies in a maximal sub-cone interval;
+    - distinct cone times have distinct lengths `t − v(t)`;
+    - `u(t) ≠ v(s)`.
+* **Layer B (map side, §2.1–2.3).**
+  - Construct the planar map from the word, in the mating-of-trees form:
+    - the edges of `Q` are `ℤ`, so `λ = id`;
+    - the primal and dual vertices are the contour classes of the hamburger and cheeseburger
+      stacks;
+    - the quadrilaterals are the matched pairs;
+    - `S` and `S*` are determined by the burger type and the `F` replacements.
+  - Define FK loops, simple cycles and complementary components on it.
+  - Prove Lemmas 2.2–2.7, which identify them with the Layer A objects.
