@@ -222,7 +222,8 @@ lemma nextD_eq {X : Seq} {i a : ℤ} (h : IsNextD X i a) : nextD X i = a := by
 
 theorem Good.inner_outer (G : Good Z Xs) {σ : ℤ → ℝ} (E : StartEnum Z σ) :
     ∃ b : ℕ → ℤ, ∀ j : ℤ, SwitchApprox Z Xs (predC Z (σ j)) (σ j)
-      (fun n => iotaD (Xs n) (j + b n)) (fun n => thetaD (Xs n) (j + b n)) := by
+      (fun n => iotaD (Xs n) (j + b n)) (fun n => thetaD (Xs n) (j + b n)) ∧
+      ∀ᶠ n in atTop, (cnt (Xs n) (iotaD (Xs n) (j + b n)) : ℤ) = j + b n := by
   classical
   have hSA : ∀ j, ∃ I Q : ℕ → ℤ, SwitchApprox Z Xs (predC Z (σ j)) (σ j) I Q :=
     fun j => G.switch_approx (E.start j)
@@ -264,7 +265,7 @@ theorem Good.inner_outer (G : Good Z Xs) {σ : ℤ → ℝ} (E : StartEnum Z σ)
     filter_upwards [hI, (S j).ev] with n h1 h2
     simp only [thetaD, h1]
     exact nextD_eq h2.2.1
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
   · filter_upwards [hI, hQ, (S j).ev] with n h1 h2 h3
     rw [h1, h2]; exact h3
   · refine (S j).limI.congr' ?_
@@ -275,6 +276,8 @@ theorem Good.inner_outer (G : Good Z Xs) {σ : ℤ → ℝ} (E : StartEnum Z σ)
     filter_upwards [hQ] with n h; rw [h]
   · refine (S j).limQm.congr' ?_
     filter_upwards [hQ] with n h; rw [h]
+  · filter_upwards [hI, hidx j] with n h1 h2
+    rw [h1]; exact h2
 
 end LP
 end GMS

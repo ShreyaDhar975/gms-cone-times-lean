@@ -181,7 +181,11 @@ theorem Good.comp_eq (G : Good Z Xs) {σ : ℝ} (hs : IsStart Z σ) (J : ℕ →
       (fun n => thetaD (Xs n) (J n))) (It : ℝ → ℕ → ℤ)
     (hIt : ∀ t ∈ MaxC Z σ, MaxApprox Z Xs (fun n => thetaD (Xs n) (J n)) t (It t)) {k : ℕ}
     (hk : (k : ℕ∞) < (SigmaC Z σ).encard) :
-    ∀ᶠ n in atTop, compD (Xs n) (J n) k = It (kthC Z (SigmaC Z σ) k) n := by
+    ∀ᶠ n in atTop, compD (Xs n) (J n) k = It (kthC Z (SigmaC Z σ) k) n ∧
+      It (kthC Z (SigmaC Z σ) k) n ∈ ThetaSet (Xs n) (J n) ∧
+      ((ThetaSet (Xs n) (J n)).filter (fun i' => toLex (areaD (Xs n)
+        (It (kthC Z (SigmaC Z σ) k) n), It (kthC Z (SigmaC Z σ) k) n) <
+          toLex (areaD (Xs n) i', i'))).card = k := by
   classical
   set θ : ℕ → ℤ := fun n => thetaD (Xs n) (J n)
   have hSigM : SigmaC Z σ ⊆ MaxC Z σ := fun t ht => ht.1
@@ -297,9 +301,10 @@ theorem Good.comp_eq (G : Good Z Xs) {σ : ℝ} (hs : IsStart Z σ) (J : ℕ →
       have htF := hBF t htB
       refine ⟨(hΘ t htF).2 (hmemB.1 htB).1, ?_⟩
       exact Prod.Lex.lt_iff.2 (Or.inl ((h1 t htF).2.2.1 (hmemB.1 htB).2))
-  unfold compD
-  refine kthD_eq hsΘ ?_
-  rw [hset, Finset.card_image_of_injOn hinjF, hBcard]
+  have hrank : ((ThetaSet (Xs n) (J n)).filter (fun i' =>
+      toLex (areaD (Xs n) (It s n), It s n) < toLex (areaD (Xs n) i', i'))).card = k := by
+    rw [hset, Finset.card_image_of_injOn hinjF, hBcard]
+  exact ⟨kthD_eq hsΘ hrank, hsΘ, hrank⟩
 
 end LP
 end GMS

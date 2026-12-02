@@ -78,7 +78,7 @@ theorem Good.loop (G : Good Z Xs) : LoopConcl Z Xs := by
   obtain ⟨b, hb⟩ := G.inner_outer E
   refine ⟨b, fun j => ?_⟩
   have hs := E.start j
-  have S := hb j
+  have S := (hb j).1
   have hIt : ∀ t, ∃ It : ℕ → ℤ, t ∈ MaxC Z (σ j) →
       MaxApprox Z Xs (fun n => thetaD (Xs n) (j + b n)) t It := by
     intro t
@@ -97,10 +97,10 @@ theorem Good.loop (G : Good Z Xs) : LoopConcl Z Xs := by
   constructor
   · refine (area_tendsto M.lim M.limm).congr' ?_
     filter_upwards [heq] with n hn
-    rw [hn]; rfl
+    rw [hn.1]; rfl
   · refine M.liml.congr' ?_
     filter_upwards [heq] with n hn
-    rw [hn]
+    rw [hn.1]
 
 /-- **Theorem `thm-loop-limit`** (word form), for any coupling as in `thm-cone-limit`. -/
 theorem thm_loop_limit_word (CR : Imported.ConeRegular) (MR : Imported.MaximalRegular)
