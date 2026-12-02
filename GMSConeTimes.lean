@@ -122,3 +122,14 @@ import GMSConeTimes.LoopSum
 import GMSConeTimes.LoopArea
 import GMSConeTimes.LoopComp
 import GMSConeTimes.LoopThm
+import GMSConeTimes.MapDefs
+import GMSConeTimes.MapLoop
+import GMSConeTimes.MapComp1
+import GMSConeTimes.MapComp2
+import GMSConeTimes.MapArea
+import GMSConeTimes.MapArea2
+import GMSConeTimes.MapLen
+import GMSConeTimes.MapSurr
+import GMSConeTimes.MapSurr2
+import GMSConeTimes.MapRank
+import GMSConeTimes.MapThm

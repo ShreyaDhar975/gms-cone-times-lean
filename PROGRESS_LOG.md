@@ -994,3 +994,35 @@ Assume P2 (`AllM X`) and that every `F` is resolved.
     - `compSeq (L θ) k = bub (compD X J k)`, through `isBddComp` = bubbles of `ThetaSet`, with the
       same lex ranking.
   - `MapThm`: the map form of `thm-loop-limit` from `LoopThm` (`Good.loop`).
+* **§2 complete** (2026-12-01): **`thm_loop_limit`** (`MapThm.lean`), the map form of
+  Theorem `thm-loop-limit`. `thm_loop_limit'` combines it with the coupling of `thm_cone_limit`.
+  Full `lake build` clean, no `sorry`, standard axioms only. The imports are those of
+  `thm_cone_limit` plus `Imported.LoopRegular`.
+
+  Layer B files:
+  - `MapDefs`: the FK map encoded by the word;
+  - `MapLoop`: FK loops are the `L(o)`;
+  - `MapComp1/2`: complementary components; `I` vs `Θ` via `φ_*`;
+  - `MapArea/2`: `M^∞`, `M^in`, cluster types;
+  - `MapLen`: `Len(∂U) = |X(φ(i), i)| + 1`;
+  - `MapSurr/2`: loops surrounding the root, indexing;
+  - `MapRank`: component ranks; the identification with Layer A.
+
+  FAITHFULNESS (Layer B).
+  - The infinite-volume map is the one encoded by the word, through the inverse of Sheffield's
+    bijection. Q-edges are `ℤ`; true triangles, the loop permutation and the `F`-quadrilaterals
+    are as in §2.1. Its identification with the Benjamini–Schramm limit [chen-fk, blr] is not
+    needed, because the theorem only refers to "the map corresponding to `Xⁿ`".
+  - Bounded complementary components are the finite connected components of the complement of
+    the loop's triangles. These are exactly the paper's components by
+    Lemma `prop-discrete-components`; Definition `def-fk-component` via maximal cycles is not
+    formalized separately.
+  - "Surround" is `0 ∈ M^in(ℓ)`, the interior. With the `M^∞` reading, Lemma
+    `prop-discrete-outer` fails; the counterexample word is `H C H c F F`, recorded above.
+  - Loops are ordered by their greatest Q-edge (nesting order). There are at most two exceptional
+    small loops (the minimal root element; the successor of `0` when `X₀ = F`); they are absorbed
+    in the index shift.
+  - Ties between components of equal area are broken by the greatest Q-edge; the paper leaves
+    this arbitrary.
+  - `Len(∂U)` is the number of diagonals shared by `U` and `ℓ`, i.e. the edges of the boundary
+    cycle.
