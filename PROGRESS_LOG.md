@@ -901,3 +901,40 @@ Route (decided autonomously). Two layers.
     convention for `ℓ₁` (absorbed by `bⁿ`).
   - Layer B, which constructs the FK map and identifies these objects with the map objects, is
     next.
+
+### §2 Layer B blueprint (decided autonomously, 2026-12-01)
+The infinite-volume map is built from the word, as the inverse of Sheffield's bijection
+(the paper's §2.1 and [chen-fk, Prop. 9]). The theorem only uses "the map corresponding to `Xⁿ`",
+so this is faithful. Its identification with the Benjamini–Schramm limit is not needed.
+Assume P2 (`AllM X`) and that every `F` is resolved.
+* **Q-edges** are `ℤ`, with `λ = id`.
+* **Triangles** of the λ-triangulation are `ℤ`: triangle `k` lies between Q-edges `k−1` and `k`
+  and carries the symbol `X_k`.
+* **Quadrilaterals** are the matched pairs `(m, o)`, indexed by the burger `m`.
+  - Type: `btype X m`.
+  - Fictional: `X_o = F`.
+  - `S`-quad: `(H, not F)` or `(C, F)`. Otherwise it is an `S*`-quad.
+* **Vertices.**
+  - The primal vertex of Q-edge `k` is the contour class of `k` for the walk `d_H`:
+    `k ~ k'` iff `d_H(k) = d_H(k')` and `d_H ≥ d_H(k)` between them.
+  - The dual vertex is the same with `d_C`.
+* **Primal edge of a quad** (each quad is one edge of `M` and one of `M*`).
+  - `H`-quad: the primal ends are `p(m−1)`, `p(m)`; the dual ends are `d(m)`, `d(o)`.
+  - `C`-quad: the dual ends are `d(m−1)`, `d(m)`; the primal ends are `p(m)`, `p(o)`.
+* **Loops** are the orbits of `π` on Q-edges.
+  - Normally `π(k−1) = k`.
+  - For a fictional quad `(m, o)`: `π(m−1) = o` and `π(o−1) = m`.
+  - FK loops are the finite orbits.
+* **Regions.**
+  - For a simple cycle `C` of `S`-quads, `U(C)` is the set of Q-edges whose dual vertex lies in a
+    finite component of `M*` minus the dual edges of `C`.
+  - Symmetrically for `S*`-cycles, using primal vertices.
+  - A loop `ℓ` disconnects the Q-edge `e` from `∞` iff `e ∈ ℓ`, or both endpoints of `e` lie in
+    finite components of `Q` minus `ℓ`.
+* **Lemmas to prove:**
+  - 2.2, `prop-cone-loops-discrete`. The bubble `[φ(i), i−1]` equals `U(C)` for the cycle `C`
+    formed by the quads of the outer orders plus the `F`-quad. Its dual classes are closed,
+    because the excursion of `d_c` stays above its endpoints. The outside is connected through
+    `λ` and the shared corner `d(m−1) = d(i)`.
+  - 2.3–2.8 as in the paper.
+  - The map-form `thm_loop_limit` then follows from Layer A.
