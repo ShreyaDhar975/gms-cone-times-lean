@@ -10,13 +10,12 @@ weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
 
 # Re-uses the formalization of Sheffield, "Quantum gravity and inventory accumulation".
-# Local path while developing; switch to the git form when the repo is public:
-#   git = "https://github.com/ShreyaDhar975/sheffield-hamburger-lean"
-#   rev = "main"
-#   subDir = "SheffieldHamburger"
+# Pinned to the commit this project was checked against.
 [[require]]
 name = "SheffieldHamburger"
-path = "../sheffield-hamburger-lean/SheffieldHamburger"
+git = "https://github.com/ShreyaDhar975/sheffield-hamburger-lean"
+rev = "0f10972e35f3e9a5533f4cb7409d1a354584967e"
+subDir = "SheffieldHamburger"
 
 [[lean_lib]]
 name = "GMSConeTimes"
