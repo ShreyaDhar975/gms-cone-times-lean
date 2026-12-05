@@ -122,7 +122,8 @@ conditionally, and discharge the imports later.
   * `IntervalEvents.few_renewals`: `prop-few-renewal` for renewal events (same analysis as
     `few_renewal`).
   * `count_flex_le_Mc`: `N_F(X(1,i)) ≤` the number of renewal times in `[1,i]` (deterministic).
-  * The conditional version (given `X(1,n')` has no burgers) is not formalized.
+  * The conditional version (given `X(1,n')` has no burgers) is in `FewFCond.lean` (`few_F_cond`, added
+    2026-12-05).
 * `GMSConeTimes/CondLawCounterexample.lean`: **Finding: Lemma `prop-cond-law-conv` is false as
   stated.** Its hypothesis (convergence in law of `E(f(X_n)|Y_n) 𝟙_{E_n}` alone) does not give the
   joint convergence with `Y_n` that its proof uses. Counterexample (formalized:
@@ -168,7 +169,7 @@ New files `XAsympWords.lean`, `XAsympWalk.lean`, `XAsympBlocks.lean`, `XAsymp.le
   `few_F`, which are now discharged: `infinite_noBurger_of_shimura`, `infinite_noOrder_of_shimura`,
   `infinite_flex_of_shimura`, `few_F_of_shimura`. So `prop-infinite-F` and `prop-few-F`
   (unconditional form) depend only on Shimura's results.
-* **Scope.** The regularity conditions in `R_n(C)`, `R_n^*(C)`, `R'_n(C)` (upper bounds on the
+* **Scope** (superseded 2026-12-05 by `XAsympReg.lean`; see the last log entry). The regularity conditions in `R_n(C)`, `R_n^*(C)`, `R'_n(C)` (upper bounds on the
   numbers of orders/burgers, `|X(1,n)| ≤ C n^{1/2}`) are not part of the formal statements; the
   proofs give lower bounds `≥ ⌊θ√n⌋` on the counts of the other type as a by-product. Nothing
   downstream formalized so far uses the upper bounds; `prop-J-reg-var` and §4 will need them
@@ -1026,3 +1027,46 @@ Assume P2 (`AllM X`) and that every `F` is resolved.
     this arbitrary.
   - `Len(∂U)` is the number of diagonals shared by `U` and `ℓ`, i.e. the edges of the boundary
     cycle.
+
+### Run: closing the `prop-X-asymp` / `prop-few-F` gaps (2026-12-05)
+
+The user asked to close the two remaining GMS gaps.
+
+* `FewFCond.lean`: **Lemma `prop-few-F`, conditional form** (`few_F_cond`).
+  * For `C ≥ 1`, `ν > μ'`, `k`: there is `D` with
+    `P(∃ i ≥ n, N_F(X(1,i)) ≥ i^ν | X(1,n') has no burgers) ≤ D n^{−k}` for all `n ≥ 1` and
+    `n' ∈ [n, Cn]`.
+  * The proof is the paper's: `P(A|B) ≤ P(A)/P(B)`, using `few_F_of_shimura` with `k + 2` and
+    `X_asymp_noBurger` with `ε = 1`.
+* `XAsympReg.lean`: **Lemmas `prop-X-asymp` and `prop-X-asymp'` with the regularity conditions.**
+  * `X_asymp_R`: the full event `R_n(C)` (`RA`). No burgers, at least `C⁻¹√n` orders of each type,
+    at most `C√n` orders in total (`F` included).
+  * `X_asymp_RStar`: the full event `R_n^*(C)` (`RB`).
+  * `X_asymp'_R`: items 1 and 3 of `R'_n(C)` (`RC`). Every `X(1,i)` has a burger, and
+    `|X(1,n)| ≤ C√n`.
+  * Route: the block events also bound the total count by `K√L`. The test functional becomes
+    `NPU` / `NMU`: it adds `‖γ∘ρ‖ − K`, the sup of the path over the block's time range, which
+    `G(C)` bounds by `C`. Walk bounds come from `cO_le_cB_add`, `cB_le_cO_add`,
+    `cB_le_of_walk` and `cO_le_of_walk`. The recursion event carries `2K√N`, which is preserved
+    because `K√L + 2K√M ≤ 2K√N` when `M ≤ N/4`. The block is set to `∅` for `δ > 1/4`, so
+    `assemble` applies unchanged. Base words use cancelling pairs `H h`
+    (`baseA`, `baseB`, `baseC`) to keep the count at `O(√N)`.
+  * FAITHFULNESS:
+    * The constant is "for every `C ≥ C₀`", not "for every `C > 4`". The paper's proof gives
+      `R_n(4C+4)` (resp. `R'_n(8C)`) for the `C` of Lemma `prop-bm-cone-asymp`, which holds only
+      for large `C` (`GZ_empty`).
+    * For `R_n`, `R_n^*` the bound is for all large `n` (`∀ᶠ n`), the meaning of `n^{−μ+o(1)}`.
+      `R_1(C) = ∅`, so it cannot hold for all `n`. For `RC` it holds for all `n ≥ 1`.
+  * **Finding (not formalized): item 2 of `R'_n(C)`.** "`X(1,n)` contains at least `C⁻¹√n`
+    orders of each type" is not covered. The paper's proof needs a walk event with
+    `inf (d(i) − d(·)) ≤ −C⁻¹(δ^{k−1}n)^{1/2}` for both coordinates
+    (`item-nonempty-orders'`), and asserts its probability is `⪰ δ^{μ'}` "by
+    `eqn-bm-cone-asymp'`". But `eqn-bm-cone-asymp'` (and `G(C)`) only constrain the sup and the
+    endpoint, not the running infima. The missing input is a support property of the
+    `3π/2`-cone meander path, which neither Shimura's results as imported nor the paper provide.
+    Nothing downstream uses item 2: `prop-few-F` uses only item 1.
+  * Not formalized either: the reversed estimate `eqn-X-order-asymp'` (`(R'_n)^*(C)`). It is
+    unused downstream; the paper says only that it "is proven similarly".
+* Full `lake build` clean, no `sorry`; `few_F_cond`, `X_asymp_R`, `X_asymp_RStar`,
+  `X_asymp'_R` depend only on `propext`, `Classical.choice`, `Quot.sound` (conditional on
+  `Imported.Shimura43`, `Imported.Shimura2` as explicit premises).
