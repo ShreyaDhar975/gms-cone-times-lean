@@ -18,6 +18,9 @@ import GMSConeTimes.XAsympBlocks
 import GMSConeTimes.XAsymp
 import GMSConeTimes.XAsympReg
 import GMSConeTimes.FewFCond
+import GMSConeTimes.XAsympReg2
+import GMSConeTimes.XAsympRegStar
+import GMSConeTimes.XAsympRegStar2
 import GMSConeTimes.FExc
 import GMSConeTimes.FSymCount
 import GMSConeTimes.BMImports

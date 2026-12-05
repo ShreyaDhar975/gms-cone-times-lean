@@ -1057,16 +1057,49 @@ The user asked to close the two remaining GMS gaps.
       for large `C` (`GZ_empty`).
     * For `R_n`, `R_n^*` the bound is for all large `n` (`∀ᶠ n`), the meaning of `n^{−μ+o(1)}`.
       `R_1(C) = ∅`, so it cannot hold for all `n`. For `RC` it holds for all `n ≥ 1`.
-  * **Finding (not formalized): item 2 of `R'_n(C)`.** "`X(1,n)` contains at least `C⁻¹√n`
-    orders of each type" is not covered. The paper's proof needs a walk event with
-    `inf (d(i) − d(·)) ≤ −C⁻¹(δ^{k−1}n)^{1/2}` for both coordinates
-    (`item-nonempty-orders'`), and asserts its probability is `⪰ δ^{μ'}` "by
-    `eqn-bm-cone-asymp'`". But `eqn-bm-cone-asymp'` (and `G(C)`) only constrain the sup and the
-    endpoint, not the running infima. The missing input is a support property of the
-    `3π/2`-cone meander path, which neither Shimura's results as imported nor the paper provide.
-    Nothing downstream uses item 2: `prop-few-F` uses only item 1.
-  * Not formalized either: the reversed estimate `eqn-X-order-asymp'` (`(R'_n)^*(C)`). It is
-    unused downstream; the paper says only that it "is proven similarly".
+  * **Finding: item 2 of `R'_n(C)`.** The paper's argument for "`X(1,n)` contains at least
+    `C⁻¹√n` orders of each type" has a gap. It needs a walk event with
+    `inf (d(i) − d(·)) ≤ −C⁻¹(δ^{k−1}n)^{1/2}` for both coordinates (`item-nonempty-orders'`) and
+    asserts its probability is `⪰ δ^{μ'}` "by `eqn-bm-cone-asymp'`". But `eqn-bm-cone-asymp'`
+    (and `G(C)`) only constrain the sup and the endpoint, not the running infima. Closed by a
+    different route in the follow-up run below.
 * Full `lake build` clean, no `sorry`; `few_F_cond`, `X_asymp_R`, `X_asymp_RStar`,
   `X_asymp'_R` depend only on `propext`, `Classical.choice`, `Quot.sound` (conditional on
   `Imported.Shimura43`, `Imported.Shimura2` as explicit premises).
+
+### Run: item 2 of `R'_n(C)` and `(R'_n)^*(C)` (2026-12-05, continued)
+
+The user asked to formalize everything that was left.
+
+* `XAsympReg2.lean`: **`X_asymp'_full`**, all three conditions of `R'_n(C)` (`RCfull`).
+  * ROUTE (not the paper's): keep the multi-scale event of `X_asymp'_R` on `[1, ⌊n/2⌋]`
+    (`X_asymp'_Q`), then add one block `TDip` on the rest.
+  * On `TDip` the path stays near the `3π/2`-cone, so every prefix keeps a burger (`SC θ 1 L`,
+    composed by `stepC_incl`). It ends in the first quadrant, and each coordinate dips below `−A` at
+    times `1/3`, `2/3` (`NDip`).
+  * The dips create `≥ A√L` orders of each type. Only `≤ 2K√M` of them can be matched by the
+    prefix's burgers (`cO_uv_ge`).
+  * `P(TDip) ≥ q > 0` (`blockDip`), from Theorem `prop-burger-limit` and the support theorem
+    (`Imported.BMSupport`, already a premise in Appendix A), applied to the explicit path `fDip`.
+* `XAsympRegStar.lean`, `XAsympRegStar2.lean`: **`X_asymp'_star`**, eq. `eqn-X-order-asymp'`, the
+  full event `(R'_n)^*(C)` (`RCS`, on `X(−j,−1)`).
+  * Moved to `X(1,n)` by stationarity (`measure_RCS`).
+  * Multi-scale part (`QS`, `SS`, `stepS_incl`, base words `baseS`, `X_asymp'_QS`): block first,
+    recursion after, so the small scales are near `−1`.
+  * Block estimate (`blockSU`) on the negative side, from `prop-bm-cone-asymp` with `σ = −1` for
+    `B ∘ σ` (as for `R_n`).
+  * Condition 2's lower bound uses a negative-time dip block (`TDipS`, `blockDipS`, path `gDip`),
+    with the support theorem again.
+  * **Finding.** The reversed argument needs few `F`'s in *every* suffix window `X(1−j, 0)`,
+    `j ≤ L`, not just in the whole block: an unmatched `F` of a suffix is resolved by `Y` against a
+    burger outside it. The paper's "proven similarly" does not address this.
+  * Closed with `tendsto_badS`: a union bound over `j` using `few_F_of_shimura` with `k = 4` and
+    `ν = (μ' + 1/2)/2 < 1/2` (`coneMu'_lt_half`). The bad event is `O(1/L)`. This uses a variant of
+    the block lemma with a general bad event (`block_of_limit_bad`).
+* FAITHFULNESS (both): for every `C ≥ C₀` and all large `n`, as in `X_asymp'_R`. Both events are
+  empty for `n = 1`.
+* Full `lake build` clean, no `sorry`. `X_asymp'_full` and `X_asymp'_star` depend only on `propext`,
+  `Classical.choice`, `Quot.sound`. They are conditional on `Imported.Shimura43`,
+  `Imported.Shimura2` and `Imported.BMSupport` as explicit premises.
+* GMS status: every numbered result of arXiv:1502.00546 is now formalized, including all
+  regularity conditions. The cited results remain explicit `Imported.*` premises.
