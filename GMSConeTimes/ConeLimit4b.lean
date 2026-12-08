@@ -7,7 +7,8 @@ import GMSConeTimes.ConeLimit4
 hypotheses H1–H4 of Lemma `prop-cone-conv` (the paper: "the conditions on `Z` of
 Proposition `prop-cone-conv` are a.s. satisfied for the correlated Brownian motion"): every weak
 cone time is strict with `ṽ = v`, `Z(v_Z(t)) ≠ Z(t)`, `liminf_{t→−∞} U = liminf V = −∞`, and the
-running-minimum condition H4 identified in Stage B.
+running-minimum condition H4 identified in Stage B, required only at cone times `t` (the
+version over all `t` is a.s. false; see `ConeReg`).
 
 **`cone_limit_4`**: in any coupling, a.s., for all `n_k → ∞` (strictly increasing) and `F`-times
 `i_k` of `X^{n_k}` matched to `m_k = φ(i_k)` with `i_k/n_k → t` and `liminf (i_k − m_k)/n_k > 0`:
@@ -27,19 +28,29 @@ noncomputable section
 
 namespace GMS
 
-/-- The hypotheses H1–H4 of Lemma `prop-cone-conv` for a path `Z`. -/
+/-- The hypotheses H1–H4 of Lemma `prop-cone-conv` for a path `Z`.
+
+H4 (level avoidance) is required **only at cone times `t`**: if `t` is a `π/2`-cone time, `s < t`,
+`U(s) = U(t)` and `U ≥ U(t)` on `[s, t]`, then `U < U(t)` somewhere in every left neighbourhood
+of `s` (and likewise for `V`). CORRECTION: an earlier version quantified H4 over *all* `t`, which
+is a.s. false for Brownian motion (take `s` the argmin of `U` on `[0, 1]` and `t` the first return
+of `U` to `U(s)` after time `1`; then `U ≥ U(s)` just left of `s`), so `Imported.ConeRegular` was
+false and every result assuming it vacuous. Every use of H4 (Lemma 6.6 of GMS I, i.e.
+`uZ_tendsto_left/right`, and `LP.reg_H4`) only needs it at a cone time. -/
 def ConeReg (Z : ℝ → ℝ × ℝ) : Prop :=
   (∀ s, IsConeTime Z s → ∀ r ∈ Ioo (vZ Z s) s, (Z s).1 < (Z r).1 ∧ (Z s).2 < (Z r).2) ∧
   (∀ s, IsConeTime Z s → Z (vZ Z s) ≠ Z s) ∧
   (∀ M c : ℝ, ∃ s ≤ c, (Z s).1 < M) ∧ (∀ M c : ℝ, ∃ s ≤ c, (Z s).2 < M) ∧
-  (∀ t, ∀ s < t, (Z s).1 = (Z t).1 → (∀ r ∈ Icc s t, (Z t).1 ≤ (Z r).1) →
+  (∀ t, IsConeTime Z t → ∀ s < t, (Z s).1 = (Z t).1 → (∀ r ∈ Icc s t, (Z t).1 ≤ (Z r).1) →
     ∀ ε > 0, ∃ r ∈ Ioo (s - ε) s, (Z r).1 < (Z t).1) ∧
-  (∀ t, ∀ s < t, (Z s).2 = (Z t).2 → (∀ r ∈ Icc s t, (Z t).2 ≤ (Z r).2) →
+  (∀ t, IsConeTime Z t → ∀ s < t, (Z s).2 = (Z t).2 → (∀ r ∈ Icc s t, (Z t).2 ≤ (Z r).2) →
     ∀ ε > 0, ∃ r ∈ Ioo (s - ε) s, (Z r).2 < (Z t).2)
 
 namespace Imported
 
-/-- A.s. path regularity of the correlated Brownian motion (H1–H4 of `prop-cone-conv`). -/
+/-- A.s. path regularity of the correlated Brownian motion (H1–H4 of `prop-cone-conv`, with H4
+at cone times only; see `ConeReg`). True for Brownian motion: H1 is strictness of cone times, H2
+non-return, H3 recurrence, and H4-at-cone-times level avoidance at cone times. -/
 def ConeRegular : Prop :=
   ∀ {Ω' : Type} [MeasurableSpace Ω'] (P' : Measure Ω') [IsProbabilityMeasure P']
     (B : Fin 4 → ℝ≥0 → Ω' → ℝ), (∀ i, IsBrownianReal (B i) P') →
@@ -160,9 +171,9 @@ theorem cone_limit_4 {p : unitInterval} (hp0 : 0 < (p : ℝ)) (hp : (p : ℝ) < 
         push Not at hlt
         have := ht'.2 s ⟨hlt.le, hs⟩
         linarith [this.1]) with h | h
-      · exact uZ_tendsto_right hZc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3b (H4b t)
+      · exact uZ_tendsto_right hZc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3b (H4b t hct)
           ⟨hct, h.symm⟩
-      · exact uZ_tendsto_left hZc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3a (H4a t)
+      · exact uZ_tendsto_left hZc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3a (H4a t hct)
           ⟨hct, h.symm⟩
     exact (tendsto_add_atTop_iff_nat K).1 hu
 

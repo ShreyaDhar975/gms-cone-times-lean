@@ -1103,3 +1103,27 @@ The user asked to formalize everything that was left.
   `Imported.Shimura2` and `Imported.BMSupport` as explicit premises.
 * GMS status: every numbered result of arXiv:1502.00546 is now formalized, including all
   regularity conditions. The cited results remain explicit `Imported.*` premises.
+
+## 2026-12-08 (fix: false premise `Imported.ConeRegular`)
+* **Bug.** `ConeReg Z` (H1–H4 of Lemma `prop-cone-conv`, `ConeLimit4b.lean`) stated the level
+  avoidance condition H4 for *all* `t`: if `s < t`, `U(s) = U(t)` and `U ≥ U(t)` on `[s, t]`, then
+  `U < U(t)` in every left neighbourhood of `s` (and the same for `V`). This is a.s. false for
+  Brownian motion: take `s` = argmin of `U` on `[0, 1]` and `t` = first return of `U` to `U(s)`
+  after time `1`. Then the hypotheses hold but `U ≥ U(s)` just left of `s`. So
+  `Imported.ConeRegular` (a.s. `ConeReg (ZB B p ω)`) and `Imported.CondConeRegular` (a.s.
+  `ConeReg (extUp Ẑ)`) were false premises, and every theorem assuming them was vacuous.
+* **Fix.** Both H4 conjuncts of `ConeReg` now carry `IsConeTime Z t →` after `∀ t,`, exactly as in
+  `FV.fva_ConeRegCone` (gms-fk2-lean). Names are unchanged (`ConeReg`, `Imported.ConeRegular`,
+  `Imported.CondConeRegular`), and the docstrings explain the correction. The corrected premise is
+  true for the correlated Brownian motion: H1 is cone strictness, H2 non-return, H3 recurrence, and
+  H4 at cone times is level avoidance (FV Lemmas 7–9).
+* **Repairs.** Every use of H4 was at a cone time:
+  * `PS.cone_limit_4` (`ConeLimit4b.lean`), `AO.cone_limit_8` (`AppConeFwd8.lean`) and
+    `PS.cond_item4` (`CondDet.lean`) feed H4 to
+    `uZ_tendsto_left/right` (GMS I Lemma 6.6) at the limit time `t`, which is already proved to be
+    a cone time (`hct`). They now pass `hct`.
+  * `LP.reg_H4` (`LoopGood.lean`, used for `Good.reg` in Lemmas 2.10–2.13) takes an extra
+    `IsConeTime Z t` argument. Its one use (`phiStar` limit) is at the cone time `t` (`htc`).
+  * `Good.reg : ConeReg Z` is corrected automatically.
+* No statement of a main theorem changed. Their hypotheses are now weaker (true) premises. No new
+  `Imported` premise.

@@ -212,12 +212,12 @@ lemma reg_dip (hreg : ConeReg Z) (c : Burger) (M x : ℝ) : ∃ s ≤ x, crd c (
   · exact hreg.2.2.2.1 M x
   · exact hreg.2.2.1 M x
 
-lemma reg_H4 (hreg : ConeReg Z) (c : Burger) {s t : ℝ} (hst : s < t)
+lemma reg_H4 (hreg : ConeReg Z) (c : Burger) {s t : ℝ} (ht : IsConeTime Z t) (hst : s < t)
     (he : crd c (Z s) = crd c (Z t)) (hge : ∀ r ∈ Icc s t, crd c (Z t) ≤ crd c (Z r)) {ε : ℝ}
     (hε : 0 < ε) : ∃ r ∈ Ioo (s - ε) s, crd c (Z r) < crd c (Z t) := by
   cases c
-  · exact hreg.2.2.2.2.2 t s hst he hge ε hε
-  · exact hreg.2.2.2.2.1 t s hst he hge ε hε
+  · exact hreg.2.2.2.2.2 t ht s hst he hge ε hε
+  · exact hreg.2.2.2.2.1 t ht s hst he hge ε hε
 
 lemma belowC_nonempty (hreg : ConeReg Z) (c : Burger) (t : ℝ) : (belowC Z c t).Nonempty := by
   obtain ⟨s, hs, hlt⟩ := reg_dip hreg c (crd c (Z t)) t
@@ -405,7 +405,7 @@ theorem Good.phiStar_tendsto (G : Good Z Xs) {nk : ℕ → ℕ} {ik mk : ℕ →
       filter_upwards [hq'.eventually (gt_mem_nhds hxr), hit'.eventually (lt_mem_nhds hrt)]
         with j hj1 hj2
       exact (hP (ψ2 j)).2.2.2.2 r ⟨hj1.le, hj2.le⟩
-    obtain ⟨r, hr, hrlt⟩ := reg_H4 G.reg c hxt heq hge (show 0 < (x - a) / 2 + (a - w) / 2 by
+    obtain ⟨r, hr, hrlt⟩ := reg_H4 G.reg c htc hxt heq hge (show 0 < (x - a) / 2 + (a - w) / 2 by
       linarith [hx.1])
     have hrb : r ∈ belowC Z c t := ⟨by linarith [hr.2], hrlt⟩
     have := le_csSup (belowC_bdd c t) hrb

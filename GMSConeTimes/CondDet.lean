@@ -145,9 +145,9 @@ theorem cond_item4 {Z : ℝ → ℝ × ℝ} (hZc : Continuous Z) (hreg : ConeReg
         push Not at hlt
         have := ht'.2 s ⟨hlt.le, hs⟩
         linarith [this.1]) with h | h
-      · exact uZ_tendsto_right hZxc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3b (H4b t)
+      · exact uZ_tendsto_right hZxc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3b (H4b t hct)
           ⟨hct, h.symm⟩
-      · exact uZ_tendsto_left hZxc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3a (H4a t)
+      · exact uZ_tendsto_left hZxc hZnc hconv' hδ4 hcone hgapv htn H1 H2 H3a (H4a t hct)
           ⟨hct, h.symm⟩
     have hu' : Tendsto (fun k => uZ (Zf k) (tn k)) atTop (𝓝 (uZ Zx t)) :=
       hu.congr fun k => uZ_congr (hagree' k)

@@ -146,9 +146,9 @@ theorem cone_limit_8 (hp0 : 0 < (p : ℝ)) (hp : (p : ℝ) < 1 / 2) (CR : Import
       push Not at hlt
       have := ht'.2 s ⟨hlt.le, hs⟩
       linarith [this.1]) with h | h
-    · exact uZ_tendsto_right hZc hZnc hconv' hδ2 hcone hgapv htn H1 H2 H3b (H4b (-t))
+    · exact uZ_tendsto_right hZc hZnc hconv' hδ2 hcone hgapv htn H1 H2 H3b (H4b (-t) hct)
         ⟨hct, h.symm⟩
-    · exact uZ_tendsto_left hZc hZnc hconv' hδ2 hcone hgapv htn H1 H2 H3a (H4a (-t))
+    · exact uZ_tendsto_left hZc hZnc hconv' hδ2 hcone hgapv htn H1 H2 H3a (H4a (-t) hct)
         ⟨hct, h.symm⟩
   refine ⟨?_, ?_, ?_⟩
   · show IsConeTime (reflZ (ZB C.B p ω)) (-t)
