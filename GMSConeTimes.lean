@@ -141,3 +141,6 @@ import GMSConeTimes.MapThm
 import GMSConeTimes.MissingRenewal
 import GMSConeTimes.MissingTight
 import GMSConeTimes.MissingMeander
+import GMSConeTimes.MapLinkExists
+import GMSConeTimes.MapLinkPaper
+import GMSConeTimes.MapLinkInf3

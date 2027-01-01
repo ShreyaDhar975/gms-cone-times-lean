@@ -1156,3 +1156,19 @@ The user asked to formalize everything that was left.
     boundary estimate. Until it is proved, `bm_meander_unique` could in principle be vacuous.
 * `#print axioms` for all three main theorems: `propext, Classical.choice, Quot.sound`. Full
   `lake build` clean.
+
+## 2027-01-01 — Map form linked to genuine planar maps (GMSConeTimes/MapLink*.lean)
+
+- Finite volume (`WinEnc`, MapLinkFin1/2): on a closed window X(a..b) encoded by Sheffield's bijection, the labelling
+  `lab k = tour^[k+1−a] r` carries loopNext → tour, partner → α, InS ↔ T, FictB ↔ flippedAt; GMS loops/components/
+  bdryLen/primal/SurrPrimal/Minf/Mins = intrinsic objects of (M, T). `gmsl_winEnc_exists`: every closed window has an
+  encoding map.
+- Infinite volume (MapLinkInf1–3): `wordMap X : CombMap ℤ` (α = partner, σ from the word, paper §2.1); all MapDefs
+  objects equal their intrinsic counterparts; `thm_loop_limit_map` = thm-loop-limit stated purely for the maps;
+  `gmsl_window_iso`: wordMap agrees with Sheffield's finite encoded map on every closed window. Not proved: wordMap is
+  the Benjamini–Schramm limit; planarity only on closed windows (IsPlanar needs finitely many darts).
+- Paper lemmas in map language (MapLinkPaper): prop-discrete-components, every FK loop is some L(o),
+  prop-cone-loops-discrete (components part), prop-max-cycle (component form). Remaining: simple-cycle versions and
+  prop-L-nest (in progress).
+- Conventions: Q-edge k = Sheffield dart d_{k+1−a}; GMS root edge 0 is the dart after Sheffield's root.
+- `#print axioms` (6 main theorems): [propext, Classical.choice, Quot.sound].
