@@ -1127,3 +1127,32 @@ The user asked to formalize everything that was left.
   * `Good.reg : ConeReg Z` is corrected automatically.
 * No statement of a main theorem changed. Their hypotheses are now weaker (true) premises. No new
   `Imported` premise.
+
+## 2027-01-01 (three results the main proofs bypassed)
+* `GMSConeTimes/MissingRenewal.lean`: **Lemma `prop-renewal-moment`** (`Renewal.renewal_moment`,
+  with `renewal_moment_upper`/`renewal_moment_lower`). Under either hypothesis of
+  `prop-few-renewal`, for all `α > 0`: `∀ ε > 0, ∃ C, E(M_n^k) ≤ C n^{k(1−α)+ε}`. The proof differs
+  from the paper. Submultiplicativity `P(S_{a+b} ≤ n) ≤ P(S_a ≤ n)P(S_b ≤ n)` with `P(S_r ≤ n) ≤ 1/2`
+  gives `E M_n^k ≤ C_k r^k`. Choose `r` by Markov (upper hypothesis) or by `P(Y ≤ n)^r` (lower
+  hypothesis). For `α > 1` both hypotheses are shown to be unsatisfiable. No premises.
+* `GMSConeTimes/MissingTight.lean`: **Lemma `prop-no-burger-tight`** (`PS.no_burger_tight`,
+  Mathlib `IsTightMeasureSet`). Derived from `no_burger_conv` together with Mathlib's
+  `isTightMeasureSet_of_isCompact_closure`: a convergent sequence and its limit form a compact set.
+  Same premises as `no_burger_conv`. The conditioning event is `X(1−n,0)` burger-free, the
+  library's convention.
+* `GMSConeTimes/MissingMeander.lean`: **Lemma `prop-bm-meander`, uniqueness half**
+  (`PS.bm_meander_unique`). Every law `ν` satisfying the characterization
+  `gmsm_IsQuadrantMeander` equals the meander law `M̂` (`IsMeanderLaw`). The characterization is
+  stated in reversed time and has four parts: (S) constant on `[0,1]`; (0) `γ(0) = 0`;
+  (1) positivity at fixed times; (2) the Markov property as a test-function identity with the
+  conditioned-BM kernel `gmsm_Q`, which is shown to be measurable. Same premises as
+  `no_burger_conv` (the key one is `MeanderLimit`). No new premise.
+  * **Finding.** The uniqueness claim as printed omits `Z̃(0) = 0` and is false without it: BM from
+    `(1,1)` conditioned to stay in the quadrant satisfies 1–2. The proof uses it implicitly
+    ("by continuity, `|Z̃(ζ)| ≤ ε`"). The counterexample is not formalized, because it needs the
+    path-level Markov property of BM.
+  * **Not formalized:** the existence half, i.e. that `M̂` satisfies (1)–(2). It needs the BM
+    Markov property at the path level, continuity of the kernel in the starting point, and a
+    boundary estimate. Until it is proved, `bm_meander_unique` could in principle be vacuous.
+* `#print axioms` for all three main theorems: `propext, Classical.choice, Quot.sound`. Full
+  `lake build` clean.

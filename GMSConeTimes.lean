@@ -138,3 +138,6 @@ import GMSConeTimes.MapSurr
 import GMSConeTimes.MapSurr2
 import GMSConeTimes.MapRank
 import GMSConeTimes.MapThm
+import GMSConeTimes.MissingRenewal
+import GMSConeTimes.MissingTight
+import GMSConeTimes.MissingMeander
