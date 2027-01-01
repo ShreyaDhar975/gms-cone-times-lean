@@ -1206,3 +1206,14 @@ The user asked to formalize everything that was left.
 * `#print axioms PS.bm_meander` / `PS.bm_meander_exists`: `propext, Classical.choice, Quot.sound`.
   Because of a concurrent agent, the files were compiled individually with `lake env lean … -o`
   (no `lake build`).
+
+## 2027-01-01 — Simple cycles in maps: prop-cone-loops-discrete, prop-max-cycle, prop-L-nest (MapLink2*.lean)
+
+- `IsSimpleCycle` (bond formulation: cut along C, inside/outside nonempty and connected, each C-edge separates);
+  equivalence with simple cycles via planar duality not formalized. `IsMaxSimpleCycle` read with C' ≠ C (paper's
+  definition is contradictory with C' = C).
+- For `wordMap X`: `gmsl_cone_loops_discrete` (∂P(i) is a simple cycle in S / S*, inside = P(i), area, boundary length,
+  φ_*(i)); `gmsl_max_cycle` (every maximal simple cycle bounds some P(i)); `gmsl_L_nest` (same-type hypothesis not
+  needed). Not done: Benjamini–Schramm limit (needs Chen/BLR convergence, not in the libraries); finite-map versions;
+  non-vacuity of `IsMaxSimpleCycle`.
+- `#print axioms`: [propext, Classical.choice, Quot.sound].
