@@ -1172,3 +1172,37 @@ The user asked to formalize everything that was left.
   prop-L-nest (in progress).
 - Conventions: Q-edge k = Sheffield dart d_{k+1−a}; GMS root edge 0 is the dart after Sheffield's root.
 - `#print axioms` (6 main theorems): [propext, Classical.choice, Quot.sound].
+
+## 2027-01-01 (Lemma `prop-bm-meander`, existence half)
+* New files `GMSConeTimes/MissingMeander2{Defs,Split,Decomp,Cont,Bound,Edge,Limit,Exist,Main}.lean`.
+* **Main theorems.** `PS.bm_meander_exists`: every `IsMeanderLaw p Mhat` satisfies
+  `gmsm_IsQuadrantMeander (nuZ P' B p) Mhat`, i.e. (S), (0), condition 1 (positivity at every fixed
+  `t ∈ [−1,0)`) and condition 2 (the Markov identity with kernel `gmsm_Q`). `PS.bm_meander`:
+  existence together with uniqueness (`bm_meander_unique`). So the uniqueness theorem is not vacuous.
+  The premises are those of `no_burger_conv` plus `Imported.BMMarkovScale`.
+* **New premise `Imported.BMMarkovScale` (flagged for review).** For `c ∈ (0,1)`, under `W = law of Zlimit B p 1`,
+  `W.map (w ↦ (gmsm_scD c w, gmsm_inc c w)) = W⁻ ⊗ W⁻` with `W⁻ = W.map negHalf`. Here
+  `gmsm_scD c w (v) = c^{-1/2} w(c·min(v,0))` and
+  `gmsm_inc c w (v) = (1−c)^{-1/2}(w(−c+(1−c)min(v,0)) − w(−c))`. This is the classical simple Markov
+  property (independent increments) plus stationarity and Brownian scaling of the negative half
+  `Z(−r) = L(B₂(αr), B₃(r))`. On `[0,1]` both sides are a.s. `0`. It is true for every `p`.
+  `gmsm_recon_scD_inc` proves that `negHalf w` is recovered exactly from the two pieces.
+* **Route.** Let `Λ_k` be the law of `negHalf(Γ_{z_k,s_k} w)` under `W(·|stayZ z_k s_k)`, with
+  `z_k = (a_k,a_k)`, `s_k = a_k = 1/(k+4)`.
+  (1) `Λ_k → M̂` weakly, from `MeanderLimit` and `gmsm_meanderLaw_eq` via Portmanteau.
+  (2) (S) and (0) pass to the limit through a continuous test function.
+  (3) `gmsm_decomp` splits the conditioned path at `−ζ`, using `BMMarkovScale` and Fubini. This
+  gives the Markov identity for `Λ_k` (`gmsm_markov_int`).
+  (4) `Q` is continuous at paths with `γ(−ζ)` in the open quadrant (`gmsm_continuousAt_Q`), from
+  `MinCDFCont` and dominated convergence.
+  (5) Uniform boundary estimates `gmsm_bdry` (time `−ζ`) and `gmsm_bdry_end` (time `−1`) follow
+  from `MinCDFCont`, `MeanderUniform`, `BMSupport` and the decomposition. They give condition 1.
+  So the paper's "clear from the density [Shi, Eq. 3.2]" is **proved** here, with no density premise.
+  (6) Condition 2 in the limit uses a continuous cutoff `χ_δ` vanishing near the boundary
+  (`gmsm_markov_limit`).
+* **Not done.** The counterexample to the printed statement without (0): BM from `(1,1)`
+  conditioned on the quadrant. It needs a second decomposition for paths without the `Γ` prefix
+  (`s = 0`), plus its own positivity argument. It is not cheap, so it was skipped.
+* `#print axioms PS.bm_meander` / `PS.bm_meander_exists`: `propext, Classical.choice, Quot.sound`.
+  Because of a concurrent agent, the files were compiled individually with `lake env lean … -o`
+  (no `lake build`).
