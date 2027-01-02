@@ -1217,3 +1217,13 @@ The user asked to formalize everything that was left.
   needed). Not done: Benjamini–Schramm limit (needs Chen/BLR convergence, not in the libraries); finite-map versions;
   non-vacuity of `IsMaxSimpleCycle`.
 - `#print axioms`: [propext, Classical.choice, Quot.sound].
+
+## 2027-01-01 — Maximal cycles: literal definition refuted, correction, converse; finite-map versions (MapLink3*.lean)
+
+- `gmsl_maxLit_never`: the paper's literal def-max-cycle (fk-planar-map.tex l.98) is never satisfied (witness C' = C).
+  `gmsl_max_correction`: corrected definition = literal with C' ≠ C.
+- `gmsl_bdry_maximal`, `gmsl_max_cycle_char`: ∂P(i) is maximal if no other same-type F-time bubble contains P(i);
+  iff-characterization under that condition. `gmsl_cf_maximal`: deterministic witness (word ⋯CFCF⋯) that the corrected
+  definition is satisfiable. OPEN: a.s. existence of maximal cycles for the random word (in progress, MapLink5*).
+- `gmsl_window_cone_loops`, `gmsl_window_L_nest`: prop-cone-loops-discrete and prop-L-nest on Sheffield's finite maps.
+- `#print axioms`: [propext, Classical.choice, Quot.sound].

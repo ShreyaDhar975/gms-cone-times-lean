@@ -154,3 +154,6 @@ import GMSConeTimes.MissingMeander2Limit
 import GMSConeTimes.MissingMeander2Exist
 import GMSConeTimes.MissingMeander2Main
 import GMSConeTimes.MapLink2Thm
+import GMSConeTimes.MapLink3Max
+import GMSConeTimes.MapLink3Fin
+import GMSConeTimes.MapLink3Lit
