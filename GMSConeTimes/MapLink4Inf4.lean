@@ -13,8 +13,8 @@ type (`CycType (wT X) .C C`, i.e. `C ⊆ S`) or dual type (`C ⊆ S*`):
   finite interval `[L, R]` is crossed by a match `m < L < R < o`): this is exactly what is used to
   know that the *outside* of a genuine cycle is cut-connected (in infinite volume the outside must
   be one infinite piece, which is a global property of the infinite map). `gmse_Cross X` holds for
-  `μ`-a.e. `X` (GMS/Sheffield: a.s. infinitely many matches cross every gap), but that a.s.
-  statement is not formalized in the library, so it is kept as an explicit hypothesis.
+  `μ`-a.e. `X`: this is proved as `gmse6_ae_cross` (`MapLink6Cross.lean`), which gives the
+  a.s. versions of these equivalences without the hypothesis.
   A genuine cycle is automatically finite, so no finiteness hypothesis is needed.
 
 Proof: a finite `C` lies (with a margin containing all the mates involved) in a window `[a₀, b₀]`;

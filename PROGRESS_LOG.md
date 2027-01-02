@@ -1249,3 +1249,10 @@ The user asked to formalize everything that was left.
 - Paper lemmas with genuine cycles: `gmse_paper_cone_loops`, `gmse_paper_L_nest` (unconditional),
   `gmse_paper_max_cycle` (under `gmse_Cross`).
 - `#print axioms`: [propext, Classical.choice, Quot.sound].
+
+## 2027-01-02 — gmse_Cross holds a.s. (MapLink6Cross.lean)
+
+- `gmse6_ae_cross`: μ_p-a.s. every finite interval is straddled by a match (from `Sheffield.infinite_stacks_ae` +
+  `ae_allM`). Hence a.s. versions without hypothesis: `gmse6_ae_inf_primal`, `gmse6_ae_inf_dual`,
+  `gmse6_ae_paper_max_cycle`, `gmse6_ae_simple_iff_gc`, `gmse6_ae_max_iff`. No new premises.
+- `#print axioms`: [propext, Classical.choice, Quot.sound].

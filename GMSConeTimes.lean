@@ -159,3 +159,4 @@ import GMSConeTimes.MapLink3Fin
 import GMSConeTimes.MapLink3Lit
 import GMSConeTimes.MapLink5Max
 import GMSConeTimes.MapLink4Paper
+import GMSConeTimes.MapLink6Cross
