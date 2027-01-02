@@ -1237,3 +1237,15 @@ The user asked to formalize everything that was left.
 - Open: full iff characterization of maximal ∂P(i); the paper's "boundary of a complementary component of an FK loop is
   maximal" (l.101, l.223) not formalized in bond language.
 - `#print axioms`: [propext, Classical.choice, Quot.sound].
+
+## 2027-01-02 — Bond cycles = genuine simple cycles (MapLink4*.lean)
+
+- `IsGenCycle` (closed walk, distinct vertices/edges; loops and 2-cycles of parallel edges allowed), dual via `M.dual`.
+- Finite planar maps: `gmse_cycle_iff_primal` / `gmse_cycle_iff_dual` — IsSimpleCycle (rootBd) ↔ genuine simple
+  cycle in S / S*; core `gmse_core` = planar bond–cycle duality from Sheffield's `euler_pair`.
+- Infinite wordMap: ⇒ unconditional (`gmse_inf_primal_fwd`, `gmse_inf_dual_fwd`, via closure words + Sheffield's
+  `encodes_surjective`); ⇔ under `gmse_Cross X` (every finite interval straddled by a match), expected a.s., in
+  progress.
+- Paper lemmas with genuine cycles: `gmse_paper_cone_loops`, `gmse_paper_L_nest` (unconditional),
+  `gmse_paper_max_cycle` (under `gmse_Cross`).
+- `#print axioms`: [propext, Classical.choice, Quot.sound].
