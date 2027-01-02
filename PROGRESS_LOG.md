@@ -1227,3 +1227,13 @@ The user asked to formalize everything that was left.
   definition is satisfiable. OPEN: a.s. existence of maximal cycles for the random word (in progress, MapLink5*).
 - `gmsl_window_cone_loops`, `gmsl_window_L_nest`: prop-cone-loops-discrete and prop-L-nest on Sheffield's finite maps.
 - `#print axioms`: [propext, Classical.choice, Quot.sound].
+
+## 2027-01-01 — prop-max-cycle is not vacuous (MapLink5Max.lean)
+
+- `gmsl_ae_max_exists`: for p > 0, μ_p-a.s. there are infinitely many F-times i with ∂P(i) a (corrected) maximal simple
+  cycle (pattern X(2j)=C, X(2j+1)=F; independence + second Borel–Cantelli). `gmsl_unit_bubble_max`: burger followed by
+  F gives a maximal one-edge bubble (deterministic). `gmsl_max_necessary`: necessary condition via prop-L-nest.
+- The earlier worry (a.s. vacuity) applied only to the strong sufficient condition of `gmsl_bdry_maximal`.
+- Open: full iff characterization of maximal ∂P(i); the paper's "boundary of a complementary component of an FK loop is
+  maximal" (l.101, l.223) not formalized in bond language.
+- `#print axioms`: [propext, Classical.choice, Quot.sound].
